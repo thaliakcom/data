@@ -1050,6 +1050,30 @@
   color: "#ef2424"
   url: https://eu.finalfantasyxiv.com/lodestone/topics/detail/0e28803c10acdaa55df5639d6b7f7e471e861c5d
   at: 2026-12-04 11:00:00
+- name: Starlight Celebration
+  type: event
+  color: "#467bd5"
+  url: https://eu.finalfantasyxiv.com/lodestone/special/2026/Starlight_Celebration/bifk4jh2td
+  from: 2026-12-17 08:00:00
+  to: 2026-12-31 14:59:00
+- name: Heavensturn
+  type: event
+  color: "#3f6e67"
+  url: https://eu.finalfantasyxiv.com/lodestone/special/2027/Heavensturn/4rj8dnb7sb
+  from: 2026-12-31 15:00:00
+  to: 2027-01-18 14:59:59
+- name: Letter from the Producer Live Part XCV - Part 1
+  short: PLL XCIV 1/2
+  type: live letter
+  color: "#ef2424"
+  url: https://eu.finalfantasyxiv.com/lodestone/topics/detail/e16c02016665bb4c63a25894f0af4dc5c21dc13c
+  at: 2027-01-08 10:00:00
+- name: Letter from the Producer Live Part XCV - Part 2
+  short: PLL XCIV 2/2
+  type: live letter
+  color: "#ef2424"
+  url: https://eu.finalfantasyxiv.com/lodestone/topics/detail/e16c02016665bb4c63a25894f0af4dc5c21dc13c
+  at: 2027-01-09 09:00:00
 - name: Patch 8.0 Maintenance
   short: Maintenance
   type: maintenance
