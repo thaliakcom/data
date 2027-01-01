@@ -14,6 +14,40 @@ arena: 40
 description: |
   Dancing Mad (Ultimate) is Dawntrail's second ultimate encounter, in which you face off against Kefka Palazzo. But this is not a simulated version of him conjured by Omega; this Kefka is the real deal.
   **Note**: This timeline exposes the timestamps and damage amounts for all auto-attacks in the encounter. Unless this is information that you need, it is strongly recommended to click the cogwheel in the top right and select "Hide minor actions" to hide all auto-attacks from the timeline and make it easier to read.
+actors:
+  chaos:
+    id: 19508
+    name: Chaos
+  kefka:
+    id: 19504
+    name: Kefka
+  graven-image:
+    id: 19505
+    name: Graven Image
+  kefka-2:
+    id: 18475
+    name: Kefka
+  kefka-3:
+    id: 19506
+    name: Kefka
+  kefka-4:
+    id: 19513
+    name: Kefka
+  exdeath:
+    id: 19509
+    name: Exdeath
+  kefka-5:
+    id: 19451
+    name: Kefka
+  black-hole:
+    id: 19512
+    name: black hole
+  neo-exdeath:
+    id: 19510
+    name: Neo Exdeath
+  kefka-6:
+    id: 19511
+    name: Kefka
 status:
   damage-down:
     id: 2911
@@ -297,7 +331,7 @@ actions:
       If these new voicelines play at the end of phase 1, killing [boss] in phase 2 transitions the fight into phase 3. If the original voicelines play, killing [boss] in phase 2 ends the fight and kicks players out of the instance.
   auto-attack:
     id: 49746
-    source: 19508
+    actor: chaos
     name: Auto-attack
     mechanic: auto
     damage: 158451
@@ -305,7 +339,7 @@ actions:
     description: "[boss] kicks the first player in enmity, dealing heavy damage."
   auto-attack-p2:
     id: 49746
-    source: 19508
+    actor: chaos
     name: Auto-attack
     mechanic: auto
     damage: 96809
@@ -314,7 +348,7 @@ actions:
   # Phase 1
   revolting-ruin-iii:
     id: 50179
-    source: 19504
+    actor: kefka
     mechanic: tb.mt
     description: Heavy tankbuster that hits twice. First hits first-in-enmity, then second-in-enmity.
     resolve: This action inflicts no vulnerability debuff, so with a [t:tankswap] the same player can take both hits without [t:invuln].
@@ -325,7 +359,7 @@ actions:
       id: revolting-ruin-iii-followup
   revolting-ruin-iii-hit:
     id: 50179
-    source: 19504
+    actor: kefka
     caption: Hit
     mechanic: tb.mt
     shape: cone
@@ -333,7 +367,7 @@ actions:
     description: Hit of [a:revolting-ruin-iii].
   revolting-ruin-iii-followup:
     id: 50401
-    source: 19504
+    actor: kefka
     caption: Follow-up
     mechanic: tb.ot
     shape: cone
@@ -341,13 +375,13 @@ actions:
     description: Hits the second player in enmity with a heavy conal tankbuster.
   enhanced-thrill-of-war-ii:
     id: 50173
-    source: 19504
+    actor: kefka
     name: Enhanced Thrill Of War II
     mechanic: unknown
     description: Unknown effect.
   graven-image-1:
     id: 48370
-    source: 19504
+    actor: kefka
     caption: I
     mechanic: mech
     emphasis: more
@@ -383,7 +417,7 @@ actions:
       id: double-trouble-trap-hit
   graven-image-2:
     id: 48370
-    source: 19504
+    actor: kefka
     caption: II
     mechanic: mech
     emphasis: more
@@ -439,7 +473,7 @@ actions:
       count: 4
   graven-image-3:
     id: 48370
-    source: 19504
+    actor: kefka
     caption: III
     mechanic: mech
     description: |
@@ -447,7 +481,7 @@ actions:
       See [a:tele-trouncing] for more information.
   pulse-wave:
     id: 47785
-    source: 19505
+    actor: graven-image
     mechanic: mech.knockback.unavoidable
     count: 4
     players: 0
@@ -455,7 +489,7 @@ actions:
     description: Knocks the tethered players back from the origin of the tether.
   mystery-magic-blizzard-fire:
     id: 47764
-    source: 18475
+    actor: kefka-2
     caption: Ice/Fire
     mechanic: combination
     compact: trim
@@ -471,7 +505,7 @@ actions:
       flatten: omit-parent
   mystery-magic-blizzard-thunder:
     id: 47764
-    source: 18475
+    actor: kefka-2
     caption: Ice/Thunder
     mechanic: combination
     compact: trim
@@ -487,7 +521,7 @@ actions:
       id: blizzard-iii-blowout
   mystery-magic-thunder-fire:
     id: 47764
-    source: 18475
+    actor: kefka-2
     caption: Thunder/Fire
     mechanic: combination
     compact: trim
@@ -503,7 +537,7 @@ actions:
       flatten: omit-parent
   wave-cannon:
     id: 47784
-    source: 19505
+    actor: graven-image
     mechanic: spread
     shape: line
     count: 4
@@ -516,7 +550,7 @@ actions:
         duration: 3960
   double-trouble-trap:
     id: 47782
-    source: 19504
+    actor: kefka
     mechanic: mech.status
     description: Inflicts [s:double-trouble-trap:5s] on a random support and a random DPS.
     inflicts:
@@ -630,13 +664,13 @@ actions:
         duration: 180000
   light-of-judgment:
     id: 50722
-    source: 19504
+    actor: kefka
     mechanic: raidwide
     damage: 309023
     description: Heavy raidwide.
   hyperdrive:
     id: 49739
-    source: 19504
+    actor: kefka
     caption: ×3
     mechanic: tb.mt
     shape: chariot
@@ -650,7 +684,7 @@ actions:
       id: hyperdrive-hit
   hyperdrive-hit:
     id: 49739
-    source: 19504
+    actor: kefka
     caption: Hit
     mechanic: tb.mt
     shape: chariot
@@ -658,7 +692,7 @@ actions:
     description: Individual hit of [a:hyperdrive].
   gravitas:
     id: 47788
-    source: 19505
+    actor: graven-image
     mechanic: stack.partner
     shape: chariot
     count: 4
@@ -670,7 +704,7 @@ actions:
       Note that [a:gravitas] does not inflict [s:magic-vulnerability-up], so with sufficient mitigation multiple [a:gravitas] can be stacked on top of each other, making the [a:gravity-iii] soaks much easier.
   vitrophyre:
     id: 47792
-    source: 19505
+    actor: graven-image
     mechanic: spread
     shape: chariot
     count: 4
@@ -694,7 +728,7 @@ actions:
     description: A gravity well (puddle) is clipped by [a:vitrophyre], wiping the party.
   gravitational-wave:
     id: 47793
-    source: 19505
+    actor: graven-image
     mechanic: aoe
     shape: halfroom
     description: The left half of the arena (the side the statue's orb is on) explodes, dealing heavy damage and inflicting [s:damage-down:180s].
@@ -703,7 +737,7 @@ actions:
         duration: 180000
   intemperate-will:
     id: 47794
-    source: 19505
+    actor: graven-image
     mechanic: aoe
     shape: halfroom
     description: The right half of the arena (the side the statue's orb is on) explodes, dealing heavy damage and inflicting [s:damage-down:180s].
@@ -712,7 +746,7 @@ actions:
         duration: 180000
   tele-trouncing:
     id: 47801
-    source: 19504
+    actor: kefka
     mechanic: mech
     emphasis: more
     compact: trim
@@ -770,7 +804,7 @@ actions:
         duration: [7000, 10000]
   indulgent-will:
     id: 47797
-    source: 19505
+    actor: graven-image
     mechanic: damage
     count: 4
     damage: 219477
@@ -783,7 +817,7 @@ actions:
         duration: 6000
   idyllic-will:
     id: 47798
-    source: 19505
+    actor: graven-image
     mechanic: spread
     shape: chariot
     count: 4
@@ -800,7 +834,7 @@ actions:
         duration: 6000
   ave-maria:
     id: 47795
-    source: 19505
+    actor: graven-image
     mechanic: mech.lookat
     players: 0
     damage: 192456
@@ -810,7 +844,7 @@ actions:
         duration: 180000
   indolent-will:
     id: 47796
-    source: 19505
+    actor: graven-image
     mechanic: mech.lookaway
     players: 0
     damage: 211863
@@ -826,7 +860,7 @@ actions:
   # Phase 2
   ultimate-embrace:
     id: 49740
-    source: 19506
+    actor: kefka-3
     mechanic: tb.stack
     shape: chariot
     damage: 1300000
@@ -866,7 +900,7 @@ actions:
       count: 2
   forsaken:
     id: 47804
-    source: 19506
+    actor: kefka-3
     mechanic: mech
     players: 8
     damage: 562117
@@ -1004,7 +1038,7 @@ actions:
         duration: 1960
   pasts-end:
     id: 47833
-    source: 19513
+    actor: kefka-4
     mechanic: spread.close
     shape: chariot
     count: 4
@@ -1019,7 +1053,7 @@ actions:
         duration: 180000
   futures-end:
     id: 47832
-    source: 19513
+    actor: kefka-4
     mechanic: spread.close
     shape: chariot
     count: 4
@@ -1043,7 +1077,7 @@ actions:
         duration: 1960
   all-things-ending:
     id: 47836
-    source: 19513
+    actor: kefka-4
     mechanic: aoe
     shape: halfroom
     count: 4
@@ -1053,13 +1087,13 @@ actions:
         duration: 180000
   light-of-judgment-p2:
     id: 47805
-    source: 19506
+    actor: kefka-3
     mechanic: raidwide
     damage: 424113
     description: Heavy raidwide. Kills any player with any remaining [s:spells-trouble] stacks.
   trine:
     id: 47839
-    source: 19506
+    actor: kefka-3
     mechanic: aoe.3-to-1
     shape: chariot
     description: |
@@ -1092,7 +1126,7 @@ actions:
       id: wings-of-destruction-tb
   wings-of-destruction:
     id: 47821
-    source: 19506
+    actor: kefka-3
     caption: Halfroom
     mechanic: aoe
     shape: halfroom
@@ -1128,14 +1162,14 @@ actions:
       **Note**: If Phase 1's puzzle mechanic was not correctly executed (see [a:puzzle]), depleting the boss's HP here simply ends the fight and kicks players out of the instance. Otherwise a cutscene plays and the party advances to Phase 3.
   aero-iii-assault:
     id: 50167
-    source: 19504
+    actor: kefka
     mechanic: mech.knockback.unavoidable
     damage: 0
     description: Knocks back all players from the center of the arena and inflicts [s:down-for-the-count]. Only happens if [boss] is brought to 1 HP before [a:light-of-judgment-p2-enrage].
   # Phase 3
   definition-of-insanity:
     id: 47842
-    source: 19504
+    actor: kefka
     name: Definition of Insanity
     mechanic: mech
     description: |
@@ -1145,7 +1179,7 @@ actions:
     trivia: References Vaas Montenegro from Far Cry 3, who informs the protagonist that the definition of insanity is "repeating the same thing over and over again and expecting different results" – in other words, exactly what a player group does while attempting to clear this fight.
   the-decisive-battle:
     id: 49890
-    source: 19508
+    actor: chaos
     name: the Decisive Battle
     mechanic: mech.status
     count: 2
@@ -1156,7 +1190,7 @@ actions:
       The debuffs from the first cast last only a short time, until Exdeath begins casting [a:thunder-iii-out]. The debuffs from the second cast last until either boss is defeated.
   auto-attack-chaos:
     id: 49746
-    source: 19508
+    actor: chaos
     name: Auto-attack
     caption: Chaos
     mechanic: auto
@@ -1165,7 +1199,7 @@ actions:
     description: Chaos punches the player who is first-in-enmity, dealing heavy damage.
   auto-attack-exdeath:
     id: 49744
-    source: 19509
+    actor: exdeath
     name: Auto-attack
     caption: Exdeath
     mechanic: auto
@@ -1174,7 +1208,7 @@ actions:
     description: Exdeath slashes the player who is first-in-enmity, dealing heavy damage.
   auto-attack-both:
     id: 49746
-    source: 19508
+    actor: chaos
     name: Auto-attack
     caption: Both
     mechanic: auto
@@ -1185,7 +1219,7 @@ actions:
     description: Both bosses auto-attack their first-in-enmity target, dealing heavy damage.
   bowels-of-agony:
     id: 47858
-    source: 19508
+    actor: chaos
     name: Bowels of Agony
     mechanic: mech.status
     players: 8
@@ -1365,7 +1399,7 @@ actions:
         duration: 3960
   thunder-iii-out:
     id: 47890
-    source: 19509
+    actor: exdeath
     name: Thunder III
     caption: AoE
     mechanic: aoe
@@ -1402,7 +1436,7 @@ actions:
         duration: 960
   thunder-iii-tb:
     id: 47881
-    source: 19509
+    actor: exdeath
     name: Thunder III
     caption: 2× TB
     mechanic: tb.close
@@ -1426,7 +1460,7 @@ actions:
         duration: 3960
   trance:
     id: 49878
-    source: 19504
+    actor: kefka
     name: Trance
     mechanic: mech
     description: |
@@ -1435,7 +1469,7 @@ actions:
       After all eight [a:ultima-blaster]s have executed, all players are assigned limit cut numbers from 1 to 8. A short while later, the pulses fire again, starting from the same origin as the first pulse but rotating in the *opposite direction*, each aiming for the corresponding numbered player in a [ms:line] AoE that inflicts [s:magic-vulnerability-up] ([a:ultima-blaster-lc]).
   longitudinal-implosion:
     id: 47869
-    source: 19508
+    actor: chaos
     name: Longitudinal Implosion
     mechanic: aoe.alternating
     shape: cone
@@ -1448,7 +1482,7 @@ actions:
       id: shockwave
   latitudinal-implosion:
     id: 47870
-    source: 19508
+    actor: chaos
     name: Latitudinal Implosion
     mechanic: aoe.alternating
     shape: cone
@@ -1487,7 +1521,7 @@ actions:
         duration: 3960
   ultima-blasters:
     id: 47843
-    source: 19451
+    actor: kefka-5
     name: Ultima Blasters
     mechanic: raidwide
     compact: full
@@ -1513,7 +1547,7 @@ actions:
       id: ultima-blaster
   ultima-blaster:
     id: 47843
-    source: 19451
+    actor: kefka-5
     name: Ultima Blaster
     mechanic: raidwide
     damage: 89341
@@ -1522,7 +1556,7 @@ actions:
       This action cannot be mitigated by targeted mitigation such as [a:reprisal] or [a:addle].
   umbra-smash:
     id: 47872
-    source: 19508
+    actor: chaos
     name: Umbra Smash
     mechanic: raidwide.proximity
     shape: chariot
@@ -1532,7 +1566,7 @@ actions:
       Designate a player to bait the jump. They should be at the edge of the arena before the cast begins, then move to the opposite side (along with the rest of the party) before the cast ends.
   vacuum-wave:
     id: 47891
-    source: 19509
+    actor: exdeath
     name: Vacuum Wave
     mechanic: mech.knockback
     damage: 0
@@ -1541,7 +1575,7 @@ actions:
       This is players' last opportunity to cleanse [s:headwind:68s] or [s:tailwind:68s].
   aetherlink:
     id: 49892
-    source: 19508
+    actor: chaos
     name: Aetherlink
     mechanic: mech
     description: |
@@ -1549,7 +1583,7 @@ actions:
       Mathematically, the boss with the higher HP transfers half of the HP difference between them and the other boss to the other boss.
   ultima-blaster-lc:
     id: 47844
-    source: 19451
+    actor: kefka-5
     name: Ultima Blaster
     caption: LC
     mechanic: mech.limit
@@ -1570,13 +1604,13 @@ actions:
       Keep track of the initial raidwide pulses and which way they're going, then invert that direction in your head. Remember that you don't go where the pulses start, players need to go where they *end up*. Player 1 stands between the cardinal/intercardinal the first pulse ended at and the next one in the inverted direction; each subsequent player stands one step further in that direction.
   max:
     id: 47845
-    source: 19504
+    actor: kefka
     name: Max
     mechanic: mech
     description: "[boss] becomes big. Really big."
   earthquake:
     id: 50545
-    source: 19508
+    actor: chaos
     name: Earthquake
     caption: Cast
     mechanic: mech
@@ -1633,7 +1667,7 @@ actions:
         duration: 1960
   slap-happy-right:
     id: 47846
-    source: 19504
+    actor: kefka
     name: Slap Happy
     caption: Right
     mechanic: combination
@@ -1657,7 +1691,7 @@ actions:
       id: shocking-impact
   slap-happy-left:
     id: 47847
-    source: 19504
+    actor: kefka
     name: Slap Happy
     caption: Left
     mechanic: combination
@@ -1713,7 +1747,7 @@ actions:
         duration: 1960
   black-hole:
     id: 47867
-    source: 19509
+    actor: exdeath
     name: Black Hole
     mechanic: mech
     emphasis: more
@@ -1904,7 +1938,7 @@ actions:
       timing: player
   nothingness:
     id: 47868
-    source: 19512
+    actor: black-hole
     name: Nothingness
     mechanic: spread.tethers
     shape: line
@@ -1915,7 +1949,7 @@ actions:
       If the player already has [s:meanest-existence], deals 9,999,999 damage.
   damning-edict:
     id: 47873
-    source: 19508
+    actor: chaos
     name: Damning Edict
     mechanic: aoe
     shape: halfroom
@@ -1925,7 +1959,7 @@ actions:
         duration: 180000
   look-upon-me-and-despair:
     id: 47852
-    source: 19504
+    actor: kefka
     name: Look upon Me and Despair
     mechanic: aoe
     shape: line
@@ -1935,7 +1969,7 @@ actions:
       id: look-upon-me-and-despair-hit
   look-upon-me-and-despair-2:
     id: 47853
-    source: 19504
+    actor: kefka
     name: Look upon Me and Despair
     mechanic: aoe
     shape: line
@@ -1954,13 +1988,13 @@ actions:
     description: Individual hit of [a:look-upon-me-and-despair].
   blackblood:
     id: 50362
-    source: 19504
+    actor: kefka
     name: Blackblood
     mechanic: unknown
     description: Unknown effect.
   white-hole:
     id: 48486
-    source: 19509
+    actor: exdeath
     name: White Hole
     mechanic: aoe.condition
     description: Petrifies any player not at full health and kills any player under 50% health.
@@ -1991,7 +2025,7 @@ actions:
         duration: 1960
   blizzard-iii:
     id: 47887
-    source: 19509
+    actor: exdeath
     name: Blizzard III
     caption: AoE (Cast)
     mechanic: aoe.delayed
@@ -2016,7 +2050,7 @@ actions:
     description: Individual hit of [a:blizzard-iii].
   stomp-a-mole:
     id: 47855
-    source: 19504
+    actor: kefka
     name: Stomp-a-Mole
     mechanic: towers.double
     compact: trim
@@ -2046,7 +2080,7 @@ actions:
       id: stomp-a-mole-hit
   knock-down:
     id: 47874
-    source: 19508
+    actor: chaos
     name: Knock Down
     mechanic: stack
     shape: chariot
@@ -2080,7 +2114,7 @@ actions:
         duration: 3000
   blizzard-iii-freeze:
     id: 47889
-    source: 19509
+    actor: exdeath
     name: Blizzard III
     caption: Motion
     mechanic: mech.motion
@@ -2113,7 +2147,7 @@ actions:
   # Phase 4
   auto-attack-p4:
     id: 49746
-    source: 19508
+    actor: chaos
     name: Auto-attack
     mechanic: auto
     damage: 95527
@@ -2121,7 +2155,7 @@ actions:
     description: "[boss] kicks the first player in enmity, dealing heavy damage."
   kefka-says:
     id: 49884
-    source: 18475
+    actor: kefka-2
     name: Kefka Says
     mechanic: mech
     emphasis: more
@@ -2134,7 +2168,7 @@ actions:
     trivia: References the popular game Simon Says, which mirrors this phase quite closely. In Simon Says, the designated "Simon" gives commands to the other players, but those commands are *fake* if "Simon" does not prefix them with "Simon says [...]". Following a fake command, or failing to follow a true command, results in immediate disqualification.
   grand-cross-1:
     id: 47892
-    source: 19510
+    actor: neo-exdeath
     name: Grand Cross
     caption: I
     mechanic: mech.status
@@ -2154,7 +2188,7 @@ actions:
         duration: [51000, 76000]
   grand-cross-2:
     id: 47892
-    source: 19510
+    actor: neo-exdeath
     name: Grand Cross
     caption: II
     mechanic: mech.status
@@ -2175,7 +2209,7 @@ actions:
         duration: [36000, 61000]
   grand-cross-3:
     id: 47892
-    source: 19510
+    actor: neo-exdeath
     name: Grand Cross
     caption: III
     mechanic: mech.status
@@ -2216,7 +2250,7 @@ actions:
         duration: [69000, 84000]
   flood-of-naught:
     id: 50067
-    source: 19510
+    actor: neo-exdeath
     name: Flood of Naught
     mechanic: aoe
     shape: line
@@ -2294,7 +2328,7 @@ actions:
       In the case of a fake [s:allagan-field:15s], deals 9,999,999 damage if an insufficient amount of damage was taken.
   mana-charge:
     id: 47780
-    source: 18475
+    actor: kefka-2
     mechanic: mech.store
     description: |
       Stores the truthiness of the next [a:thrumming-thunder-iii] and [a:blizzard-iii-blowout], then applies those truthiness states during [a:mana-release].
@@ -2343,7 +2377,7 @@ actions:
       [s:acceleration-bomb] resolves, instantly killing afflicted players who are moving or executing an action (real) or standing still (fake).
   ultima-upsurge:
     id: 49738
-    source: 18475
+    actor: kefka-2
     mechanic: raidwide
     damage: 229512
     description: Moderate raidwide.
@@ -2360,7 +2394,7 @@ actions:
         duration: 180000
   mana-release:
     id: 47781
-    source: 18475
+    actor: kefka-2
     mechanic: mech
     description: |
       [boss] shows a ring with optional question marks for both thunder and ice, same as during [a:mystery-magic-blizzard-thunder].
@@ -2380,7 +2414,7 @@ actions:
   # Phase 5
   ultima-repeater:
     id: 47936
-    source: 19511
+    actor: kefka-6
     name: Ultima Repeater
     mechanic: raidwide
     compact: full
@@ -2449,7 +2483,7 @@ actions:
       id: fell-forces-dps
   flood:
     id: 49471
-    source: 19511
+    actor: kefka-6
     mechanic: aoe.memory
     shape: line
     compact: full
@@ -2493,7 +2527,7 @@ actions:
     description: A set of line AoEs telegraphed during [a:flood] resolves.
   maddening-orchestra:
     id: 47952
-    source: 19511
+    actor: kefka-6
     name: Maddening Orchestra
     mechanic: combination
     emphasis: more
@@ -2601,7 +2635,7 @@ actions:
         duration: 960
   celestriad:
     id: 47938
-    source: 19511
+    actor: kefka-6
     name: Celestriad
     mechanic: towers.double
     emphasis: more
@@ -2652,7 +2686,7 @@ actions:
       id: catastrophic-choice
   catastrophic-choice:
     id: 49742
-    source: 19511
+    actor: kefka-6
     name: Catastrophic Choice
     mechanic: aoe
     shape: in-or-out
@@ -2710,7 +2744,7 @@ actions:
         duration: 180000
   stray-apocalypse:
     id: 47931
-    source: 19511
+    actor: kefka-6
     name: Stray Apocalypse
     mechanic: aoe.exaflares
     shape: chariot
@@ -2728,7 +2762,7 @@ actions:
         duration: 180000
   stray-entropy:
     id: 47934
-    source: 19511
+    actor: kefka-6
     name: Stray Entropy
     mechanic: spread
     shape: chariot
@@ -2750,7 +2784,7 @@ actions:
         duration: 1960
   forsaken-p5:
     id: 47925
-    source: 19511
+    actor: kefka-6
     name: Forsaken
     mechanic: enrage.soft
     emphasis: more
@@ -2818,7 +2852,7 @@ actions:
       id: forsaken-bonds
   forsaken-p5-initial-hit:
     id: 47925
-    source: 19511
+    actor: kefka-6
     name: Forsaken
     caption: Hit
     mechanic: raidwide
@@ -2850,7 +2884,7 @@ actions:
     description: Heavy-hitting telegraphed full party stack.
   forsaken-p5-hit:
     id: 47926
-    source: 19511
+    actor: kefka-6
     name: Forsaken
     mechanic: raidwide
     damage: 331395

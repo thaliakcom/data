@@ -13,6 +13,31 @@ arena: 40
 wip: [diagrams]
 description: ""
 alias: [r6s]
+actors:
+  gimme-cat:
+    id: 18347
+    name: Gimme Cat
+  sugar-riot:
+    id: 18335
+    name: Sugar Riot
+  mouthwatering-morbol:
+    id: 18340
+    name: Mouthwatering Morbol
+  candied-succubus:
+    id: 18341
+    name: Candied Succubus
+  sweet-shot:
+    id: 18338
+    name: Sweet Shot
+  tempest-piece:
+    id: 18339
+    name: Tempest Piece
+  jabberwock:
+    id: 18345
+    name: Jabberwock
+  feather-ray:
+    id: 18346
+    name: Feather Ray
 status:
   damage-down:
     id: 2911
@@ -159,17 +184,17 @@ actions:
     description: "[s:burning-up:43s] resolves, triggering a moderately sized [m:stack] on that player. Inflicts [s:fire-resistance-down-ii:3s]."
   unlimited-craving:
     id: 39479
-    source: 18347
+    actor: gimme-cat
     mechanic: mech
     description: Resets the limit break gauge to zero.
   single-style:
     id: 39485
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.prepare
     description: Paints a single graffiti – in this case, arrows on the side of the arena, casting [a:rush].
   riverscape:
     id: 42595
-    source: 18335
+    actor: sugar-riot
     name: Sugarscape (River)
     mechanic: mech.arena
     description: |
@@ -181,7 +206,7 @@ actions:
       Note that this cast transforms the height of the arena floor. If a player is casting when the arena is transformed, their cast will be interrupted if it results in them dropping slightly. For that reason, it is recommended for casters to stand where the bridges are going to be when the cast ends.
   desertscape:
     id: 42600
-    source: 18335
+    actor: sugar-riot
     name: Sugarscape (Desert)
     mechanic: mech.arena
     description: |
@@ -190,12 +215,12 @@ actions:
       Additionally, 1 random tank and 1 random damage dealer are inflicted with [s:heating-up:43s], 1 random player with [s:burning-up:43s], and both healers with [s:heating-up:74s].
   layer:
     id: 42602
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.prepare
     description: Adds an additional layer to the active sugarscape.
   wingmark:
     id: 42614
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.status
     description: |
       Inflicts [s:wingmark] on all players.
@@ -211,19 +236,19 @@ actions:
     description: A bomb explodes, inflicting [s:damage-down:30s] on anyone hit.
   bad-breath:
     id: 42628
-    source: 18340
+    actor: mouthwatering-morbol
     mechanic: aoe
     shape: cone
     description: A morbol breathes, inflicting [s:damage-down:30s] on anyone hit.
   dark-mist:
     id: 42629
-    source: 18341
+    actor: candied-succubus
     mechanic: aoe
     shape: chariot
     description: A succubus explodes, inflicting [s:damage-down:30s] on anyone hit.
   rush:
     id: 42630
-    source: 18338
+    actor: sweet-shot
     mechanic: aoe
     shape: line
     count: 6
@@ -250,7 +275,7 @@ actions:
     description: "[ms:chariot] [light party stacks on healers](m:stack.healers). Lethal to any players *not* inside the river and thus not under the effect of [s:fire-resistance-up]."
   color-clash:
     id: 42635
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.store
     description: |
       Shoots in the air either two or four times.
@@ -277,7 +302,7 @@ actions:
         duration: 1960
   color-riot:
     id: 42641
-    source: 18335
+    actor: sugar-riot
     mechanic: tb.close-and-far
     shape: chariot
     description: |
@@ -375,7 +400,7 @@ actions:
     resolve: Targeted players should stand on one safe grass island each while the party sits on the only safe bridge in-between them. They should be far enough away from the bridge to ensure that the AoE only touches the island they're standing on and nothing else.
   highlightning:
     id: 42651
-    source: 18339
+    actor: tempest-piece
     mechanic: aoe
     shape: defamation
     count: 2
@@ -407,7 +432,7 @@ actions:
         duration: 14960
   soul-sugar:
     id: 42661
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.prepare
     description: |
       Initiates adds phase.
@@ -419,22 +444,22 @@ actions:
       * **Jabberwock**: Targets a random healer with a headmarker. Shortly afterwards, uses [a:manxome-windersnatch] on that player, dealing heavy damage and inflicting [s:bind], then begins to slowly move towards that player. If the Jabberwock reaches that healer, it instantly kills them with [a:slayous-snicker-snack] and moves onto a different player.
   live-painting:
     id: 42662
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.prepare
     description: Spawns a Yan, two Mus, and a Gimme Cat.
   live-painting-1:
     id: 42663
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.prepare
     description: Spawns two Feather Rays and two Mus.
   live-painting-2:
     id: 42664
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.prepare
     description: Spawns a Yan, a Gimme Cat, and a Jabberwock.
   live-painting-3:
     id: 42665
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.prepare
     description: Spawns a Yan, two Feather Rays, two Mus, a Gimme Cat, and a Jabberwock.
   orerigato:
@@ -449,13 +474,13 @@ actions:
         duration: 14960
   ready-ore-not:
     id: 42666
-    source: 18335
+    actor: sugar-riot
     mechanic: raidwide
     damage: 214049
     description: Heavy raidwide. Requires heavy mitigation. Enrages any leftover Mus, causing them to immediately begin casting [a:orerigato].
   manxome-windersnatch:
     id: 42669
-    source: 18345
+    actor: jabberwock
     mechanic: damage
     damage: 123105
     description: |
@@ -469,7 +494,7 @@ actions:
     resolve: Kill the Jabberwock before it reaches the healer.
   water-iii:
     id: 42671
-    source: 18346
+    actor: feather-ray
     mechanic: spread.tethers
     shape: chariot
     damage: 51726
@@ -482,7 +507,7 @@ actions:
         duration: 7960
   i-crave-violence:
     id: 42673
-    source: 18347
+    actor: gimme-cat
     mechanic: aoe
     shape: chariot
     description: |
@@ -498,7 +523,7 @@ actions:
       Can be delayed by 15 seconds if a player gets hit by [a:i-crave-violence]. This is not recommended, however, as the consequences for being hit by [a:i-crave-violence] are very punishing.
   pudding-graf:
     id: 42677
-    source: 18335
+    actor: sugar-riot
     mechanic: mech.prepare
     description: Prepares [a:pudding-graf-hit].
   pudding-graf-hit:
@@ -518,7 +543,7 @@ actions:
         duration: 1960
   mousse-drip:
     id: 42679
-    source: 18335
+    actor: sugar-riot
     mechanic: stack.partner
     shape: chariot
     compact: full
@@ -548,7 +573,7 @@ actions:
         duration: 960
   pudding-party:
     id: 42605
-    source: 18335
+    actor: sugar-riot
     mechanic: stack.party
     shape: chariot
     compact: full
@@ -583,7 +608,7 @@ actions:
         duration: 1960
   mousse-mural:
     id: 42684
-    source: 18335
+    actor: sugar-riot
     mechanic: raidwide
     damage: 189241
     description: Standard raidwide. Dispels any active sugarscape.

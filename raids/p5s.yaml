@@ -17,6 +17,10 @@ autos:
 description: |
   Featuring mechanics with unforgiving snapshots that demand good team coordination and a quick eye, [fight] is one of the most dangerous first floor encounters the game has ever had.
   [boss]'s auto-attacks are physical, but its abilities feature a wide variety of magical and physical attacks. The fight also features a special Satiety Duty Gauge that gradually drains over the course of the fight, but you can essentially ignore it entirely.
+actors:
+  proto-carbuncle:
+    id: 14826
+    name: proto-Carbuncle
 status:
   damage-down:
     id: 2911
@@ -44,7 +48,7 @@ status:
 actions:
   sonic-howl:
     id: 30496
-    source: 14826
+    actor: proto-carbuncle
     mechanic: raidwide
     damage: 45800
     description: Medium-damage raidwide. [boss] always follows it up with [a:ruby-glow]. Well-timed mitigation can cover both (except for the second Ruby Glow).
@@ -64,7 +68,7 @@ actions:
         duration: 30000
   topaz-stones:
     id: 30461
-    source: 14826
+    actor: proto-carbuncle
     mechanic: mech
     description: |
       Places topaz and emeralds around the arena. After some time, both types of stones will release an effect:
@@ -79,7 +83,7 @@ actions:
         description: If a topaz shares a square with an emerald, there will be one square with neither topaz nor emerald in it. Half of this square is safe.
   venomous-mass:
     id: 30493
-    source: 14826
+    actor: proto-carbuncle
     mechanic: tb.mt
     damage: 71200
     type: magic
@@ -93,7 +97,7 @@ actions:
         duration: 12000
   toxic-crunch:
     id: 30794
-    source: 14826
+    actor: proto-carbuncle
     mechanic: tb.mt
     damage: 76700
     type: physical
@@ -128,7 +132,7 @@ actions:
           If you put markers on each of the pool spawn points (letters on the inside, numbers on the outside), another way to think about it is that you always take the first pooled marker in the sequence if you're the clockwise pair, and the last pooled marker in the sequence if you're the counter-clockwise pair. For instance, if there are pools on the B and C markers, the north pair would choose B, as it comes before C in the alphabet, and the other pair chooses C.
   rush:
     id: 30492
-    source: 14826
+    actor: proto-carbuncle
     mechanic: mech.knockback
     damage: 58000
     description: |
@@ -159,7 +163,7 @@ actions:
       This attack has a special interaction with topaz stones. If dropped within the [t:AoE] circle of a topaz stone before it explodes, it will *swap* that topaz to an emerald.
   venom-squall:
     id: 30486
-    source: 14826
+    actor: proto-carbuncle
     mechanic: mech
     description: "Uses the following sequence of attacks: [a:venom-rain] → [a:venom-drops] → [a:venom-pool] (or: spread → bait → stack)."
     strategies:
@@ -171,7 +175,7 @@ actions:
         description: After the initial spreads, everyone moves dead-center of [boss]'s hitbox. Once all [a:venom-drops] puddles are baited in the center, everyone moves to their healer's stack spot.
   venom-surge:
     id: 30487
-    source: 14826
+    actor: proto-carbuncle
     mechanic: mech
     description: "Uses the following sequence of attacks: [a:venom-pool] → [a:venom-drops] → [a:venom-rain] (or: stack → bait → spread)."
     strategies:
@@ -188,7 +192,7 @@ actions:
     description: "[boss] cleaves the arena in front of it with seven deadly hits that inflict [s:damage-down:30s]. This attack does not interact with ruby walls. The safe zone is always behind [boss]."
   raging-tail:
     id: 30481
-    source: 14826
+    actor: proto-carbuncle
     mechanic: aoe
     shape: halfroom
     description: "[boss] cleaves the arena behind it with a heavy hit that inflicts [s:damage-down:30s]. The safe zone is always in front of [boss]."
@@ -204,7 +208,7 @@ actions:
       In Savage, this attack is only ever used in combination with a ruby wall, so stay away from [boss] during this cast.
   raging-tail-sequence:
     id: 30482
-    source: 14826
+    actor: proto-carbuncle
     mechanic: aoe
     shape: halfroom
     description: |
@@ -212,7 +216,7 @@ actions:
       Both [a:raging-tail] and [a:raging-claw] have very unforgiving snapshots. Try to make sure you are as close to [boss] as possible so you can move behind him just as [a:raging-tail] comes out.
   raging-claw-sequence:
     id: 30478
-    source: 14826
+    actor: proto-carbuncle
     mechanic: aoe
     shape: halfroom
     description: |
@@ -220,7 +224,7 @@ actions:
       Both [a:raging-tail] and [a:raging-claw] have very unforgiving snapshots. Try to make sure you are as close to [boss] as possible so you can move behind it just as (or even *before*) the last hit of [a:raging-claw] comes out.
   devour:
     id: 30793
-    source: 14826
+    actor: proto-carbuncle
     mechanic: mech
     description: "[boss] lowers itself to all fours and prepares to pounce."
   sonic-shatter:

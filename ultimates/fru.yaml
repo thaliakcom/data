@@ -11,6 +11,49 @@ party_hp: 142328
 arena: 40
 description: An alternate retelling of the Eden raid storyline in which Mitron hijacks Ryne's body during her attempts to materialize the power of Shiva and uses it to unlock Gaia's memories as Loghrif and fulfill their old promise.
 wip: [guide, diagrams]
+actors:
+  fatebreaker:
+    id: 17819
+    name: Fatebreaker
+  fatebreakers-image:
+    id: 17820
+    name: Fatebreaker's image
+  halo-of-flame:
+    id: 17821
+    name: halo of flame
+  usurper-of-frost:
+    id: 17823
+    name: Usurper of Frost
+  oracles-reflection:
+    id: 17824
+    name: oracle's reflection
+  frozen-mirror:
+    id: 17825
+    name: frozen mirror
+  crystal-of-light:
+    id: 17827
+    name: crystal of light
+  crystal-of-darkness:
+    id: 17828
+    name: crystal of darkness
+  oracle-of-darkness:
+    id: 17831
+    name: Oracle of Darkness
+  oracle-of-darkness-2:
+    id: 17835
+    name: Oracle of Darkness
+  fragment-of-fate:
+    id: 17841
+    name: fragment of fate
+  usurper-of-frost-2:
+    id: 17833
+    name: Usurper of Frost
+  sorrows-hourglass:
+    id: 17837
+    name: sorrow's hourglass
+  pandora:
+    id: 17839
+    name: Pandora
 status:
   # All Phases
   damage-down:
@@ -216,7 +259,7 @@ actions:
   # Phase 1
   cyclonic-break:
     id: 40144
-    source: 17819
+    actor: fatebreaker
     mechanic: mech.spread-or-stack
     compact: full
     description: |
@@ -295,7 +338,7 @@ actions:
       The only real purpose of this ability is to deal damage to and inflict [s:magic-vulnerability-up] on any [blue-fettered](s:floating-fetters:4s) players, since [a:bow-shock] only hits the 3 closest players and not the fettered player themselves.
   powder-mark-trail:
     id: 40168
-    source: 17819
+    actor: fatebreaker
     mechanic: tb.mt
     damage: 675000
     description: Deals massive damage to the main target and inflicts [s:powder-mark-trail:16s] and [s:physical-vulnerability-up:14s], rendering any subsequent auto-attack lethal.
@@ -307,7 +350,7 @@ actions:
     resolve: Use heavy mitigation. Requires a [t:tankswap].
   utopian-sky:
     id: 40154
-    source: 17819
+    actor: fatebreaker
     mechanic: mech
     description: |
       Fatebreaker surrounds himself with an aura of either fire or lightning, then disappears as the arena becomes wreathed in fog.
@@ -343,7 +386,7 @@ actions:
     description: The player inflicted with [s:powder-mark-trail:16s] and the player closest to them explode, dealing heavy damage to themselves and everyone around them.
   blasting-zone:
     id: 40157
-    source: 17820
+    actor: fatebreakers-image
     mechanic: aoe
     shape: line
     count: 3
@@ -367,7 +410,7 @@ actions:
     description: A [m:spread] on all players. Inflicts [s:magic-vulnerability-up].
   turn-of-the-heavens:
     id: 40150
-    source: 17820
+    actor: fatebreakers-image
     mechanic: mech
     compact: trim
     description: |
@@ -407,19 +450,19 @@ actions:
         count: 2
   bound-of-faith:
     id: 40165
-    source: 17820
+    actor: fatebreakers-image
     mechanic: mech.status
     description: Two Fatebreaker clones each tether to a random player and inflict them with [s:prey] and [s:fated-burn-mark:15s].
   brightfire:
     id: 40152
-    source: 17821
+    actor: halo-of-flame
     mechanic: aoe
     shape: chariot
     count: 8
     description: The circles (Halo of Levin) during [a:turn-of-the-heavens] explode, dealing massive damage to anyone under (or, for the circles belonging to the empowered element, anyone nearby) them and inflicting [s:damage-down:180s].
   burnt-strike:
     id: 40133
-    source: 17819
+    actor: fatebreaker
     mechanic: aoe
     shape: line
     description: |
@@ -438,7 +481,7 @@ actions:
         id: blastburn
   burnt-strike-lightning:
     id: 40133
-    source: 17819
+    actor: fatebreaker
     name: Burnt Strike (Lightning)
     mechanic: aoe
     shape: line
@@ -448,7 +491,7 @@ actions:
         id: burnout
   burnt-strike-fire:
     id: 40133
-    source: 17819
+    actor: fatebreaker
     name: Burnt Strike (Fire)
     mechanic: aoe
     shape: line
@@ -481,7 +524,7 @@ actions:
         duration: 1960
   burnished-glory:
     id: 40170
-    source: 17819
+    actor: fatebreaker
     mechanic: raidwide
     damage: 146513
     description: Heavy raidwide. Inflicts [s:bleeding:15s].
@@ -490,7 +533,7 @@ actions:
         duration: 15000
   fall-of-faith:
     id: 40140
-    source: 17820
+    actor: fatebreakers-image
     mechanic: mech
     emphasis: more
     compact: full
@@ -537,7 +580,7 @@ actions:
       id: bow-shock
   floating-fetters:
     id: 40171
-    source: 17820
+    actor: fatebreakers-image
     mechanic: mech
     description: Inflicts [s:floating-fetters:4s] on the tethered player.
     inflicts:
@@ -545,7 +588,7 @@ actions:
         duration: 3950
   solemn-charge:
     id: 40141
-    source: 17820
+    actor: fatebreakers-image
     mechanic: mech
     description: Fatebreaker (or his Image) dashes to the tethered player and executes either [a:bow-shock] or [a:sinblaze].
   bow-shock:
@@ -602,14 +645,14 @@ actions:
   # Phase 2
   mirror-mirror:
     id: 40179
-    source: 17823
+    actor: usurper-of-frost
     mechanic: mech.prepare
     description: |
       Summons two red mirrors and one blue mirror.
       The blue mirror executes the same mechanics Usurper of Frost executes at the same time. The red mirrors execute those mechanics with a slight delay.
   mirror-image:
     id: 40180
-    source: 17823
+    actor: usurper-of-frost
     mechanic: mech.prepare
     description: Summons an untargetable Oracle's Reflection (the unarmoured version of Usurper of Frost).
   frost-armor:
@@ -636,7 +679,7 @@ actions:
         duration: 36000
   quadruple-slap:
     id: 40191
-    source: 17823
+    actor: usurper-of-frost
     mechanic: tb.mt
     description: Heavy two-hit tankbuster. Each hit inflicts a cleansable [s:physical-vulnerability-up].
     resolve: Either [a:esuna] the debuff or use [t:invuln]. PF prefers to invuln. Be aware that you still need to [a:esuna] the debuff or [t:tankswap] afterwards, as Usurper of Frost's auto-attacks deal physical damage.
@@ -647,14 +690,14 @@ actions:
         id: quadruple-slap-hit
   quadruple-slap-hit:
     id: 40192
-    source: 17823
+    actor: usurper-of-frost
     name: Quadruple Slap (Hit)
     mechanic: tb.mt
     damage: 522000
     description: An individual hit of the tankbuster. Inflicts [s:physical-vulnerability-up].
   diamond-dust:
     id: 40197
-    source: 17823
+    actor: usurper-of-frost
     mechanic: mech.trio
     emphasis: more
     players: 8
@@ -762,31 +805,31 @@ actions:
     description: An eight-pronged star-shaped AoE emerging from where players dropped their [Frigid Stones](a:frigid-stone).
   twin-stillness:
     id: 40196
-    source: 17824
+    actor: oracles-reflection
     mechanic: aoe
     shape: cone
     description: Cleaves a 270° arc in front of Oracle's Reflection, then cleaves a 90° arc behind her. Either hit means instant death.
   twin-silence:
     id: 40194
-    source: 17824
+    actor: oracles-reflection
     mechanic: aoe
     shape: cone
     description: Cleaves a 90° arc behind Oracle's Reflection, then cleaves a 270° arc in front of her. Either hit means instant death.
   axe-kick:
     id: 40202
-    source: 17824
+    actor: oracles-reflection
     mechanic: aoe
     shape: chariot
     description: A massive circle AoE centered on the boss. Leaves only the edges of the arena safe.
   scythe-kick:
     id: 40203
-    source: 17823
+    actor: usurper-of-frost
     mechanic: aoe
     shape: dynamo
     description: A narrow donut AoE centered on the boss. Leaves only the center of the boss safe.
   reflected-scythe-kick:
     id: 40205
-    source: 17825
+    actor: frozen-mirror
     mechanic: aoe
     shape: dynamo
     description: Same as [a:scythe-kick], but centered on a mirror.
@@ -804,7 +847,7 @@ actions:
         duration: 36000
   heavenly-strike:
     id: 40207
-    source: 17823
+    actor: usurper-of-frost
     mechanic: mech.knockback.unavoidable
     damage: 0
     description: Knockback for about two thirds of the arena's radius in distance, emerging from the boss.
@@ -823,7 +866,7 @@ actions:
         duration: 960
   hallowed-ray:
     id: 40211
-    source: 17823
+    actor: usurper-of-frost
     mechanic: stack
     shape: line
     damage: 190804
@@ -832,7 +875,7 @@ actions:
       Does not inflict [s:mark-of-mortality:180s] if taken with less than 8 players and can be survived with sufficient mitigation.
   light-rampant:
     id: 40212
-    source: 17823
+    actor: usurper-of-frost
     mechanic: mech.trio
     emphasis: more
     players: 8
@@ -953,7 +996,7 @@ actions:
     description: Placeholder description
   hiemal-storm:
     id: 40255
-    source: 17827
+    actor: crystal-of-light
     mechanic: aoe.puddle
     shape: chariot
     count: 4
@@ -967,7 +1010,7 @@ actions:
     description: Placeholder description
   sinbound-blizzard-iii:
     id: 40258
-    source: 17828
+    actor: crystal-of-darkness
     mechanic: aoe.delayed
     shape: cone
     count: 4
@@ -991,7 +1034,7 @@ actions:
   # Phase 3
   darkest-dance:
     id: 40181
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: tb.far
     shape: chariot
     description: Placeholder description
@@ -1002,7 +1045,7 @@ actions:
       id: darkest-dance-kb
   darkest-dance-hit:
     id: 40182
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: tb.far
     shape: chariot
     damage: 680000
@@ -1012,7 +1055,7 @@ actions:
         duration: 4000
   darkest-dance-kb:
     id: 40183
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: mech.knockback
     damage: 16000
     description: Placeholder description
@@ -1031,12 +1074,12 @@ actions:
         duration: 12000
   hells-judgment:
     id: 40265
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: raidwide.sethp
     description: Placeholder description
   ultimate-relativity:
     id: 40266
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: raidwide
     emphasis: more
     damage: 200520
@@ -1109,12 +1152,12 @@ actions:
       status: stun
   spell-in-waiting-refrain:
     id: 40269
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: mech.prepare
     description: Placeholder description
   dark-water-iii-cast:
     id: 40270
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: mech.status
     description: Inflicts [s:spell-in-waiting:-dark-water-iii] on each player, with staggered timers.
     inflicts:
@@ -1170,39 +1213,39 @@ actions:
     description: Placeholder description
   shockwave-pulsar:
     id: 40282
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: raidwide
     damage: 165080
     description: Placeholder description
   shell-crusher:
     id: 40287
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: stack.party
     shape: chariot
     damage: 124393
     description: Full party stack. Does not inflict [s:mark-of-mortality:180s].
   spirit-taker:
     id: 40289
-    source: 17835
+    actor: oracle-of-darkness-2
     mechanic: spread
     shape: chariot
     damage: 70369
     description: Oracle of Darkness leaps onto a random player. Any player too close to them is knocked into the wall.
   black-halo:
     id: 40290
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: tb.stack
     shape: cone
     damage: 373386
     description: Placeholder description
   speed:
     id: 40293
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: mech.prepare
     description: Tethers to five hourglasses, [quickening](a:quicken) 3 (via a yellow tether) while [slowing](a:slow) 2 (via a purple tether).
   speed-ct:
     id: 40293
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: mech.prepare
     description: Tethers to four hourglasses, [quickening](a:quicken) 2 (via a yellow tether) while [slowing](a:slow) 2 (via a purple tether).
   quicken:
@@ -1217,7 +1260,7 @@ actions:
     description: Placeholder description
   apocalypse:
     id: 40296
-    source: 17831
+    actor: oracle-of-darkness
     mechanic: mech
     emphasis: more
     compact: full
@@ -1275,7 +1318,7 @@ actions:
   # Phase 4
   edge-of-oblivion:
     id: 40174
-    source: 17841
+    actor: fragment-of-fate
     mechanic: raidwide
     damage: 62825
     description: Simple raidwide cast by Fragment of Fate.
@@ -1301,7 +1344,7 @@ actions:
         duration: 16000
   hallowed-wings:
     id: 40228
-    source: 17833
+    actor: usurper-of-frost-2
     mechanic: aoe
     shape: halfroom
     description: Standard half-room cleave on the side of Usurper's glowing wing.
@@ -1313,7 +1356,7 @@ actions:
     description: Invisible baited AoE that hits 10 times in rapid succession on all players' past positions. Inflicts [s:damage-down:180s].
   darklit-dragonsong:
     id: 40239
-    source: 17833
+    actor: usurper-of-frost-2
     mechanic: mech
     emphasis: more
     players: 8
@@ -1351,7 +1394,7 @@ actions:
     description: A dragonhead detonates as a result of a player coming into contact with it. Cleanses [s:wyrmclaw] and leaves behind a puddle that cleanses [s:wyrmfang:40s].
   materialization:
     id: 40246
-    source: 17833
+    actor: usurper-of-frost-2
     mechanic: mech.arena
     description: |
       Summons Fragment of Fate, a crystal containing Gaia's memories. Throughout this phase, this crystal takes several instances of unavoidable damage from Oracle of Darkness and Usurper of Frost, ultimately leaving it at 1 HP at the end of the phase.
@@ -1391,7 +1434,7 @@ actions:
       - If more than one player is dead at the end of [a:akh-morn] or the bosses' HP is not balanced, it may be preferable to sacrifice the main target by letting them solo the stack.
   tidal-light:
     id: 40251
-    source: 17833
+    actor: usurper-of-frost-2
     mechanic: aoe.exaflares
     shape: line
     description: Placeholder description
@@ -1414,7 +1457,7 @@ actions:
     description: Placeholder description
   somber-dance:
     id: 40283
-    source: 17835
+    actor: oracle-of-darkness-2
     mechanic: tb.far
     shape: chariot
     description: Placeholder description
@@ -1425,7 +1468,7 @@ actions:
       id: somber-dance-close
   somber-dance-far:
     id: 40284
-    source: 17835
+    actor: oracle-of-darkness-2
     mechanic: tb.far
     shape: chariot
     damage: 290000
@@ -1435,14 +1478,14 @@ actions:
         duration: 4000
   somber-dance-close:
     id: 40285
-    source: 17835
+    actor: oracle-of-darkness-2
     mechanic: tb.close
     shape: chariot
     damage: 290000
     description: Placeholder description
   crystallize-time:
     id: 40298
-    source: 17835
+    actor: oracle-of-darkness-2
     mechanic: mech.trio
     emphasis: more
     players: 8
@@ -1526,14 +1569,14 @@ actions:
       description: Both Usurper of Frost and Oracle of Darkness become targetable.
   maelstrom:
     id: 40299
-    source: 17837
+    actor: sorrows-hourglass
     mechanic: aoe
     shape: defamation
     count: 2
     description: A Sorrow's Hourglass detonates in a large circle, inflicting [s:damage-down:180s] on anyone hit.
   hallowed-wings-kb:
     id: 40332
-    source: 17833
+    actor: usurper-of-frost-2
     mechanic: mech.knockback
     damage: 151018
     description: Placeholder description
@@ -1574,13 +1617,13 @@ actions:
     description: Placeholder description
   polarizing-paths:
     id: 40234
-    source: 17839
+    actor: pandora
     mechanic: aoe.aftershock
     shape: line
     description: The line left behind by [a:cruel-path-of-light] and [a:cruel-path-of-darkness] explodes, inflicting [s:damage-down:180s] on anyone inside.
   fulgent-blade:
     id: 40306
-    source: 17839
+    actor: pandora
     mechanic: mech
     players: 8
     damage: 200557
@@ -1617,7 +1660,7 @@ actions:
         duration: 960
   wings-dark-and-light-cleave:
     id: 40314
-    source: 17839
+    actor: pandora
     mechanic: tb.mt
     shape: halfroom
     damage: 452250
@@ -1663,7 +1706,7 @@ actions:
   polarizing-strikes-cast:
     id: 40316
     caption: Cast
-    source: 17839
+    actor: pandora
     mechanic: mech
     description: Placeholder description
   cruel-path-of-light:
@@ -1690,7 +1733,7 @@ actions:
         duration: 16000
   paradise-regained:
     id: 40319
-    source: 17839
+    actor: pandora
     mechanic: mech
     compact: trim
     description: Placeholder description
@@ -1721,7 +1764,7 @@ actions:
         duration: 7000
   pandoras-box:
     id: 40326
-    source: 17839
+    actor: pandora
     mechanic: raidwide.lb
     damage: 824919
     description: Placeholder description

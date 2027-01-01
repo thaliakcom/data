@@ -12,6 +12,10 @@ HP: 118583808
 wip: full
 description: ""
 alias: [r7s]
+actors:
+  brute-abombinator:
+    id: 18307
+    name: Brute Abombinator
 status:
   damage-down:
     id: 2911
@@ -54,7 +58,7 @@ status:
 actions:
   brutal-impact-6x:
     id: 42331
-    source: 18307
+    actor: brute-abombinator
     mechanic: raidwide
     description: |
       Standard raidwide.
@@ -74,7 +78,7 @@ actions:
       id: brutal-impact-hit
   brutal-impact-7x:
     id: 42331
-    source: 18307
+    actor: brute-abombinator
     mechanic: raidwide
     description: Placeholder description
     children:
@@ -94,7 +98,7 @@ actions:
       id: brutal-impact-hit
   brutal-impact-8x:
     id: 42331
-    source: 18307
+    actor: brute-abombinator
     mechanic: raidwide
     description: Placeholder description
     children:
@@ -116,13 +120,13 @@ actions:
       id: brutal-impact-hit
   brutal-impact-hit:
     id: 42332
-    source: 18307
+    actor: brute-abombinator
     mechanic: raidwide
     damage: 57492
     description: Individual hit of [a:brutal-impact-6x].
   stoneringer:
     id: 42333
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech.prepare
     description: |
       [boss] summons either a blade or a club.
@@ -131,7 +135,7 @@ actions:
       * a ([ms:chariot]) if he's wielding a club.
   smash-here:
     id: 42335
-    source: 18307
+    actor: brute-abombinator
     name: Smash Here
     mechanic: tb.close
     description: |
@@ -146,7 +150,7 @@ actions:
       id: brutal-smash
   smash-there:
     id: 42336
-    source: 18307
+    actor: brute-abombinator
     name: Smash There
     mechanic: tb.far
     description: |
@@ -168,7 +172,7 @@ actions:
     description: A [ms:chariot] if [boss] wields a club, or a [ms:dynamo] if he wields a blade. Inflicts [s:damage-down:30s].
   brutal-smash:
     id: 42341
-    source: 18307
+    actor: brute-abombinator
     mechanic: tb.stack
     shape: chariot
     damage: 358126
@@ -187,7 +191,7 @@ actions:
     description: After [a:spore-sac], 3 tendrils begin to grow from each spore. The ends of each tendril then detonate in a [ms:chariot] AoE. Inflicts [s:damage-down:30s].
   sinister-seeds-1:
     id: 42349
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech
     emphasis: more
     description: |
@@ -255,7 +259,7 @@ actions:
     description: Massive AoEs that detonate wherever [a:sinister-seeds-aoes] were dropped. Inflicts [s:damage-down:30s].
   sinister-seeds-2:
     id: 42349
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech
     emphasis: more
     description: No description yet
@@ -271,7 +275,7 @@ actions:
         duration: 2000
   quarry-swamp:
     id: 42357
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech.los
     description: Inflicts [s:stone-curse:20s] on all players in line of sight with [boss].
     inflicts:
@@ -309,7 +313,7 @@ actions:
         duration: 2000
   neo-bombarian-special:
     id: 42364
-    source: 18307
+    actor: brute-abombinator
     mechanic: raidwide.transition
     damage: 181968
     description: |
@@ -317,13 +321,13 @@ actions:
     resolve: Stand in the center on the northern edge of the arena to be knocked onto the second arena. Failure to do so leads to death.
   grappling-ivy:
     id: 42365
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech.prepare
     description: |
       [boss] grapples to one of the three walls in the second arena. For the rest of this phase, [boss] becomes a [t:wall boss].
   glower-power:
     id: 42373
-    source: 18307
+    actor: brute-abombinator
     mechanic: aoe
     shape: line
     description: A wide line AoE originating from the boss, aimed straight ahead. Inflicts [s:damage-down:30s].
@@ -339,13 +343,13 @@ actions:
         duration: 2000
   revenge-of-the-vines:
     id: 42375
-    source: 18307
+    actor: brute-abombinator
     mechanic: raidwide
     damage: 196357
     description: Heavy raidwide.
   thorny-deathmatch:
     id: 42376
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech.tether.close
     description: |
       [boss] tethers the highest enmity player player with [s:thorns-of-death-i].
@@ -354,7 +358,7 @@ actions:
       Nothing needs to be done initially, but a few seconds later the boss uses [a:abominable-blink], targeting either the highest enmity target or the second-highest. To prevent the main target from having to deal with both the damage from the tether and the flare at the same time, it is recommended to have the off-tank [a:provoke] if the main tank is targeted by [a:abominable-blink].
   sporesplosion:
     id: 42378
-    source: 18307
+    actor: brute-abombinator
     mechanic: aoe
     shape: chariot
     description: |
@@ -378,14 +382,14 @@ actions:
     description: A [a:sporesplosion] AoE explodes.
   demolition-deathmatch:
     id: 42390
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech.tether.close
     description: |
       All 3 vine walls tether to the closest player.
       Unlike [a:thorny-deathmatch], these tethers are not immediately active. Instead, they can be passed around by passing through them for about five seconds, at which point they lock in and inflict [s:thorns-of-death-i] on the tethered player.
   strange-seeds:
     id: 42391
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech
     emphasis: more
     description: |
@@ -415,7 +419,7 @@ actions:
     resolve: Players are still tethered here, so fixed spots near the walls should be used for the stack locations. This also helps make the resulting [starbursts](t:starburst) more predictable.
   powerslam:
     id: 42398
-    source: 18307
+    actor: brute-abombinator
     mechanic: raidwide.transition
     damage: 213112
     description: Raidwide that deals massive damage. Blows a hole in the roof and transitions the fight to the next phase.
@@ -443,7 +447,7 @@ actions:
     resolve: There are only 2 [Slaminators](a:slaminator) in the fight, so it is recommended to have each tank [t:invuln] one while the rest of the party stays out of it.
   debris-deathmatch:
     id: 42416
-    source: 18307
+    actor: brute-abombinator
     mechanic: mech
     emphasis: more
     description: Placeholder description
@@ -454,7 +458,7 @@ actions:
     description: Boss slams the middle of the arena, knocking all players into the wall.
   revenge-of-the-vines-instant:
     id: 42553
-    source: 18307
+    actor: brute-abombinator
     mechanic: raidwide
     damage: 196594
     description: Heavy raidwide, but without a cast bar.
@@ -468,7 +472,7 @@ actions:
       Similar to [a:explosion], this is a [m:raidwide.proximity.fake] attack. It deals massive [t:tankbuster]-level damage to targets in the immediate vicinity and heavy raidwide-level damage to all targets outside of its immediate radius, regardless of distance.
   strange-seeds-2:
     id: 43274
-    source: 18307
+    actor: brute-abombinator
     description: Placeholder description
 timeline:
   - at: 0

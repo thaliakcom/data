@@ -15,6 +15,13 @@ autos:
   type: magic
 description: |
   Facing the enormous monster prison, now bequeathed with its own soul, players must move carefully and strategically around the unusual arena lest they be caught in its unholy webs and be trapped for all eternity...
+actors:
+  bnpc-16157:
+    id: 16157
+  bnpc-16160:
+    id: 16160
+  bnpc-16162:
+    id: 16162
 status:
   bonds:
     id: 3550
@@ -107,7 +114,7 @@ status:
 actions:
   ultima:
     id: 33445
-    source: 16157
+    actor: bnpc-16157
     mechanic: raidwide
     damage: 64000
     description: Heavy raidwide. Inflicts [s:bleeding:15s] and erases any webs (including web bridges) in the arena.
@@ -116,7 +123,7 @@ actions:
         duration: 15000
   soul-grasp:
     id: 33439
-    source: 16157
+    actor: bnpc-16157
     compact: full
     mechanic: tb.stack
     shape: chariot
@@ -143,7 +150,7 @@ actions:
     description: Shared tankbuster on the main target. Damage can split to a maximum of 2 players; if there is more than one other player in the stack, a player will be chosen at random to be dealt the damage. (This will kill a non-tank.)
   dividing-wings:
     id: 33431
-    source: 16157
+    actor: bnpc-16157
     mechanic: mech
     description: |
       Places two wing pillars in the arena that tether to and eventually shoot cones at players.
@@ -159,7 +166,7 @@ actions:
       id: steel-web-hit
   steel-web:
     id: 34595
-    source: 16157
+    actor: bnpc-16157
     mechanic: stack.role
     shape: chariot
     damage: 0
@@ -193,7 +200,7 @@ actions:
         duration: 2960
   pandæmons-holy:
     id: 33446
-    source: 16157
+    actor: bnpc-16157
     mechanic: aoe
     shape: chariot
     description: The entirety of [boss]'s hitbox (and a few inches more) becomes unsafe. Max melee remains safe.
@@ -204,7 +211,7 @@ actions:
     description: The outside of [boss]'s hitbox becomes unsafe.
   wicked-step:
     id: 33433
-    source: 16157
+    actor: bnpc-16157
     compact: trim
     mechanic: tb.towers
     description: |
@@ -229,7 +236,7 @@ actions:
         duration: 18000
   entangling-web:
     id: 34594
-    source: 16157
+    actor: bnpc-16157
     mechanic: aoe.delayed
     shape: chariot
     description: |
@@ -256,7 +263,7 @@ actions:
     description: The [a:entangling-web] drops, dealing heavy damage and entangling everything in its radius in a similar way as [a:steel-web].
   pandæmoniac-pillars:
     id: 33408
-    source: 16157
+    actor: bnpc-16157
     mechanic: towers.single
     description: |
       Eight towers spawn on the central platform and must be soaked.
@@ -291,14 +298,14 @@ actions:
         duration: 15000
   bury:
     id: 33410
-    source: 16160
+    actor: bnpc-16160
     mechanic: towers.single
     damage: 10000
     count: 8
     description: Damage event that happens when one of [a:pandæmoniac-pillars] is soaked.
   peal-of-damnation:
     id: 34736
-    source: 16160
+    actor: bnpc-16160
     mechanic: aoe
     shape: line
     count: 2
@@ -327,7 +334,7 @@ actions:
         duration: 30000
   silkspit:
     id: 33404
-    source: 16157
+    actor: bnpc-16157
     mechanic: spread
     shape: chariot
     description: |
@@ -352,14 +359,14 @@ actions:
         duration: 1000
   dæmoniac-bonds:
     id: 33441
-    source: 16157
+    actor: bnpc-16157
     mechanic: mech
     description: |
       Gives everyone [s:bonds] and either [s:duo-bonds] or [s:tetra-bonds]. Resolves at a later time.
       After receiving the status effects, it is necessary to not only check *which* ones you received ([s:tetra-bonds] or [s:duo-bonds]) but also the durations. While the statuses will always resolve at the same time each pull, the *order* changes, so you must ascertain whether [s:bonds] resolves first or [s:duo-bonds]/[s:tetra-bonds].
   pandæmoniac-meltdown:
     id: 33437
-    source: 16157
+    actor: bnpc-16157
     type: magic
     mechanic: stack.party
     shape: line
@@ -370,7 +377,7 @@ actions:
         duration: 1960
   touchdown:
     id: 33421
-    source: 16157
+    actor: bnpc-16157
     mechanic: aoe
     shape: chariot
     description: |
@@ -421,7 +428,7 @@ actions:
         duration: 960
   pandæmoniac-turrets:
     id: 34735
-    source: 16157
+    actor: bnpc-16157
     mechanic: towers.single
     description: |
       Spawns two rows of 4 towers that must be soaked. This begins a [m:mech.limit]-esque mechanic.
@@ -462,7 +469,7 @@ actions:
           Fourth turret: tank, tank
   peal-of-condemnation:
     id: 33416
-    source: 16160
+    actor: bnpc-16160
     players: 2
     mechanic: stack.intercept
     shape: line
@@ -476,7 +483,7 @@ actions:
         duration: 1960
   pandæmoniac-ray:
     id: 33419
-    source: 16157
+    actor: bnpc-16157
     mechanic: aoe
     shape: halfroom
     description: |
@@ -485,7 +492,7 @@ actions:
       The cleave also summons either 7 or 8 orbs (or "bits") on the side that was cleaved. Each of these will fire a beam.
   jade-passage:
     id: 33420
-    source: 16162
+    actor: bnpc-16162
     mechanic: aoe
     shape: line
     description: Beam fired by the "bits" spawned by [a:pandæmoniac-ray]. Inflicts [s:damage-down:30s]. To avoid, simply step between the bits.
@@ -494,14 +501,14 @@ actions:
         duration: 30000
   pandæmoniac-web:
     id: 34596
-    source: 16157
+    actor: bnpc-16157
     mechanic: mech
     description: |
       Combines [a:steel-web] (on 1 player) and [a:entangling-web] (on 3 players) into one cast.
       All of these abilities (plus the preceding [a:dividing-wings]) resolve at the same time, after which the three players who were consigned to stack receive another set of [a:entangling-web].
   harrowing-hell:
     id: 33423
-    source: 16157
+    actor: bnpc-16157
     compact: full
     mechanic: stack.intercept
     shape: line
@@ -547,7 +554,7 @@ actions:
       Knocks all players back, killing them if they have not established a wall in the back of the arena. This knockback cannot be immuned.
   parted-plumes:
     id: 33429
-    source: 16157
+    actor: bnpc-16157
     compact: full
     mechanic: aoe.rotating
     shape: cone

@@ -15,6 +15,19 @@ autos:
   mechanic: auto.single
   type: magic
   damage: 56000
+actors:
+  doomtrain:
+    id: 18999
+    name: Doomtrain
+  aether:
+    id: 19002
+    name: Aether
+  levin-signal:
+    id: 19000
+    name: Levin Signal
+  doomtrain-2:
+    id: 19003
+    name: Doomtrain
 status:
   vulnerability-up:
     id: 1789
@@ -44,18 +57,18 @@ status:
 actions:
   turret-crossing:
     id: 45628
-    source: 18999
+    actor: doomtrain
     mechanic: mech.prepare
     description: Spawns turrets at the side of the train car. Solid blocks obstruct the lasers, but hazard barriers do not. Inflicts [s:vulnerability-up:60s].
   electray:
     id: 45629
-    source: 18999
+    actor: doomtrain
     mechanic: aoe
     shape: line
     description: The turrets at the side of the train car fire. Solid blocks obstruct the lasers, but hazard barriers do not. Inflicts [s:vulnerability-up:60s].
   runaway-train:
     id: 45638
-    source: 18999
+    actor: doomtrain
     mechanic: mech.phase
     description: |
       Boss summons an orb of aether that transports players into an aetherial realm.
@@ -72,7 +85,7 @@ actions:
       id: overdraught
   overdraught:
     id: 45639
-    source: 19002
+    actor: aether
     mechanic: mech.arena
     description: Transports players into an aetherial realm.
   runaway-train-raidwide:
@@ -90,7 +103,7 @@ actions:
       [boss] grows arms and unleashes a moderate raidwide.
   hail-of-thunder:
     id: 45659
-    source: 18999
+    actor: doomtrain
     mechanic: aoe
     shape: defamation
     description: |
@@ -107,14 +120,14 @@ actions:
     description: Heavy tankbuster on the two highest-enmity targets.
   dead-mans-overdraught:
     id: 45663
-    source: 18999
+    actor: doomtrain
     mechanic: mech.store
     description: |
       [boss] stores either [a:hyperexplosive-plasma] (a [m:stack.partner]) or [a:plasma] (a [m:spread]), as indicated by the number of lightning orbs floating around [boss] during the cast.
       Grants [boss] [s:dead-mans-overdraught].
   third-rail:
     id: 45665
-    source: 18999
+    actor: doomtrain
     mechanic: aoe.delayed
     shape: chariot
     count: 8
@@ -137,7 +150,7 @@ actions:
         duration: 60000
   psychokinesis:
     id: 45668
-    source: 18999
+    actor: doomtrain
     mechanic: mech.arena
     description: |
       [boss] removes some blocks from the train car.
@@ -153,7 +166,7 @@ actions:
         duration: 2000
   dead-mans-express:
     id: 45670
-    source: 18999
+    actor: doomtrain
     mechanic: mech.knockback
     damage: 19682
     description: |
@@ -162,7 +175,7 @@ actions:
       Executes the previously stored [a:dead-mans-overdraught] right after.
   plasma-beam:
     id: 45671
-    source: 19000
+    actor: levin-signal
     mechanic: aoe
     shape: line
     count: 4
@@ -192,7 +205,7 @@ actions:
         duration: 960
   dead-mans-windpipe:
     id: 45677
-    source: 18999
+    actor: doomtrain
     mechanic: mech.pull
     damage: 0
     description: |
@@ -226,7 +239,7 @@ actions:
         duration: 60000
   headlight:
     id: 45692
-    source: 19003
+    actor: doomtrain-2
     mechanic: aoe
     description: Hits all players on top of a block, inflicting [s:vulnerability-up:60s].
   aetherial-ray:
@@ -259,7 +272,7 @@ actions:
         duration: 1960
   derailment-siege-x3:
     id: 45648
-    source: 18999
+    actor: doomtrain
     mechanic: stack.tower
     count: 1
     description: |
@@ -276,7 +289,7 @@ actions:
       id: derailment-siege-hit-final
   derailment-siege-x4:
     id: 45700
-    source: 18999
+    actor: doomtrain
     mechanic: stack.tower
     count: 1
     description: |
@@ -295,7 +308,7 @@ actions:
       id: derailment-siege-hit-final
   derailment-siege-x5:
     id: 45701
-    source: 18999
+    actor: doomtrain
     mechanic: stack.tower
     count: 1
     description: |
@@ -353,7 +366,7 @@ actions:
     description: The final hit of [a:derailment-siege-x3]. Deals double damage.
   derail:
     id: 45709
-    source: 18999
+    actor: doomtrain
     mechanic: mech.arena
     description: |
       [boss] destroys the current train car. Any players still on it when the cast ends are instantly killed.
@@ -381,7 +394,7 @@ actions:
         duration: 1960
   arcane-revelation:
     id: 47527
-    source: 18999
+    actor: doomtrain
     mechanic: mech
     description: |
       Boss summons a diamond in the center of the train car. A beam of lightning periodically travels around this diamond. Also inflicts one tank and one healer with [s:designated-conductor].

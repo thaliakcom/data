@@ -17,6 +17,13 @@ description: |
 autos:
   mechanic: auto.single
   type: physical
+actors:
+  black-cat:
+    id: 17193
+    name: Black Cat
+  copy-cat:
+    id: 17194
+    name: Copy Cat
 status:
   damage-down:
     id: 3304
@@ -94,7 +101,7 @@ status:
 actions:
   quadruple-crossing:
     id: 37948
-    source: 17193
+    actor: black-cat
     mechanic: spread.close
     shape: cone
     count: 4
@@ -146,7 +153,7 @@ actions:
         duration: 29960
   biscuit-maker:
     id: 38037
-    source: 17193
+    actor: black-cat
     mechanic: tb.mt
     compact: trim
     description: |
@@ -160,7 +167,7 @@ actions:
         id: biscuit-maker-hit
   biscuit-maker-hit:
     id: 38038
-    source: 17193
+    actor: black-cat
     mechanic: tb.mt
     damage: 271921
     description: Deals heavy damage and inflicts [s:slashing-resistance-down:4s].
@@ -169,7 +176,7 @@ actions:
         duration: 4000
   nine-lives:
     id: 37985
-    source: 17193
+    actor: black-cat
     mechanic: mech.store
     description: |
       Grants [s:nine-lives] to [boss]. All mechanics executed while in this state are recorded and later stored within a [a:soulshade].
@@ -204,7 +211,7 @@ actions:
         duration: 15000
   soulshade:
     id: 37986
-    source: 17193
+    actor: black-cat
     mechanic: mech.store
     description: |
       Transfers the memory of the last executed mechanic(s) to a newly created clone of [boss].
@@ -212,7 +219,7 @@ actions:
       Dispels [s:nine-lives], [s:one-two-memory], [s:four-crossed-memory], [s:four-swipe-memory], [s:two-swipe-memory], [s:leftward-memory], and [s:rightward-memory].
   quadruple-swipe:
     id: 37981
-    source: 17193
+    actor: black-cat
     mechanic: stack.partner
     shape: chariot
     type: physical
@@ -235,7 +242,7 @@ actions:
         duration: 2000
   leaping-quadruple-crossing:
     id: 37975
-    source: 17193
+    actor: black-cat
     mechanic: spread.close
     shape: cone
     description: "[boss] leaps to either her left or right, then executes [a:quadruple-crossing]."
@@ -244,13 +251,13 @@ actions:
         id: quadruple-crossing
   bloody-scratch:
     id: 38036
-    source: 17193
+    actor: black-cat
     mechanic: raidwide
     damage: 144849
     description: Standard raidwide.
   mouser:
     id: 37953
-    source: 17193
+    actor: black-cat
     mechanic: aoe.memory
     shape: rect
     description: |
@@ -302,7 +309,7 @@ actions:
         duration: 29960
   copycat:
     id: 37957
-    source: 17193
+    actor: black-cat
     mechanic: mech
     description: |
       Creates a clone of [boss] at the western edge of the arena.
@@ -310,7 +317,7 @@ actions:
       The targeted player receives a paw marker atop their head.
   elevate-and-eviscerate:
     id: 37958
-    source: 17194
+    actor: copy-cat
     mechanic: mech
     players: 1
     description: |
@@ -334,7 +341,7 @@ actions:
       id: elevate-and-eviscerate-slam
   elevate-and-eviscerate-knock:
     id: 37958
-    source: 17194
+    actor: copy-cat
     name: Elevate and Eviscerate (Knockup)
     mechanic: mech
     description: |
@@ -355,7 +362,7 @@ actions:
         duration: 3000
   elevate-and-eviscerate-slam:
     id: 37960
-    source: 17194
+    actor: copy-cat
     name: Elevate and Eviscerate (Slam)
     mechanic: mech
     description: |
@@ -400,7 +407,7 @@ actions:
         duration: 2000
   shockwave-kb:
     id: 37963
-    source: 17193
+    actor: black-cat
     mechanic: mech.knockback.unavoidable
     type: magic
     damage: 7760
@@ -416,7 +423,7 @@ actions:
         id: grimalkin-gale
   leaping-one-two-paw:
     id: 37967
-    source: 17193
+    actor: black-cat
     mechanic: aoe
     shape: halfroom
     description: "[boss] leaps to either her left or right, then executes [a:one-two-paw]."
@@ -427,7 +434,7 @@ actions:
         id: one-two-paw-hit
   tempestuous-tear:
     id: 38019
-    source: 17193
+    actor: black-cat
     mechanic: stack.healers
     shape: line
     description: "[ms:line:c] stacks on both healers, originating from the boss."
@@ -469,7 +476,7 @@ actions:
         duration: 1960
   overshadow:
     id: 38039
-    source: 17193
+    actor: black-cat
     mechanic: stack.party
     shape: line
     damage: 118467
@@ -479,7 +486,7 @@ actions:
       This attack can never target the player targeted by [a:elevate-and-eviscerate].
   raining-cats:
     id: 39611
-    source: 17193
+    actor: black-cat
     mechanic: mech
     description: |
       4 sets of 2 targeted cones and 2 stacks.
@@ -608,7 +615,7 @@ actions:
     description: Individual line-chariot hit combination of [a:predaceous-pounce]. Inflicts [s:damage-down].
   mouser-enrage:
     id: 37953
-    source: 17193
+    actor: black-cat
     mechanic: enrage.soft
     description: |
       Like [a:mouser], but this time executes 32 AoEs across 8 steps (4 per step).

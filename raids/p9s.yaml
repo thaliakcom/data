@@ -16,6 +16,10 @@ autos:
 description: >
   A variety encounter, as [boss] eats souls for breakfast, then adopts their aspects. While most of the fight revolves around simple AoE avoidance and stack/spread mechanics,
   [boss] executes a dangerous [m:mech.limit] mechanic in the middle of the fight, one of the most lethal mechanics a first floor has ever had.
+actors:
+  kokytos:
+    id: 16087
+    name: Kokytos
 status:
   lightning-vuln:  # Lightning Resistance Down II
     id: 2095
@@ -550,7 +554,7 @@ actions:
     damage: 80000
   lc2:
     id: 33211
-    source: 16087
+    actor: kokytos
     resolve: |
       As the [a:icemeld]s come out quite fast, it is recommended to place the *1* and *2* players both on the outside of the arena, then swap *3* for *1* once *1* resolves, and *4* for *2* once *2* resolves.
       The rest of the party must stack outside of [a:icemeld] range and pay attention to [boss]'s cast: either [a:front-firestrikes] or [a:rear-firestrikes]. At the end of the cast (which happens between the resolution of the *2* and *3* [a:icemeld]s), [boss] will dash towards a random non-numbered player and hit them with [a:pyremeld]. Like [a:firemeld], [a:pyremeld] is a proximity-based attack, dealing more damage the closer the targeted player is to [boss]'s initial position, but unlike [a:firemeld] it is also a *stack*.
@@ -625,7 +629,7 @@ actions:
     description: A [ms:dynamo] centered on the boss, leaving only [boss]'s hitbox safe. Inflicts [s:damage-down:30s].
   front-firestrikes:
     id: 34702
-    source: 16087
+    actor: kokytos
     resolve: After the jump, all players in the stack should move closer to the wall to face the [a:swinging-kick-cast-front] into the wall and avoid killing the [a:icemeld] players, who are too far away to dodge.
     mechanic: mech.distance
     description: Similar to [a:front-comb], [t:stores] a frontal [a:swinging-kick-cast-front] that will be executed after a [a:pyremeld]. After [a:pyremeld], the boss turns toward the target it just jumped on.

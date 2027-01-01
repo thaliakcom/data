@@ -16,6 +16,16 @@ autos:
   damage: 49211
 description: ''
 wip: [guide, diagrams]
+actors:
+  zelenia:
+    id: 18374
+    name: Zelenia
+  zelenias-shade:
+    id: 18378
+    name: Zelenia's Shade
+  briar-thorn:
+    id: 18375
+    name: Briar Thorn
 status:
   thorny-vine:
     id: 445
@@ -66,7 +76,7 @@ actions:
     description: Placeholder description
   holy-hazard:
     id: 43065
-    source: 18374
+    actor: zelenia
     mechanic: aoe
     shape: sides
     description: An AoE that leave only four conal tiles safe. Is immediately followed by another AoE that is rotated directly clockwise or counter-clockwise of the first.
@@ -85,7 +95,7 @@ actions:
         duration: 1960
   thorned-catharsis:
     id: 43166
-    source: 18374
+    actor: zelenia
     mechanic: raidwide
     damage: 158002
     description: Placeholder description
@@ -113,7 +123,7 @@ actions:
         duration: 1960
   escelons-fall:
     id: 43181
-    source: 18374
+    actor: zelenia
     mechanic: mech.close-or-far
     shape: cone
     description: Placeholder description
@@ -138,12 +148,12 @@ actions:
         duration: 4960
   bud-of-valor:
     id: 43186
-    source: 18374
+    actor: zelenia
     mechanic: mech.prepare
     description: Placeholder description
   spearpoint-push:
     id: 43187
-    source: 18378
+    actor: zelenias-shade
     mechanic: aoe
     shape: halfroom
     description: Placeholder description. Inflicts [s:vulnerability-up:60s].
@@ -152,7 +162,7 @@ actions:
         duration: 60000
   blessed-barricade:
     id: 43189
-    source: 18374
+    actor: zelenia
     mechanic: mech.arena
     description: Placeholder description
     children:
@@ -188,7 +198,7 @@ actions:
       description: "[boss:c] becomes targetable."
   roseblood-bloom:
     id: 43193
-    source: 18374
+    actor: zelenia
     mechanic: mech.arena
     emphasis: more
     description: Placeholder description
@@ -207,18 +217,18 @@ actions:
     description: Places a lingering AoE in the center of the arena that inflicts a lethal [s:bleeding] DoT when stepped into.
   emblazon-cast:
     id: 43195
-    source: 18374
+    actor: zelenia
     mechanic: mech.status
     description: Placeholder description
   alexandrian-holy:
     id: 43200
-    source: 18378
+    actor: zelenias-shade
     mechanic: towers.single
     damage: 0
     description: Placeholder description
   encircling-thorns:
     id: 43203
-    source: 18374
+    actor: zelenia
     mechanic: mech.tether.snappable
     description: Placeholder description
   rose-red:
@@ -228,7 +238,7 @@ actions:
     description: Placeholder description
   valorous-ascension:
     id: 43206
-    source: 18374
+    actor: zelenia
     mechanic: raidwide
     description: Placeholder description
     children:
@@ -255,7 +265,7 @@ actions:
     description: Placeholder description
   valorous-ascension-4:
     id: 43210
-    source: 18375
+    actor: briar-thorn
     mechanic: aoe
     shape: line
     count: 2
@@ -282,7 +292,7 @@ actions:
     description: Placeholder description
   stock-break:
     id: 43221
-    source: 18374
+    actor: zelenia
     mechanic: stack.party
     shape: chariot
     description: Placeholder description
@@ -363,7 +373,7 @@ actions:
         duration: 60000
   roseblood-2nd-bloom:
     id: 43540
-    source: 18374
+    actor: zelenia
     mechanic: mech.arena
     emphasis: more
     description: Placeholder description
@@ -376,7 +386,7 @@ actions:
       id: alexandrian-thunder-iv
   roseblood-3rd-bloom:
     id: 43541
-    source: 18374
+    actor: zelenia
     mechanic: mech.arena
     emphasis: more
     description: Placeholder description
@@ -393,7 +403,7 @@ actions:
       id: explosion
   roseblood-4th-bloom:
     id: 43542
-    source: 18374
+    actor: zelenia
     mechanic: mech.arena
     emphasis: more
     description: Placeholder description
@@ -412,7 +422,7 @@ actions:
       id: alexandrian-banish-iii
   roseblood-5th-bloom:
     id: 43543
-    source: 18374
+    actor: zelenia
     mechanic: mech.arena
     emphasis: more
     description: Placeholder description
@@ -431,7 +441,7 @@ actions:
       id: valorous-ascension-4
   roseblood-6th-bloom:
     id: 43544
-    source: 18374
+    actor: zelenia
     mechanic: mech.arena
     emphasis: more
     description: Placeholder description

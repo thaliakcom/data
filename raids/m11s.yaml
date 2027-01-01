@@ -17,6 +17,16 @@ autos:
 wip: [diagrams]
 description: ""
 alias: [r11s]
+actors:
+  the-tyrant:
+    id: 19180
+    name: The Tyrant
+  comet:
+    id: 19181
+    name: Comet
+  the-tyrant-2:
+    id: 19178
+    name: The Tyrant
 status:
   damage-down:
     id: 2911
@@ -59,13 +69,13 @@ status:
 actions:
   crown-of-arcadia:
     id: 46086
-    source: 19180
+    actor: the-tyrant
     mechanic: raidwide
     damage: 226347
     description: Standard raidwide.
   raw-steel-trophy-scythe:
     id: 46115
-    source: 19180
+    actor: the-tyrant
     name: Raw Steel Trophy (Scythe)
     mechanic: combination
     shape: cone
@@ -97,7 +107,7 @@ actions:
         duration: 1960
   raw-steel-trophy-axe:
     id: 46114
-    source: 19180
+    actor: the-tyrant
     name: Raw Steel Trophy (Axe)
     mechanic: combination
     shape: chariot
@@ -112,7 +122,7 @@ actions:
       id: impact
   raw-steel-axe:
     id: 46091
-    source: 19180
+    actor: the-tyrant
     mechanic: tb.stack
     shape: chariot
     damage: 450855
@@ -132,12 +142,12 @@ actions:
         duration: 1960
   trophy-weapons:
     id: 46102
-    source: 19180
+    actor: the-tyrant
     mechanic: mech.prepare
     description: "[boss:c] summons an axe, scythe, and blade in a triangular pattern around the arena."
   assault-evolved:
     id: 46103
-    source: 19180
+    actor: the-tyrant
     mechanic: mech
     emphasis: more
     description: |
@@ -166,7 +176,7 @@ actions:
       id: assault-evolved-mech
   assault-evolved-dash:
     id: 46404
-    source: 19180
+    actor: the-tyrant
     name: Assault Evolved (Dash)
     mechanic: mech
     description: "[boss:c] dashes to the next weapon."
@@ -247,7 +257,7 @@ actions:
         duration: 30000
   void-stardust:
     id: 46098
-    source: 19180
+    actor: the-tyrant
     mechanic: aoe.delayed
     shape: chariot
     compact: full
@@ -312,7 +322,7 @@ actions:
     description: "[m:stack:c] on a random (telegraphed) player."
   dance-of-domination-trophy:
     id: 47035
-    source: 19180
+    actor: the-tyrant
     mechanic: mech
     emphasis: more
     compact: full
@@ -367,7 +377,7 @@ actions:
     description: The white lines on the floor resolve as wide line AoEs.
   charybdistopia:
     id: 46117
-    source: 19180
+    actor: the-tyrant
     mechanic: raidwide.sethp
     description: Sets all players' HP to 1 and engulfs the arena in a whirling tornado.
   charybdis:
@@ -376,7 +386,7 @@ actions:
     description: Kills any player entering a tornado during [a:ultimate-trophy-weapons].
   ultimate-trophy-weapons:
     id: 47085
-    source: 19180
+    actor: the-tyrant
     mechanic: mech
     emphasis: more
     compact: full
@@ -422,7 +432,7 @@ actions:
       id: powerful-gust
   assault-apex:
     id: 47086
-    source: 19180
+    actor: the-tyrant
     mechanic: mech
     description: Like [a:assault-evolved], but even more evolved.
   powerful-gust:
@@ -437,7 +447,7 @@ actions:
         duration: 3000
   immortal-reign:
     id: 46120
-    source: 19180
+    actor: the-tyrant
     mechanic: mech
     description: "[boss:c]'s hair begins glowing red."
   one-and-only:
@@ -447,7 +457,7 @@ actions:
     description: Heavy raidwide. Engulfs the arena in flames.
   great-wall-of-fire:
     id: 46123
-    source: 19180
+    actor: the-tyrant
     mechanic: tb.stack
     shape: line
     description: |
@@ -471,7 +481,7 @@ actions:
       id: great-wall-of-fire-explosion
   great-wall-of-fire-hit:
     id: 46124
-    source: 19180
+    actor: the-tyrant
     name: Great Wall of Fire (Hit)
     mechanic: tb.stack
     shape: line
@@ -491,7 +501,7 @@ actions:
         duration: 30000
   orbital-omen:
     id: 46130
-    source: 19180
+    actor: the-tyrant
     mechanic: aoe.memory
     shape: grid
     compact: full
@@ -548,7 +558,7 @@ actions:
         duration: 30000
   meteorain:
     id: 46132
-    source: 19180
+    actor: the-tyrant
     mechanic: mech
     emphasis: more
     compact: trim
@@ -609,7 +619,7 @@ actions:
       id: triple-tyrannhilation
   fearsome-fireball:
     id: 46138
-    source: 19180
+    actor: the-tyrant
     mechanic: stack.intercept
     shape: line
     cast: 5000
@@ -625,7 +635,7 @@ actions:
       The first [a:fearsome-fireball] must be intercepted by a tank, as no comets are available yet. All other [a:fearsome-fireball]s must be intercepted by a comet, as both tanks are busy with [a:foregone-fatality] at that time.
   cosmic-kiss:
     id: 46133
-    source: 19181
+    actor: comet
     mechanic: mech.comet
     count: 2
     damage: 55264
@@ -638,7 +648,7 @@ actions:
         duration: 19960
   foregone-fatality:
     id: 46134
-    source: 19178
+    actor: the-tyrant-2
     mechanic: tb.tether
     count: 2
     damage: 360215
@@ -649,13 +659,13 @@ actions:
         duration: 3000
   explosion-comet:
     id: 46136
-    source: 19181
+    actor: comet
     mechanic: aoe
     shape: chariot
     description: A comet explodes in a moderately sized [ms:chariot] AoE.
   triple-tyrannhilation:
     id: 46140
-    source: 19180
+    actor: the-tyrant
     mechanic: mech.los
     description: Three hits in rapid succession, each of which instantly kills any player and destroys any comet in line of sight.
     children:
@@ -681,7 +691,7 @@ actions:
       **Note:** While the soon-to-be-destroyed part of the arena is telegraphed with a standard yellow AoE indicator, this is not actually an AoE and is safe to stand in. It does not deal any damage.
   majestic-meteor:
     id: 46144
-    source: 19180
+    actor: the-tyrant
     mechanic: mech
     emphasis: more
     compact: trim
@@ -789,7 +799,7 @@ actions:
         duration: 3000
   massive-meteor:
     id: 46152
-    source: 19180
+    actor: the-tyrant
     mechanic: stack
     shape: chariot
     count: 2
@@ -832,7 +842,7 @@ actions:
       * After picking up the platform, he bends one knee in preparation for the throw. Whichever knee he bends is the side he'll throw towards and is **unsafe**.
   ecliptic-stampede:
     id: 46162
-    source: 19180
+    actor: the-tyrant
     mechanic: mech
     emphasis: more
     compact: full
@@ -1004,7 +1014,7 @@ actions:
       **Recommendation**: This guide's general recommendation that works in all party comps is to take the first tower as a full party, have tanks use the aforementioned double [t:invuln] strat on the second tower, and have the entire party stack for the last tower, with tanks using short cooldowns such as [a:tbn] or [a:intervention] on low-defense players (such as physical rangeds and healers).
   heartbreak-kick-1:
     id: 46173
-    source: 19180
+    actor: the-tyrant
     mechanic: stack.tower
     description: A tower spawns in the middle of the arena that must be shared by as many players as possible. Hits 5 times. Deals heavy damage.
     children:
@@ -1020,7 +1030,7 @@ actions:
       id: heartbreak-kick-hit
   heartbreak-kick-2:
     id: 46173
-    source: 19180
+    actor: the-tyrant
     mechanic: stack.tower
     description: A tower spawns in the middle of the arena that must be shared by as many players as possible. Hits 6 times. Deals heavy damage.
     children:
@@ -1038,7 +1048,7 @@ actions:
       id: heartbreak-kick-hit
   heartbreak-kick-3:
     id: 46173
-    source: 19180
+    actor: the-tyrant
     mechanic: stack.tower
     description: A tower spawns in the middle of the arena that must be shared by as many players as possible. Hits 7 times. Deals heavy damage.
     children:

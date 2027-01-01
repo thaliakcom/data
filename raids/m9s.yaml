@@ -17,6 +17,16 @@ autos:
 wip: [diagrams]
 description: ""
 alias: [r9s]
+actors:
+  vamp-fatale:
+    id: 19167
+    name: Vamp Fatale
+  vampette-fatale:
+    id: 19503
+    name: Vampette Fatale
+  charnel-cell:
+    id: 19171
+    name: Charnel Cell
 status:
   damage-down:
     id: 2911
@@ -84,7 +94,7 @@ status:
 actions:
   killer-voice:
     id: 45956
-    source: 19167
+    actor: vamp-fatale
     mechanic: raidwide
     damage: 171435
     description: Standard raidwide. Deals moderate damage.
@@ -127,7 +137,7 @@ actions:
       id: blast-beat-bat
   blast-beat-bat:
     id: 45941
-    source: 19503
+    actor: vampette-fatale
     name: Blast Beat (Bat)
     mechanic: aoe
     shape: chariot
@@ -151,7 +161,7 @@ actions:
         duration: 1960
   brutal-rain-1:
     id: 45917
-    source: 19167
+    actor: vamp-fatale
     mechanic: stack.party
     shape: chariot
     compact: full
@@ -167,7 +177,7 @@ actions:
       id: brutal-rain-hit
   brutal-rain-2:
     id: 45917
-    source: 19167
+    actor: vamp-fatale
     mechanic: stack.party
     shape: chariot
     compact: full
@@ -185,7 +195,7 @@ actions:
       id: brutal-rain-hit
   brutal-rain-3:
     id: 45917
-    source: 19167
+    actor: vamp-fatale
     mechanic: stack.party
     shape: chariot
     compact: full
@@ -282,7 +292,7 @@ actions:
         duration: 30000
   aetherletting:
     id: 45967
-    source: 19167
+    actor: vamp-fatale
     mechanic: mech
     emphasis: more
     compact: full
@@ -405,7 +415,7 @@ actions:
         duration: 30000
   hell-in-a-cell:
     id: 45973
-    source: 19167
+    actor: vamp-fatale
     mechanic: mech
     emphasis: more
     compact: trim
@@ -444,7 +454,7 @@ actions:
         duration: 25000
   blood-lash:
     id: 45977
-    source: 19171
+    actor: charnel-cell
     mechanic: auto.single
     damage: 72475
     description: Constant damage dealt to the inmate of a [a:hell-in-a-cell] while the cell is active.
@@ -471,7 +481,7 @@ actions:
     resolve: Place the cone in the large gap.
   undead-deathmatch:
     id: 45984
-    source: 19167
+    actor: vamp-fatale
     mechanic: mech
     emphasis: more
     compact: full
@@ -510,7 +520,7 @@ actions:
     description: The [stack towers](m:stack.tower) resolve and bats tether to the 4 closest players, see [a:undead-deathmatch].
   sanguine-scratch:
     id: 45988
-    source: 19167
+    actor: vamp-fatale
     mechanic: aoe.alternating
     shape: cone
     compact: full
@@ -551,7 +561,7 @@ actions:
         duration: 30000
   breakdown-drop:
     id: 45992
-    source: 19503
+    actor: vampette-fatale
     mechanic: aoe
     shape: chariot
     description: The bat executes a [ms:chariot] AoE on its position. Inflicts [s:damage-down:30s].
@@ -560,7 +570,7 @@ actions:
         duration: 30000
   breakwing-beat:
     id: 45993
-    source: 19503
+    actor: vampette-fatale
     mechanic: aoe
     shape: dynamo
     description: The bat executes a [ms:dynamo] AoE on its position.

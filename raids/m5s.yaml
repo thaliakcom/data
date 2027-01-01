@@ -17,6 +17,10 @@ autos:
 description: ''
 wip: [guide, diagrams]
 alias: [r5s]
+actors:
+  dancing-green:
+    id: 18361
+    name: Dancing Green
 status:
   damage-down:
     id: 2911
@@ -103,7 +107,7 @@ actions:
         duration: 30000
   ensemble-assemble:
     id: 39474
-    source: 18361
+    actor: dancing-green
     mechanic: mech.prepare
     description: Assembles a row of frogs at the northern edge of the arena.
   minor-freak-out:
@@ -169,7 +173,7 @@ actions:
         duration: 30000
   arcady-night-encore:
     id: 41840
-    source: 18361
+    actor: dancing-green
     mechanic: mech
     emphasis: more
     compact: full
@@ -261,7 +265,7 @@ actions:
         duration: 30000
   frogtourage-finale:
     id: 42209
-    source: 18361
+    actor: dancing-green
     mechanic: mech.prepare
     description: Summons another ensemble of frogs at the northern edge of the arena in preparation for the [m:enrage].
   deep-cut:
@@ -278,13 +282,13 @@ actions:
         duration: 1960
   celebrate-good-times:
     id: 42787
-    source: 18361
+    actor: dancing-green
     mechanic: raidwide
     damage: 180189
     description: Standard raidwide.
   do-the-hustle:
     id: 42788
-    source: 18361
+    actor: dancing-green
     mechanic: aoe
     shape: halfroom
     description: Hits the indicated side with a [ms:halfroom].
@@ -366,7 +370,7 @@ actions:
     description: Placeholder description
   4-snap-twist-&-drop-the-needle:
     id: 42809
-    source: 18361
+    actor: dancing-green
     mechanic: aoe
     shape: halfroom
     compact: full
@@ -414,7 +418,7 @@ actions:
     description: The last [ms:halfroom] on the opposite side.
   funky-floor:
     id: 42834
-    source: 18361
+    actor: dancing-green
     mechanic: mech.arena
     description: |
       Begins alternating AoEs within the arena tiles.
@@ -425,7 +429,7 @@ actions:
         duration: 30000
   ride-the-waves:
     id: 42836
-    source: 18361
+    actor: dancing-green
     mechanic: aoe.exaflares
     shape: rect
     description: |
@@ -437,7 +441,7 @@ actions:
         duration: 30000
   disco-infernal:
     id: 42838
-    source: 18361
+    actor: dancing-green
     mechanic: mech
     emphasis: more
     players: 8
@@ -468,12 +472,12 @@ actions:
         duration: 1960
   frogtourage:
     id: 42847
-    source: 18361
+    actor: dancing-green
     mechanic: mech
     description: Placeholder description
   arcady-night-fever:
     id: 42848
-    source: 18361
+    actor: dancing-green
     mechanic: mech
     emphasis: more
     compact: full
@@ -606,7 +610,7 @@ actions:
     description: Placeholder description
   lets-pose!:
     id: 42863
-    source: 18361
+    actor: dancing-green
     mechanic: mech.check
     players: 0
     damage: 157831
@@ -637,18 +641,18 @@ actions:
         duration: 17960
   hi-nrg-fever:
     id: 42873
-    source: 18361
+    actor: dancing-green
     mechanic: enrage
     damage: 9999999
     description: Placeholder description
   flip-to-a-side:
     id: 42880
-    source: 18361
+    actor: dancing-green
     mechanic: mech.store
     description: Stocks a [m:stack.role]. Grants [s:needle-poised] to [boss].
   flip-to-b-side:
     id: 42881
-    source: 18361
+    actor: dancing-green
     mechanic: mech.store
     description: Stocks a [m:stack.healers]. Grants [s:needle-poised] to [boss].
   play-a-side:

@@ -19,6 +19,19 @@ description: ""
 alias: [r12s1]
 suffix: " Part 1"
 spoiler: true
+actors:
+  lindwurm:
+    id: 19195
+    name: Lindwurm
+  lindwurm-2:
+    id: 19200
+    name: Lindwurm
+  lindwurm-3:
+    id: 19201
+    name: Lindwurm
+  blood-vessel:
+    id: 19199
+    name: Blood Vessel
 status:
   damage-down:
     id: 2911
@@ -118,13 +131,13 @@ status:
 actions:
   the-fixer:
     id: 46295
-    source: 19195
+    actor: lindwurm
     mechanic: raidwide
     damage: 420074
     description: Heavy raidwide.
   mortal-slayer:
     id: 46229
-    source: 19195
+    actor: lindwurm
     mechanic: mech
     emphasis: more
     compact: trim
@@ -173,7 +186,7 @@ actions:
       id: mortal-slayer-set
   mortal-slayer-tb:
     id: 46232
-    source: 19200
+    actor: lindwurm-2
     name: Mortal Slayer (Purple)
     mechanic: tb.close
     shape: chariot
@@ -184,7 +197,7 @@ actions:
         duration: 11960
   mortal-slayer-ball:
     id: 46230
-    source: 19201
+    actor: lindwurm-3
     name: Mortal Slayer (Green)
     mechanic: spread.close
     shape: chariot
@@ -202,7 +215,7 @@ actions:
     description: Two balls resolve (either [a:mortal-slayer-ball] or [a:mortal-slayer-tb]).
   grotesquerie-act-1:
     id: 48829
-    source: 19195
+    actor: lindwurm
     mechanic: mech
     emphasis: more
     compact: full
@@ -259,7 +272,7 @@ actions:
       id: fourth-wall-fusion-random
   grotesquerie-act-1-hit:
     id: 48829
-    source: 19195
+    actor: lindwurm
     caption: Hit
     mechanic: mech
     description: Hit of [a:grotesquerie-act-1]. Inflicts [s:shared-grotesquerie:17s], [s:bursting-grotesquerie:17s], and [s:directed-grotesquerie:17s].
@@ -354,7 +367,7 @@ actions:
         duration: 1960
   grotesquerie-act-2:
     id: 48830
-    source: 19195
+    actor: lindwurm
     mechanic: mech
     emphasis: more
     compact: full
@@ -472,7 +485,7 @@ actions:
       id: constrictor
   grotesquerie-act-2-hit:
     id: 48830
-    source: 19195
+    actor: lindwurm
     caption: Hit
     mechanic: mech
     description: Hit of [a:grotesquerie-act-2]. Inflicts [s:bonds-of-flesh-alpha] and [s:bonds-of-flesh-beta].
@@ -488,7 +501,7 @@ actions:
     description: Standard AoE. Leaves behind a [a:roiling-mass-alpha] blob on the ground.
   cruel-coil:
     id: 46267
-    source: 19195
+    actor: lindwurm
     mechanic: mech
     description: |
       Pulls all players into the center of the arena and [binds](s:bind:5s) them, then [boss] coils around them.
@@ -501,7 +514,7 @@ actions:
         duration: 30000
   skinsplitter:
     id: 46268
-    source: 19195
+    actor: lindwurm
     mechanic: aoe
     type: physical
     description: Deals heavy damage and inflicts a small knockback and [s:damage-down:30s] on players touching [boss]'s body as he spins once.
@@ -521,7 +534,7 @@ actions:
         duration: 8960
   roiling-mass-alpha:
     id: 46263
-    source: 19199
+    actor: blood-vessel
     name: Roiling Mass (α)
     mechanic: towers.single
     damage: 36948
@@ -531,7 +544,7 @@ actions:
         duration: 25000
   roiling-mass-beta:
     id: 46259
-    source: 19199
+    actor: blood-vessel
     name: Roiling Mass (ß)
     mechanic: towers.single
     damage: 38125
@@ -551,7 +564,7 @@ actions:
     description: Moderate raidwide. [boss:c] sheds his arms and regrows them.
   grotesquerie-act-3:
     id: 48831
-    source: 19195
+    actor: lindwurm
     mechanic: mech
     emphasis: more
     compact: full
@@ -594,7 +607,7 @@ actions:
       id: venomous-scourge
   grotesquerie-act-3-hit:
     id: 48831
-    source: 19195
+    actor: lindwurm
     caption: Hit
     mechanic: mech
     description: Hit of [a:grotesquerie-act-3]. Inflicts [s:mitotic-phase:10s].
@@ -603,7 +616,7 @@ actions:
         duration: 10000
   feral-fission:
     id: 48649
-    source: 19195
+    actor: lindwurm
     mechanic: mech.arena
     description: |
       [boss]'s snake arms plunge down and burrow through the arena in five specific locations. Each segment of an arm that is "above ground" then destroys that portion of the arena.
@@ -670,7 +683,7 @@ actions:
         duration: 1960
   grotesquerie-curtain-call:
     id: 48832
-    source: 19195
+    actor: lindwurm
     mechanic: mech
     emphasis: more
     compact: trim
@@ -728,7 +741,7 @@ actions:
       id: burst
   grotesquerie-curtain-call-hit:
     id: 48832
-    source: 19195
+    actor: lindwurm
     caption: Hit
     mechanic: mech
     description: Hit of [a:grotesquerie-curtain-call]. Inflicts [s:bursting-grotesquerie:14s], [s:bonds-of-flesh-alpha:19s], and [s:rotting-flesh:16s].
@@ -818,7 +831,7 @@ actions:
         duration: 1960
   serpentine-scourge:
     id: 46289
-    source: 19195
+    actor: lindwurm
     mechanic: aoe
     shape: halfroom
     description: |
@@ -843,7 +856,7 @@ actions:
         duration: 30000
   raptor-knuckles:
     id: 46288
-    source: 19195
+    actor: lindwurm
     mechanic: mech.knockback
     description: |
       A knockback from either the northwest or northeast corner, followed by a knockback from the other corner.

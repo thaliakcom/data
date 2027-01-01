@@ -14,6 +14,16 @@ autos:
   mechanic: auto.single
   type: physical
 description: Elidibus faces the players yet again, yet this time not as the Warrior of Light of eld but as the Emissary, who balances the powers of both Light and Dark.
+actors:
+  themis:
+    id: 16114
+    name: Themis
+  illusory-themis:
+    id: 16116
+    name: illusory Themis
+  illusory-themis-2:
+    id: 16115
+    name: illusory Themis
 status:
   damage-down:
     id: 2911
@@ -62,7 +72,7 @@ status:
 actions:
   eunomia:
     id: 33323
-    source: 16114
+    actor: themis
     mechanic: raidwide
     damage: 70000
     description: Medium raidwide. Inflicts [s:bleed:12s].
@@ -71,7 +81,7 @@ actions:
         duration: 12000
   dike:
     id: 33325
-    source: 16114
+    actor: themis
     mechanic: tb.double
     description: Heavy damage tankbuster. Invuln or [t:tankswap].
     children:
@@ -91,7 +101,7 @@ actions:
         duration: 5000
   jury-overruling:
     id: 33254
-    source: 16114
+    actor: themis
     mechanic: spread
     shape: line
     compact: full
@@ -120,7 +130,7 @@ actions:
         id: inevitable-sentence
   jury-overruling-hit:
     id: 33256
-    source: 16116
+    actor: illusory-themis
     mechanic: spread
     shape: line
     count: 8
@@ -161,7 +171,7 @@ actions:
     description: A 2-player stack on all DPS players. Targets a random player if any DPS are dead. Cannot be survived alone.
   upheld-overruling:
     id: 34771
-    source: 16114
+    actor: themis
     mechanic: mech
     compact: full
     description: |
@@ -182,7 +192,7 @@ actions:
       id: inevitable-sentence
   upheld-overruling-tb:
     id: 33267
-    source: 16114
+    actor: themis
     name: Upheld Overruling (Tankbuster)
     mechanic: tb.tether
     shape: chariot
@@ -202,7 +212,7 @@ actions:
       id: inevitable-sentence
   upheld-overruling-stack:
     id: 33266
-    source: 16114
+    actor: themis
     name: Upheld Overruling (Stack)
     mechanic: stack.party
     shape: chariot
@@ -242,7 +252,7 @@ actions:
     description: Light scorches the path that [boss] dashed. This [ms:line] is larger than the size of the initial dash.
   divisive-overruling:
     id: 33261
-    source: 16114
+    actor: themis
     mechanic: mech
     compact: full
     description: |
@@ -264,7 +274,7 @@ actions:
       id: inevitable-sentence
   styx-1:
     id: 33303
-    source: 16114
+    actor: themis
     mechanic: stack.party
     shape: chariot
     damage: 65882
@@ -281,7 +291,7 @@ actions:
       id: styx-hit
   styx-2:
     id: 33303
-    source: 16114
+    actor: themis
     mechanic: stack.party
     shape: chariot
     damage: 65882
@@ -300,7 +310,7 @@ actions:
       id: styx-hit
   styx-3:
     id: 33303
-    source: 16114
+    actor: themis
     mechanic: stack.party
     shape: chariot
     damage: 65882
@@ -321,7 +331,7 @@ actions:
       id: styx-hit
   styx-4:
     id: 33303
-    source: 16114
+    actor: themis
     mechanic: stack.party
     shape: chariot
     damage: 65882
@@ -344,7 +354,7 @@ actions:
       id: styx-hit
   styx-hit:
     id: 33304
-    source: 16114
+    actor: themis
     mechanic: stack.party
     shape: chariot
     damage: 43515
@@ -377,7 +387,7 @@ actions:
     description: The spheres explodes in a huge [t:AoE]. Inflicts [s:damage-down:30s].
   dismissal-overruling:
     id: 34693
-    source: 16114
+    actor: themis
     mechanic: mech.knockback
     damage: 22285
     compact: full
@@ -422,7 +432,7 @@ actions:
     description: Darkness explodes around [boss], leaving only his hitbox safe.
   shadowed-messengers:
     id: 33305
-    source: 16114
+    actor: themis
     mechanic: mech
     description: Summons two clones on the intercardinals of the arena. After a short time they will cast [a:divisive-ruling] – one dark and one light – while [boss] casts [a:divisive-overruling].
     resolve: |
@@ -437,7 +447,7 @@ actions:
       id: upheld-ruling
   divisive-ruling:
     id: 33306
-    source: 16115
+    actor: illusory-themis-2
     mechanic: aoe
     shape: line
     compact: full
@@ -450,7 +460,7 @@ actions:
       id: ripples-of-gloom
   upheld-ruling:
     id: 34769
-    source: 16115
+    actor: illusory-themis-2
     mechanic: mech
     compact: full
     description: Same as [a:upheld-overruling], but cast by a clone of [boss] rather than [boss] himself.
@@ -464,12 +474,12 @@ actions:
       id: dark-perimeter
   upheld-ruling-hit:
     id: 33313
-    source: 16115
+    actor: illusory-themis-2
     mechanic: mech
     description: Hit of [a:upheld-ruling].
   lightstream:
     id: 33283
-    source: 16114
+    actor: themis
     mechanic: aoe.rotating
     shape: line
     count: 3
@@ -477,7 +487,7 @@ actions:
     resolve: One possible trick to find the safe spot quickly is to identify the "odd one out" – two of the cylinders will always rotate the same way while one of them rotates the other way. Find this cylinder. The safe spot is the second triangle in the direction it is *not* rotating.
   dark-and-light:
     id: 33278
-    source: 16114
+    actor: themis
     mechanic: mech
     description: |
       Tethers each DPS player to a support player and inflicts [s:dark-discord] (dark tether) or [s:light-discord] (light tether).
@@ -500,12 +510,12 @@ actions:
     description: Deals damage to any players with [s:dark-discord] or [s:light-discord] and inflicts [s:polarizing:30s].
   emissarys-will:
     id: 33282
-    source: 16114
+    actor: themis
     mechanic: mech.check
     description: Resolves [s:dark-accord] and [s:light-accord]. Any players who failed to maintain the proper aetheric balance and obtained any stacks of [s:polarizing:30s] are killed instantly.
   dark-current:
     id: 33284
-    source: 16114
+    actor: themis
     mechanic: aoe.rotating
     shape: chariot
     description: |
@@ -553,7 +563,7 @@ actions:
     description: Spread [t:AoE]s on all eight players.
   letter-of-the-law:
     id: 34770
-    source: 16114
+    actor: themis
     mechanic: mech
     description: A rapid sequence of previous mechanics combined.
     children:
@@ -576,7 +586,7 @@ actions:
     resolve: "There are two safe spots during this mechanic: one is around the southern sphere, while one is around the northern sphere. The party should always take the southmost safe spot while the tethered tank should always take the northmost safe spot. Find the safe spot first, then look at the sides to determine where you have to stand in around the sphere. Remember you must find both the safe column and the safe row."
   heart-of-judgment:
     id: 33318
-    source: 16114
+    actor: themis
     mechanic: towers.double
     damage: 4650
     description: "[boss] summons four towers at the intercardinals of the arena. If not soaked by two players before the descending orb reaches the tower, the tower explodes, dealing massive damage to the entire party and inflicting [s:sustained-damage:30s]."

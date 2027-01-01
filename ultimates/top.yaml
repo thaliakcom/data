@@ -10,6 +10,59 @@ HP: 0
 party_hp: 67993
 arena: 40
 description: An alternate retelling of the Omega raid storyline in which Omega successfully ascertains and harnesses what lies at the heart of a mortal's strength.
+actors:
+  omega:
+    id: 15708
+    name: Omega
+  omega-2:
+    id: 15713
+    name: Omega
+  omega-3:
+    id: 15712
+    name: Omega
+  omega-m:
+    id: 15714
+    name: Omega-M
+  omega-f:
+    id: 15722
+    name: Omega-F
+  optical-unit:
+    id: 15716
+    name: optical unit
+  left-arm-unit:
+    id: 15718
+    name: left arm unit
+  omega-4:
+    id: 15717
+    name: Omega
+  omega-m-2:
+    id: 15720
+    name: Omega-M
+  rocket-punch:
+    id: 15709
+    name: rocket punch
+  omega-5:
+    id: 15724
+    name: Omega
+  omega-6:
+    id: 14669
+    name: Omega
+  right-arm-unit:
+    id: 15719
+    name: right arm unit
+  alpha-omega:
+    id: 15725
+    name: Alpha Omega
+  omega-m-3:
+    id: 15721
+    name: Omega-M
+  omega-f-2:
+    id: 15715
+    name: Omega-F
+  rocket-punch-2:
+    id: 15710
+    name: rocket punch
+  helper: {}
 status:
   damage-down:
     id: 2911
@@ -294,7 +347,7 @@ status:
 actions:
   program-loop:
     id: 31491
-    source: 15708
+    actor: omega
     mechanic: mech
     emphasis: more
     compact: trim
@@ -369,7 +422,7 @@ actions:
         count: 2
   program-loop-hit:
     id: 31491
-    source: 15708
+    actor: omega
     caption: Hit
     mechanic: mech
     description: Hit of [a:program-loop]. Inflicts [s:looper].
@@ -378,6 +431,7 @@ actions:
         duration: [16000, 25000, 34000, 43000]
   storage-violation:
     id: 31492
+    actor: helper
     mechanic: towers.single
     damage: 35847
     description: |
@@ -389,6 +443,7 @@ actions:
         duration: 10960
   blaster-cast:
     id: 31498
+    actor: omega
     mechanic: spread.tethers
     shape: defamation
     damage: 35847
@@ -402,6 +457,7 @@ actions:
         duration: 9000
   blaster:
     id: 31498
+    actor: helper
     mechanic: spread.tethers
     shape: defamation
     damage: 35847
@@ -416,7 +472,7 @@ actions:
         duration: 9000
   pantokrator:
     id: 31499
-    source: 15708
+    actor: omega
     mechanic: mech
     emphasis: more
     compact: full
@@ -530,16 +586,19 @@ actions:
       id: flame-thrower
   flame-thrower-cast:
     id: 31501
+    actor: helper
     mechanic: aoe.rotating
     shape: cone
     description: "[a:flame-thrower:d]"
   flame-thrower:
     id: 32368
+    actor: helper
     mechanic: aoe.rotating
     shape: cone
     description: Omega shoots a cone of fire toward two random opposite spots in the arena, then rotates those cones either clockwise or counter-clockwise in 2 second intervals. Being hit is lethal to anyone but tanks, who can get away with [s:damage-down:180s].
   condensed-wave-cannon-kyrios:
     id: 31503
+    actor: helper
     mechanic: stack
     shape: line
     damage: 58926
@@ -547,12 +606,14 @@ actions:
     description: Omega shoots a line beam toward the players targeted by [s:condensed-wave-cannon-kyrios] that deals lethal damage unless soaked by at least 2 other players.
   guided-missile-kyrios:
     id: 31502
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 58926
     description: Omega fires a barrage of missiles at the players targeted by [s:guided-missile] that deals heavy damage to the player themselves and knocks any nearby players into the death wall.
   ballistic-impact:
     id: 31500
+    actor: helper
     mechanic: aoe.delayed
     shape: chariot
     description: A telegraphed baited AoE dropped by all players on their current position. Resolves a few seconds later. Being inside one when it resolves deals massive damage and inflicts [s:damage-down:180s].
@@ -561,6 +622,7 @@ actions:
         duration: 180000
   wave-cannon-kyrios:
     id: 31505
+    actor: helper
     mechanic: spread
     shape: line
     damage: 36713
@@ -569,6 +631,7 @@ actions:
     resolve: As this ability hits twice in a row, you can either designate three positions for the marked players to take their beam at, or you can simply have all players spread in fixed positions. This is easier if your tanks invuln [a:diffuse-wave-cannon-kyrios]. Make sure all non-tank players are inside the hitbox during this, to avoid accidentally baiting a tankbuster toward the party.
   diffuse-wave-cannon-kyrios:
     id: 31504
+    actor: helper
     mechanic: tb.far
     shape: cone
     count: 2
@@ -588,6 +651,7 @@ actions:
         id: diffuse-wave-cannon-kyrios-hit
   diffuse-wave-cannon-kyrios-hit:
     id: 31504
+    actor: helper
     name: Diffuse Wave Cannon Kyrios (Hit)
     mechanic: tb.far
     shape: cone
@@ -596,6 +660,7 @@ actions:
     description: An individual hit from [a:diffuse-wave-cannon-kyrios].
   atomic-ray:
     id: 31480
+    actor: omega
     mechanic: enrage
     damage: 9999999
     description: |
@@ -603,7 +668,7 @@ actions:
       Note that, although party buffs come off cooldown here, it is strongly advised to hold them for the start of Phase 2.
   firewall:
     id: 31553
-    source: 15713
+    actor: omega-2
     mechanic: mech.status
     damage: 0
     description: Inflicts [s:packet-filter-f] on the four closest players to Omega-M and [s:packet-filter-m] on all remaining players (regardless of distance to Omega-F).
@@ -612,7 +677,7 @@ actions:
       Note that you get 2 GCDs worth of cleaves until [a:firewall] is cast, during which it is strongly recommended to use abilities like [a:shadowbringer] or [a:phlegma] that can cleave both targets.
   solar-ray:
     id: 32362
-    source: 15712
+    actor: omega-3
     mechanic: tb.mt
     shape: chariot
     damage: 196246
@@ -620,7 +685,7 @@ actions:
     description: A heavy-hitting tankbuster from Omega-M and Omega-F.
   party-synergy:
     id: 31551
-    source: 15713
+    actor: omega-2
     mechanic: mech
     emphasis: more
     compact: trim
@@ -707,70 +772,73 @@ actions:
         count: 5
   subject-simulation-m:
     id: 31516
-    source: 15713
+    actor: omega-2
     mechanic: mech.prepare
     description: Omega-F morphs into Omega-M, essentially swapping their healthbars.
   subject-simulation-f:
     id: 31515
-    source: 15712
+    actor: omega-3
     mechanic: mech.prepare
     description: Omega-M morphs into Omega-F, essentially swapping their healthbars.
   beyond-strength:
     id: 31525
-    source: 15714
+    actor: [omega-m-3, omega-m]
     mechanic: aoe
     shape: dynamo
     description: With sword and shield in hand, Omega-M performs a small [ms:dynamo] around him.
   efficient-bladework:
     id: 31526
-    source: 15714
+    actor: [omega-m, omega-2, omega-m-3]
     mechanic: aoe
     shape: chariot
     description: With sword in hand, Omega-M performs a small [ms:chariot] around him.
   superliminal-steel:
     id: 31532
+    actor: helper
     mechanic: aoe
     shape: sides
     description: With blade legs, Omega-F performs a [ms:sides] AoE in the direction she's facing.
   optimized-blizzard-iii:
     id: 31533
-    source: 15722
+    actor: [omega-f-2, omega-f]
     mechanic: aoe
     shape: plus
     description: With staff in hand, Omega-F performs a [ms:plus] AoE in the direction she's facing.
   optimized-fire-iii:
     id: 31535
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 32077
     description: A spread AoE on all players that deals lethal damage if players are not at the correct distance to their tether partner (based on [s:mid-glitch] or [s:remote-glitch]).
   optical-laser:
     id: 31521
-    source: 15716
+    actor: optical-unit
     mechanic: aoe
     shape: line
     description: A wide line AoE from the eye outside the arena directly through the arena's center.
   discharger:
     id: 31534
-    source: 15712
+    actor: [omega-m-2, omega-3]
     mechanic: mech.knockback.unavoidable
     damage: 0
     description: A knockback from Omega-F. Deals no damage.
   spotlight:
     id: 31536
+    actor: helper
     mechanic: stack
     shape: chariot
     damage: 58812
     description: A stack that deals lethal damage if taken with less than 4 players, or if any of the players inside are not at the correct distance to their tether partner (based on [s:mid-glitch] or [s:remote-glitch]).
   synthetic-shield:
     id: 32369
-    source: 15713
+    actor: [omega-2, omega-m]
     mechanic: mech.prepare
     description: |
       Omega-M creates a synthetic shield. This shield is used in the following mechanics: [a:optimized-passage-of-arms], [a:beyond-defense], or [a:pile-pitch].
   limitless-synergy:
     id: 31544
-    source: 15713
+    actor: omega-2
     mechanic: mech
     emphasis: more
     compact: trim
@@ -835,12 +903,12 @@ actions:
       id: cosmo-memory
   optimized-passage-of-arms:
     id: 31556
-    source: 15713
+    actor: omega-2
     mechanic: mech
     description: Omega-M uses an optimized version of [a:passage] that renders all friendly targets behind Omega-M invulnerable. Omega-M must be eliminated to dispel this effect.
   optimized-bladedance:
     id: 31542
-    source: 15714
+    actor: omega-m
     type: physical
     mechanic: tb.tether
     shape: cone
@@ -850,7 +918,7 @@ actions:
     resolve: The tethers should be taken directly clockwise or counter-clockwise of their respective clone to create a small gap for the rest of the party to hide in.
   optimized-sagittarius-arrow:
     id: 31539
-    source: 15714
+    actor: omega-m
     mechanic: aoe.delayed
     shape: line
     description: |
@@ -858,7 +926,7 @@ actions:
       Be aware that the damage of this attack snapshots as soon as the telegraph disappears, but the damage is not actually applied until the animation has finished nearly 5 seconds later. If someone randomly falls over dead, they were likely hit by Optimized Sagittarius Arrow.
   beyond-defense:
     id: 31528
-    source: 15714
+    actor: [omega-m, omega-m-2]
     mechanic: spread.close
     shape: chariot
     damage: 19463
@@ -869,7 +937,7 @@ actions:
         duration: 6960
   pile-pitch:
     id: 31529
-    source: 15714
+    actor: [omega-m-2, omega-m]
     mechanic: stack.party
     shape: chariot
     damage: 50189
@@ -879,19 +947,21 @@ actions:
         duration: 6960
   optimized-meteor:
     id: 31538
+    actor: helper
     mechanic: raidwide.proximity
     damage: 115301
     description: Three random players are marked with [s:prey] (the standard flare marker) and hit with proximity damage when it expires.
     resolve: Have these players leave the [a:pile-pitch] stack. Alternatively, some parties prefer to place all three flares in the middle of the stack and simply apply heavy mitigation and shielding, which makes the flares survivable even when they are stacked with the party.
   cosmo-memory:
     id: 31522
-    source: 15714
+    actor: omega-m
     type: magic
     mechanic: raidwide
     damage: 86602
     description: A raidwide from Omega's eye on the outside of the arena that deals massive damage.
   laser-shower:
     id: 31557
+    actor: omega-3
     mechanic: enrage
     damage: 9999999
     description: |
@@ -943,6 +1013,7 @@ actions:
         id: colossal-blow
   wave-repeater:
     id: 31567
+    actor: helper
     mechanic: aoe.expanding.rings
     compact: full
     description: Untelegraphed [m:aoe.expanding.rings]. Note that the rings do not correspond to any floor markings, so trying to align yourself with the floor will likely lead to heartbreak (and [s:damage-down:180s]).
@@ -957,29 +1028,32 @@ actions:
         id: wave-repeater-hit
   wave-repeater-hit:
     id: 31568
+    actor: helper
     mechanic: aoe.expanding.rings
     description: An individual [a:wave-repeater] hit.
   colossal-blow:
     id: 31566
-    source: 15718
+    actor: [right-arm-unit, left-arm-unit]
     mechanic: aoe
     shape: chariot
     description: A large AoE around a mechanical hand on the arena.
   sniper-cannon:
     id: 31571
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 80511
     description: "[s:sniper-cannon-fodder:19s] resolves into a [m:spread]."
   high-powered-sniper-cannon:
     id: 31572
+    actor: helper
     mechanic: stack.partner
     shape: chariot
     damage: 72688
     description: "[s:high-powered-sniper-cannon-fodder:19s] resolves into a [m:stack.partner]."
   hello-world:
     id: 31573
-    source: 15717
+    actor: omega-4
     mechanic: mech
     damage: 80879
     players: 8
@@ -1177,7 +1251,7 @@ actions:
         duration: 180000
   latent-defect:
     id: 31599
-    source: 15717
+    actor: omega-4
     mechanic: towers.single
     shape: chariot
     damage: 0
@@ -1190,6 +1264,7 @@ actions:
         id: cascading-latent-defect
   critical-overflow-bug:
     id: 31575
+    actor: helper
     mechanic: aoe
     shape: defamation
     damage: 49290
@@ -1201,6 +1276,7 @@ actions:
         duration: 21000
   critical-synchronization-bug:
     id: 31574
+    actor: helper
     mechanic: stack.partner
     shape: chariot
     damage: 40727
@@ -1211,6 +1287,7 @@ actions:
         duration: 21000
   latent-performance-defect:
     id: 31584
+    actor: helper
     mechanic: towers.single
     shape: chariot
     damage: 0
@@ -1221,6 +1298,7 @@ actions:
         duration: 10000
   cascading-latent-defect:
     id: 31583
+    actor: helper
     mechanic: towers.single
     shape: chariot
     damage: 0
@@ -1231,6 +1309,7 @@ actions:
         duration: 10000
   patch:
     id: 31587
+    actor: helper
     mechanic: raidwide
     damage: 21894
     count: 2
@@ -1243,6 +1322,7 @@ actions:
         duration: 960
   critical-underflow-bug:
     id: 31578
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 0
@@ -1250,6 +1330,7 @@ actions:
     description: A small AoE around the player that resolves [s:cascading-latent-defect:10s] and kills any other player hit.
   critical-performance-bug:
     id: 31579
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 0
@@ -1257,7 +1338,7 @@ actions:
     description: A small AoE around the player that resolves [s:latent-performance-defect:10s] and kills any other player hit.
   critical-error:
     id: 31588
-    source: 15717
+    actor: omega-4
     mechanic: mech.check
     damage: 94464
     players: 8
@@ -1267,6 +1348,7 @@ actions:
       **Note**: All players should also have [s:underflow-debugger] and [s:performance-debugger], and most players should have [s:synchronization-debugger] at this point. However, these debuffs are not relevant for [a:critical-error] and will persist even past this cast, only expiring at the start of Phase 5.
   oversampled-wave-cannon:
     id: 31597
+    actor: omega-4
     mechanic: spread
     shape: chariot
     damage: 50785
@@ -1308,12 +1390,13 @@ actions:
           * Non-monitor 5 positions themselves max melee below the C marker (south).
   ion-efflux:
     id: 31560
+    actor: omega-4
     mechanic: enrage
     damage: 9999999
     description: Omega enrages and wipes the party.
   wave-cannon:
     id: 31617
-    source: 15717
+    actor: omega-4
     mechanic: mech
     compact: full
     description: |
@@ -1353,7 +1436,7 @@ actions:
         flatten: omit-parent
   wave-cannon-set:
     id: 31617
-    source: 15717
+    actor: omega-4
     mechanic: mech
     compact: full
     description: An individual set of Wave Cannon.
@@ -1367,6 +1450,7 @@ actions:
         id: wave-cannon-stack
   wave-cannon-spread:
     id: 31614
+    actor: helper
     name: Wave Cannon (Spread)
     mechanic: spread
     shape: line
@@ -1375,6 +1459,7 @@ actions:
     description: Omega fires lasers at all players. These lasers leave behind [an "afterimage"](a:wave-cannon-lines) that resolves 5 seconds later, at the same time as the stack.
   wave-cannon-lines:
     id: 31616
+    actor: helper
     name: Wave Cannon (Lines)
     mechanic: aoe.delayed
     shape: line
@@ -1382,6 +1467,7 @@ actions:
     description: The afterimage left behind by [a:wave-cannon-spread]. Not survivable.
   wave-cannon-stack:
     id: 31615
+    actor: helper
     name: Wave Cannon (Stack)
     mechanic: stack
     shape: line
@@ -1391,7 +1477,7 @@ actions:
     description: A 4-player stack on two random telegraphed players. Can also be survived with only 3 players given heavy mitigation and shielding.
   blue-screen:
     id: 31611
-    source: 15717
+    actor: omega-4
     type: magic
     mechanic: enrage.threshold
     damage: 80243
@@ -1401,7 +1487,7 @@ actions:
       The DPS checks in Phase 3 and 4 are deliberately designed in such a way as to **require** the use of [i:melee] LB3 in either P3 or P4.
   double-solar-ray:
     id: 33196
-    source: 15720
+    actor: omega-m-2
     mechanic: tb.mt
     shape: chariot
     compact: full
@@ -1414,7 +1500,7 @@ actions:
         id: solar-ray-hit
   solar-ray-hit:
     id: 31489
-    source: 15720
+    actor: omega-m-2
     name: Solar Ray (Hit)
     mechanic: tb.mt
     shape: chariot
@@ -1422,7 +1508,7 @@ actions:
     description: An individual hit of [a:double-solar-ray].
   explosion:
     id: 31482
-    source: 15709
+    actor: [rocket-punch, rocket-punch-2]
     mechanic: aoe.delayed
     shape: chariot
     description: A Rocket Punch fist was baited into a fist of the opposite colour. The two fists destroy each other, preventing [a:unmitigated-explosion].
@@ -1432,7 +1518,7 @@ actions:
     description: A Rocket Punch fist was not baited into a fist of the opposite colour and explodes, wiping the raid.
   run-dynamis-(delta-version):
     id: 31624
-    source: 15720
+    actor: omega-m-2
     mechanic: mech.trio
     damage: 136135
     players: 8
@@ -1529,7 +1615,7 @@ actions:
         id: patch
   hyper-pulse:
     id: 31600
-    source: 15718
+    actor: [right-arm-unit, left-arm-unit]
     mechanic: aoe.rotating
     shape: line
     compact: full
@@ -1549,27 +1635,27 @@ actions:
         id: hyper-pulse-hit
   hyper-pulse-hit:
     id: 31601
-    source: 15718
+    actor: [right-arm-unit, left-arm-unit]
     mechanic: aoe.rotating
     shape: line
     description: "[a:hyper-pulse:d]"
   peripheral-synthesis:
     id: 31628
-    source: 15724
+    actor: omega-5
     mechanic: mech
     description: |
       Spawns 4 yellow Rocket Punch fists and 4 blue Rocket Punch fists next to a random player each.
       After a short time, each Rocket Punch fist flies towards the player it spawned next to initially. If a yellow fist player is standing on top of a blue fist player at this point, the two fists collide, triggering [a:explosion]. If any fist is not matched by an opposite-colored fist, triggers [a:unmitigated-explosion] and wipes the party.
   archive-peripheral:
     id: 32630
-    source: 14669
+    actor: omega-6
     mechanic: mech
     description: |
       Spawns six Arm Units around the arena. Each Arm Unit is either a Left Arm Unit or a Right Arm Unit, denoted by the clockwise/counter-clockwise rotation marker.
       After some time each Arm Unit faces the closest player and begins firing [a:hyper-pulse] while rotating in the denoted direction.
   swivel-cannon:
     id: 31636
-    source: 15724
+    actor: omega-5
     mechanic: aoe
     shape: halfroom
     description: |
@@ -1603,6 +1689,7 @@ actions:
         id: hello-distant-world-jump
   hello-near-world:
     id: 31625
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 50000
@@ -1611,6 +1698,7 @@ actions:
       Each hit also inflicts [s:magic-vuln], preventing players from receiving multiple [s:quickening-dynamis] stacks during the same [a:hello-near-distant-world] mechanic without dying.
   hello-distant-world:
     id: 33040
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 50000
@@ -1619,19 +1707,21 @@ actions:
       Each hit also inflicts [s:magic-vuln], preventing players from receiving multiple [s:quickening-dynamis] stacks during the same [a:hello-near-distant-world] mechanic without dying.
   hello-near-world-jump:
     id: 31626
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 50000
     description: One of the jumps of [a:hello-near-world]. A smaller AoE than [a:hello-near-world], but otherwise shares the same properties.
   hello-distant-world-jump:
     id: 33041
+    actor: helper
     mechanic: spread
     shape: chariot
     damage: 50000
     description: One of the jumps of [a:hello-distant-world]. A smaller AoE than [a:hello-distant-world], but otherwise shares the same properties.
   run-dynamis-(sigma-version):
     id: 32788
-    source: 15720
+    actor: omega-m-2
     mechanic: mech.trio
     damage: 139915
     players: 8
@@ -1715,7 +1805,7 @@ actions:
         duration: 180000
   far-hyper-pulse:
     id: 31602
-    source: 15719
+    actor: right-arm-unit
     mechanic: spread.far
     shape: line
     damage: 68556
@@ -1725,6 +1815,7 @@ actions:
       Each arm indicates which player is currently being targeted via a narrow silver tether. This tether is only an indicator; it automatically switches targets when a different player moves farther away than the currently tethered player.
   wave-cannon-marked:
     id: 31604
+    actor: helper
     mechanic: spread
     shape: cone
     damage: 70865
@@ -1732,7 +1823,7 @@ actions:
     description: Marks 6 players with a red marker above their heads and, after a delay, fires a [ms:cone] AoE at each of them that inflicts [s:magic-vuln].
   program-loop-sigma:
     id: 31640
-    source: 15724
+    actor: omega-5
     mechanic: mech.status
     description: Inflicts [s:looper-sigma:18s] on all players.
     inflicts:
@@ -1740,6 +1831,7 @@ actions:
         duration: 18000
   storage-violation-sigma:
     id: 31492
+    actor: helper
     mechanic: towers.random
     damage: 35014
     count: 5
@@ -1753,7 +1845,7 @@ actions:
         duration: 10960
   run-dynamis-(omega-version):
     id: 32789
-    source: 15720
+    actor: omega-m-2
     mechanic: mech.trio
     damage: 139666
     players: 8
@@ -1838,6 +1930,7 @@ actions:
         id: hello-near-distant-world
   diffuse-wave-cannon:
     id: 31609
+    actor: helper
     mechanic: aoe
     shape: cone
     description: Final Omega consolidates the ring on its back, *may* turn the ring by 90°, then shoots massive conal AoEs in either direction of the ring that inflict [s:damage-down:180s].
@@ -1846,14 +1939,14 @@ actions:
         duration: 180000
   blind-faith:
     id: 31623
-    source: 15720
+    actor: omega-m-2
     type: magic
     mechanic: enrage.threshold
     damage: 69891
     description: The death wall surrounding the arena disappears and Omega-F begins a long cast. If she is not brought below 20% HP before it finishes, it wipes the party; otherwise it deals massive damage and ends Phase 5.
   cosmo-memory-2:
     id: 31649
-    source: 15725
+    actor: alpha-omega
     mechanic: raidwide.lb
     damage: 80826
     description: |
@@ -1871,6 +1964,7 @@ actions:
       * **Any death before [a:cosmo-meteor] is an automatic wipe** as that player loses their [s:brilliant-dynamis]/[s:spark-of-dynamis], meaning that even if raised they will just die again to the next damage instance. The only time players are allowed to die is to the last hit(s) of [a:cosmo-meteor], and only if they're a [i:dps], otherwise they'll lose their free LB3 (but only supports should still have any LB3s left here).
   flash-gale:
     id: 32223
+    actor: helper
     name: Flash Gale
     mechanic: auto.far
     shape: chariot
@@ -1883,11 +1977,12 @@ actions:
       After every mechanic (such as [a:cosmo-wave-cannon] or [a:cosmo-dive]), make doubly sure that your off-tank is outside the hitbox and that both your MT and OT are nowhere near any other player. The rest of the party should be inside the hitbox.
   inhale:
     id: 32337
+    actor: helper
     mechanic: mech
     description: Appears only in logs. Never visibly cast by any actor.
   cosmo-arrow:
     id: 31650
-    source: 15725
+    actor: alpha-omega
     mechanic: aoe.exaflares
     shape: rect
     emphasis: more
@@ -1943,12 +2038,14 @@ actions:
         count: 4
   cosmo-arrow-hit-initial:
     id: 31651
+    actor: helper
     name: Cosmo Arrow (Initial Hit)
     mechanic: aoe
     shape: rect
     description: The initial hit of the arrows as they come down and hit the arena. Instantly kills anyone hit.
   cosmo-arrow-hit:
     id: 31652
+    actor: helper
     name: Cosmo Arrow (Exa)
     mechanic: aoe.exaflares
     shape: rect
@@ -1973,11 +2070,12 @@ actions:
         id: cosmo-dive-tb
   cosmo-dive-cast:
     id: 31654
-    source: 15725
+    actor: alpha-omega
     mechanic: mech
     description: "[boss] finishes casting [a:cosmo-dive]. The stack and the tankbusters follow shortly after."
   cosmo-dive-stack:
     id: 31656
+    actor: helper
     name: Cosmo Dive (Stack)
     mechanic: stack.party
     shape: chariot
@@ -1986,6 +2084,7 @@ actions:
     description: The stack of [a:cosmo-dive]. Hits the farthest target.
   cosmo-dive-tb:
     id: 31655
+    actor: helper
     name: Cosmo Dive (TB)
     mechanic: tb.close
     shape: chariot
@@ -1994,7 +2093,7 @@ actions:
     description: The tankbusters of [a:cosmo-dive]. Hits the closest 2 targets.
   unlimited-wave-cannon:
     id: 31660
-    source: 15725
+    actor: alpha-omega
     mechanic: aoe.exaflares
     shape: chariot
     emphasis: more
@@ -2032,12 +2131,14 @@ actions:
         id: unlimited-wave-cannon-bait
   unlimited-wave-cannon-hit:
     id: 31661
+    actor: helper
     name: Wave Cannon (Exaflare)
     mechanic: aoe.exaflares
     shape: chariot
     description: The first hit of an exaflare that spawns on a random cardinal or intercardinal and begins traveling through the center of the arena, killing anyone in its path.
   unlimited-wave-cannon-bait:
     id: 31663
+    actor: helper
     name: Wave Cannon (Baits)
     mechanic: aoe.delayed
     shape: chariot
@@ -2064,6 +2165,7 @@ actions:
         id: cosmo-wave-cannon-wc
   cosmo-wave-cannon-spread:
     id: 31659
+    actor: helper
     mechanic: spread
     shape: line
     damage: 90000
@@ -2071,12 +2173,12 @@ actions:
     description: Fires lasers at 4 random players, then lasers at the remaining 4. Each laser deals massive damage and inflicts [s:magic-vuln].
   cosmo-wave-cannon-cast:
     id: 31657
-    source: 15725
+    actor: alpha-omega
     mechanic: mech
     description: "[boss] finishes casting [a:cosmo-wave-cannon]. The [m:stack.intercept] follows shortly after."
   cosmo-wave-cannon-wc:
     id: 31658
-    source: 15725
+    actor: alpha-omega
     mechanic: stack.intercept
     shape: line
     damage: 100000
@@ -2085,7 +2187,7 @@ actions:
     description: A [m:stack.intercept] that hits the two closest targets for about 360,000 damage and all remaining targets for about 100,000 if the whole party is stacked. If not, the attack is unsurvivable.
   cosmo-meteor:
     id: 31664
-    source: 15725
+    actor: alpha-omega
     mechanic: adds
     emphasis: more
     compact: trim
@@ -2126,12 +2228,14 @@ actions:
         id: cosmo-meteor-stack
   cosmo-meteor-baits:
     id: 31666
+    actor: helper
     name: Cosmo Meteor (Baits)
     mechanic: aoe.delayed
     shape: defamation
     description: Spawns massive baited AoEs underneath every player that resolve about 4 seconds later. Each AoE is almost the size of [boss]'s hitbox.
   cosmo-meteor-spreads:
     id: 32699
+    actor: helper
     name: Cosmo Meteor (Spreads)
     mechanic: spread
     shape: chariot
@@ -2140,6 +2244,7 @@ actions:
     description: Hits 4 players with a small protean comet, then the other 4. Each hit inflicts [s:magic-vuln:3s].
   cosmo-meteor-stack:
     id: 31667
+    actor: helper
     name: Cosmo Meteor (Stack)
     mechanic: stack.party
     shape: chariot
@@ -2147,6 +2252,7 @@ actions:
     description: Hits a random non-[a:cosmo-meteor-flare] player with a party stack. Deals close to lethal damage if not taken with 5 players.
   cosmo-meteor-flare:
     id: 31668
+    actor: helper
     name: Cosmo Meteor (Flare)
     mechanic: raidwide.proximity
     damage: 70000
@@ -2155,7 +2261,7 @@ actions:
     description: Deals approximately 70,000 damage to the targeted player and about 7,000 damage to everyone else, provided this player is far enough away.
   magic-number:
     id: 31670
-    source: 15725
+    actor: alpha-omega
     mechanic: raidwide.lb
     damage: 310607
     description: |
@@ -2177,7 +2283,7 @@ actions:
       If the first [i:melee] LB3 is late, the second [i:melee] player must make sure to preposition in the center before using their limit break, as they'll be in animation lock as the [a:cosmo-meteor] baits appear.
   run-dynamis:
     id: 31648
-    source: 15725
+    actor: alpha-omega
     mechanic: enrage
     damage: 9999999
     description: "[boss] has finished writing the Dynamis program and begins to run it. Cancel its execution or face the end."

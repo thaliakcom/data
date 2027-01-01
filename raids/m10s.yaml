@@ -17,6 +17,22 @@ autos:
 wip: [diagrams]
 description: ""
 alias: [r10s]
+actors:
+  red-hot:
+    id: 19287
+    name: Red Hot
+  deep-blue:
+    id: 19288
+    name: Deep Blue
+  the-xtremes:
+    id: 19423
+    name: The Xtremes
+  xtreme-aether:
+    id: 19289
+    name: Xtreme Aether
+  watery-grave:
+    id: 19292
+    name: Watery Grave
 status:
   vulnerability-down:
     id: 929
@@ -103,7 +119,7 @@ status:
 actions:
   hot-impact:
     id: 46518
-    source: 19287
+    actor: red-hot
     mechanic: tb.stack
     shape: chariot
     damage: 410315
@@ -112,7 +128,7 @@ actions:
       Will never target [s:watersnaking] players. If the highest enmity player is under the effect of [s:watersnaking], targets the highest-enmity player under the effect of [s:firesnaking].
   flame-floater:
     id: 46522
-    source: 19287
+    actor: red-hot
     mechanic: mech
     emphasis: more
     description: |
@@ -132,7 +148,7 @@ actions:
       id: flame-floater-hit
   flame-floater-hit:
     id: 46524
-    source: 19287
+    actor: red-hot
     name: Flame Floater (Hit)
     mechanic: mech.tether.distance
     players: 1
@@ -162,7 +178,7 @@ actions:
       Will never target players under the effect of [s:watersnaking] regardless of distance.
   pyrotation:
     id: 46530
-    source: 19287
+    actor: red-hot
     mechanic: stack.party
     shape: chariot
     description: A 3-hit stack on a random player. Each hit leaves behind a persistent fire puddle.
@@ -182,18 +198,18 @@ actions:
     description: An individual hit of [a:pyrotation]. Leaves behind a persistent fire puddle.
   divers-dare:
     id: 46520
-    source: 19287
+    actor: red-hot
     mechanic: raidwide
     damage: 101000
     description: Moderate raidwide. Erases all fire puddles in the arena.
   sick-swell:
     id: 46539
-    source: 19288
+    actor: deep-blue
     mechanic: mech.prepare
     description: Summons a massive wave at the north or south of the arena.
   sickest-take-off:
     id: 46541
-    source: 19288
+    actor: deep-blue
     mechanic: mech
     description: |
       Deep Blue leaves the arena and positions himself either on the west, center, or east of the wave.
@@ -314,7 +330,7 @@ actions:
         duration: 30000
   deep-impact:
     id: 44486
-    source: 19288
+    actor: deep-blue
     mechanic: tb.far
     shape: chariot
     cast: 4900
@@ -323,7 +339,7 @@ actions:
     resolve: Since this attack is almost exclusively used during periods of time where wide swathes of the arena are covered in fire, using [s:arms-length] is practically required.
   xtreme-spectacular-cast:
     id: 46553
-    source: 19287
+    actor: red-hot
     mechanic: raidwide.ultimate
     description: The Xtremes' ultimate attack.
     children:
@@ -349,26 +365,26 @@ actions:
       description: Both bosses become targetable.
   xtreme-spectacular-hit:
     id: 46556
-    source: 19423
+    actor: the-xtremes
     name: Xtreme Spectacular (Hit)
     mechanic: raidwide.ultimate
     damage: 40000
     description: Individual hit of [a:xtreme-spectacular-cast].
   xtreme-spectacular-finale:
     id: 47050
-    source: 19423
+    actor: the-xtremes
     name: Xtreme Spectacular (Finale)
     mechanic: raidwide.ultimate
     damage: 233207
     description: Final hit of [a:xtreme-spectacular-cast].
   epic-brotherhood:
     id: 46458
-    source: 19287
+    actor: red-hot
     mechanic: mech
     description: The two brothers equalize their HP through their [s:brotherly-love].
   insane-air-initial:
     id: 47255
-    source: 19287
+    actor: red-hot
     mechanic: mech
     emphasis: more
     count: 2
@@ -389,7 +405,7 @@ actions:
       id: insane-air-subsequent
   insane-air-subsequent:
     id: 47257
-    source: 19287
+    actor: red-hot
     mechanic: mech
     count: 2
     description: Subsequent casts of [a:insane-air-initial] are functionally identical but have a faster cast.
@@ -451,7 +467,7 @@ actions:
         duration: 960
   firesnaking:
     id: 45953
-    source: 19287
+    actor: red-hot
     mechanic: mech
     emphasis: more
     players: 8
@@ -497,7 +513,7 @@ actions:
       id: deep-impact
   watersnaking:
     id: 45954
-    source: 19288
+    actor: deep-blue
     mechanic: mech
     emphasis: more
     players: 8
@@ -514,7 +530,7 @@ actions:
       4 orbs: [ms:chariot] spreads on all [s:watersnaking] players.
   steam-burst:
     id: 46587
-    source: 19289
+    actor: xtreme-aether
     mechanic: aoe
     shape: chariot
     description: An AoE from Deep Blue has intersected an attack or a puddle from Red Hot, triggering a moderately sized [ms:chariot] steam explosion. Inflicts [s:damage-down:30s].
@@ -523,7 +539,7 @@ actions:
         duration: 30000
   hot-aerial:
     id: 46532
-    source: 19287
+    actor: red-hot
     mechanic: mech
     description: Red Hot jumps on the farthest [s:firesnaking] player. Leaves behind a puddle. Inflicts [s:fire-resistance-down-ii]. Repeats 4 times in a row.
     children:
@@ -610,7 +626,7 @@ actions:
       timing: push
   xtreme-wave:
     id: 46545
-    source: 19287
+    actor: red-hot
     mechanic: mech.tether.distance
     players: 1
     count: 2
@@ -624,13 +640,13 @@ actions:
         duration: 960
   scathing-steam:
     id: 44487
-    source: 19292
+    actor: watery-grave
     mechanic: raidwide
     damage: 116780
     description: Moderate raidwide, caused by hitting the Watery Grave with Red Hot's [a:xtreme-wave].
   flame-floater-arena-split:
     id: 46527
-    source: 19287
+    actor: red-hot
     mechanic: aoe
     shape: rect
     description: Red Hot jumps north and splits the arena in two by casting a rectangular fire puddle down the middle.
@@ -656,7 +672,7 @@ actions:
         duration: 2000
   xtreme-firesnaking:
     id: 46510
-    source: 19287
+    actor: red-hot
     mechanic: mech
     emphasis: more
     players: 8
@@ -693,7 +709,7 @@ actions:
       id: bailout
   xtreme-watersnaking:
     id: 46511
-    source: 19288
+    actor: deep-blue
     mechanic: mech
     emphasis: more
     players: 8

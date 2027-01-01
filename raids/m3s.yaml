@@ -14,6 +14,16 @@ wip: [guide, damage, diagrams]
 alias: [r3s]
 description: |
   An avid WWE enthusiast who also likes explosions, Brute Bomber combines classic wrestling moves with a barrage of bombs to blow his opponents away.
+actors:
+  brute-bomber:
+    id: 17094
+    name: Brute Bomber
+  lit-fuse:
+    id: 17095
+    name: Lit Fuse
+  sinister-spark:
+    id: 17098
+    name: Sinister Spark
 status:
   damage-down:
     id: 628
@@ -50,7 +60,7 @@ status:
 actions:
   brutal-impact-1:
     id: 37925
-    source: 17094
+    actor: brute-bomber
     mechanic: raidwide
     description: Placeholder description for Brutal Impact
     compact: full
@@ -65,7 +75,7 @@ actions:
         id: brutal-impact-1-hit
   brutal-impact-2:
     id: 37925
-    source: 17094
+    actor: brute-bomber
     mechanic: raidwide
     description: Placeholder description for Brutal Impact
     compact: full
@@ -84,7 +94,7 @@ actions:
         id: brutal-impact-2-hit
   brutal-impact-3:
     id: 37925
-    source: 17094
+    actor: brute-bomber
     mechanic: raidwide
     description: Placeholder description for Brutal Impact
     compact: full
@@ -107,28 +117,28 @@ actions:
         id: brutal-impact-3-hit
   brutal-impact-1-hit:
     id: 37926
-    source: 17094
+    actor: brute-bomber
     name: Brutal Impact (Hit)
     mechanic: raidwide
     damage: 32000
     description: Placeholder description for Brutal Impact
   brutal-impact-2-hit:
     id: 37926
-    source: 17094
+    actor: brute-bomber
     name: Brutal Impact (Hit)
     mechanic: raidwide
     damage: 37000
     description: Placeholder description for Brutal Impact
   brutal-impact-3-hit:
     id: 37926
-    source: 17094
+    actor: brute-bomber
     name: Brutal Impact (Hit)
     mechanic: raidwide
     damage: 41000
     description: Placeholder description for Brutal Impact
   knuckle-sandwich-1:
     id: 37923
-    source: 17094
+    actor: brute-bomber
     mechanic: tb.stack
     shape: chariot
     damage: 230373
@@ -145,7 +155,7 @@ actions:
         id: knuckle-sandwich-hit
   knuckle-sandwich-2:
     id: 37923
-    source: 17094
+    actor: brute-bomber
     mechanic: tb.stack
     shape: chariot
     damage: 230373
@@ -166,7 +176,7 @@ actions:
         id: knuckle-sandwich-hit
   knuckle-sandwich-3:
     id: 37923
-    source: 17094
+    actor: brute-bomber
     mechanic: tb.stack
     shape: chariot
     damage: 230373
@@ -191,7 +201,7 @@ actions:
         id: knuckle-sandwich-hit
   knuckle-sandwich-hit:
     id: 37924
-    source: 17094
+    actor: brute-bomber
     name: Knuckle Sandwich (Hit)
     mechanic: tb.stack
     shape: chariot
@@ -199,7 +209,7 @@ actions:
     description: Placeholder description for Knuckle Sandwich
   octuple-lariat:
     id: 37848
-    source: 17094
+    actor: brute-bomber
     mechanic: spread
     shape: cone
     count: 8
@@ -209,7 +219,7 @@ actions:
         id: blazing-lariat-spread
   quadruple-lariat:
     id: 37851
-    source: 17094
+    actor: brute-bomber
     mechanic: stack.partner
     shape: cone
     count: 4
@@ -237,7 +247,7 @@ actions:
         duration: 960
   octoboom-dive:
     id: 37855
-    source: 17094
+    actor: brute-bomber
     mechanic: mech.close-or-far
     players: 8
     damage: 31992
@@ -247,7 +257,7 @@ actions:
         id: diveboom-spread
   quadroboom-dive:
     id: 37856
-    source: 17094
+    actor: brute-bomber
     mechanic: mech.close-or-far
     players: 8
     damage: 31992
@@ -275,7 +285,7 @@ actions:
         duration: 960
   barbarous-barrage-1:
     id: 37883
-    source: 17094
+    actor: brute-bomber
     mechanic: towers.kb
     emphasis: more
     description: Placeholder description for Barbarous Barrage
@@ -293,7 +303,7 @@ actions:
         id: murderous-mist
   barbarous-barrage-2:
     id: 37883
-    source: 17094
+    actor: brute-bomber
     mechanic: towers.kb
     emphasis: more
     description: Placeholder description for Barbarous Barrage
@@ -329,7 +339,7 @@ actions:
     description: Placeholder description for Explosion
   murderous-mist:
     id: 37886
-    source: 17094
+    actor: brute-bomber
     mechanic: aoe
     shape: 270°
     description: Placeholder description for Murderous Mist. Inflicts [s:poison:15s].
@@ -338,14 +348,14 @@ actions:
         duration: 15000
   doping-draught-1:
     id: 37895
-    source: 17094
+    actor: brute-bomber
     mechanic: mech.prepare
     description: Placeholder description for Doping Draught. Inflicts [s:dangerously-doped].
     inflicts:
       - status: dangerously-doped
   tag-team-1:
     id: 37863
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     emphasis: more
     description: Placeholder description for Tag Team
@@ -356,7 +366,7 @@ actions:
       id: lariat-combo
   chain-deathmatch:
     id: 37861
-    source: 17094
+    actor: brute-bomber
     mechanic: mech.status
     description: Placeholder description for Chain Deathmatch. Inflicts [s:chain-deathmatch].
     inflicts:
@@ -383,7 +393,7 @@ actions:
     description: Placeholder description for Lariat Combo
   final-fusedown:
     id: 37894
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     description: Placeholder description for Final Fusedown
     children:
@@ -399,7 +409,7 @@ actions:
         id: explosion-player
   self-destruct:
     id: 37889
-    source: 17095
+    actor: lit-fuse
     mechanic: aoe
     shape: chariot
     description: Placeholder description for Self-destruct
@@ -414,7 +424,7 @@ actions:
         duration: 5960
   fusefield:
     id: 37870
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     description: Placeholder description for Fusefield.
     compact: full
@@ -425,7 +435,7 @@ actions:
         id: bombarian-flame
   fusefield-hit:
     id: 37870
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     description: Hit of [a:fusefield]. Inflicts [s:bombarium].
     inflicts:
@@ -433,7 +443,7 @@ actions:
         duration: [26000, 44000]
   bombarian-flame:
     id: 37871
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     description: Placeholder description for Bombarian Flame
     children:
@@ -463,7 +473,7 @@ actions:
         timing: player
   mana-explosion:
     id: 37875
-    source: 17098
+    actor: sinister-spark
     mechanic: raidwide
     damage: 107189
     description: Placeholder description for Mana Explosion. Inflicts [s:magic-vulnerability-up:2s].
@@ -472,7 +482,7 @@ actions:
         duration: 1960
   doping-draught-2:
     id: 37927
-    source: 17094
+    actor: brute-bomber
     mechanic: mech.prepare
     description: Placeholder description for Doping Draught. Inflicts [s:doped-and-detonative:34s].
     inflicts:
@@ -480,7 +490,7 @@ actions:
         duration: 34000
   octoboom-bombarian-special:
     id: 38738
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     description: Placeholder description for Octoboom Bombarian Special
     compact: full
@@ -593,7 +603,7 @@ actions:
     description: Placeholder description for Bombariboom
   fuses-of-fury:
     id: 37887
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     description: Placeholder description for Fuses of Fury
     children:
@@ -605,7 +615,7 @@ actions:
         id: self-destruct
   tag-team-2:
     id: 37863
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     emphasis: more
     description: Placeholder description for Tag Team
@@ -618,7 +628,7 @@ actions:
       id: lariat-combo
   murderous-mist-mandatory:
     id: 39895
-    source: 17094
+    actor: brute-bomber
     mechanic: aoe
     shape: 270°
     players: 8
@@ -629,7 +639,7 @@ actions:
         duration: 15000
   fuse-or-foe:
     id: 37891
-    source: 17094
+    actor: brute-bomber
     mechanic: mech
     emphasis: more
     description: Placeholder description for Fuse or Foe
@@ -678,7 +688,7 @@ actions:
     description: Placeholder description for Explosive Rain
   infernal-spin-hit:
     id: 37918
-    source: 17094
+    actor: brute-bomber
     mechanic: aoe
     shape: cone
     description: Placeholder description for Infernal Spin
@@ -699,7 +709,7 @@ actions:
     description: Placeholder description for Lariat Combo
   doping-draught-3:
     id: 39320
-    source: 17094
+    actor: brute-bomber
     mechanic: mech.prepare
     description: Placeholder description for Doping Draught. Inflicts [s:doped-and-detonative:34s].
     inflicts:
@@ -707,7 +717,7 @@ actions:
         duration: 34000
   special-bombarian-special:
     id: 37931
-    source: 17094
+    actor: brute-bomber
     mechanic: enrage.soft
     description: Placeholder description for Special Bombarian Special
     compact: full

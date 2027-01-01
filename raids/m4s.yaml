@@ -14,6 +14,22 @@ wip: [guide, damage, diagrams]
 alias: [r4s]
 description: |
   The first final turn in more than 4 years without a checkpoint, Wicked Thunder uses electrope to transform both herself as well as her foes into living armaments to wield against them.
+actors:
+  wicked-thunder:
+    id: 17322
+    name: Wicked Thunder
+  gun-battery:
+    id: 17324
+    name: Gun Battery
+  electromine:
+    id: 17325
+    name: Electromine
+  wicked-thunder-2:
+    id: 17326
+    name: Wicked Thunder
+  wicked-replica:
+    id: 17323
+    name: Wicked Replica
 status:
   damage-down:
     id: 628
@@ -97,7 +113,7 @@ status:
 actions:
   wrath-of-zeus:
     id: 38383
-    source: 17322
+    actor: wicked-thunder
     mechanic: raidwide
     damage: 202006
     description: Standard raidwide. Deals heavy damage.
@@ -130,13 +146,13 @@ actions:
         id: forked-lightning
   electray:
     id: 38379
-    source: 17324
+    actor: gun-battery
     mechanic: aoe
     shape: grid
     description: Placeholder description for Electray
   electrifying-witch-hunt:
     id: 38373
-    source: 17322
+    actor: wicked-thunder
     type: physical
     mechanic: mech.close-or-far
     shape: chariot
@@ -156,7 +172,7 @@ actions:
     description: Placeholder description for Burst
   witch-hunt:
     id: 38366
-    source: 17322
+    actor: wicked-thunder
     type: physical
     mechanic: mech.close-or-far
     shape: chariot
@@ -175,7 +191,7 @@ actions:
     description: Placeholder description for Forked Lightning
   widening-witch-hunt:
     id: 38368
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech
     emphasis: more
     compact: trim
@@ -248,7 +264,7 @@ actions:
     description: Placeholder description for Thundering
   electrope-edge-1:
     id: 38341
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech
     emphasis: more
     compact: full
@@ -297,12 +313,12 @@ actions:
     description: Placeholder description for Witchgleam
   symphony-fantastique:
     id: 38344
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech.prepare
     description: Triggers the electromines, who will begin casting [a:spark]/[a:spark-ii-electromine].
   sidewise-spark:
     id: 38380
-    source: 17322
+    actor: wicked-thunder
     mechanic: aoe
     shape: halfroom
     description: Placeholder description for Sidewise Spark
@@ -328,7 +344,7 @@ actions:
         duration: 3960
   wicked-jolt:
     id: 38384
-    source: 17322
+    actor: wicked-thunder
     mechanic: tb.mt
     shape: line
     description: Placeholder description for Wicked Jolt
@@ -339,7 +355,7 @@ actions:
         id: wicked-jolt-hit
   wicked-jolt-hit:
     id: 38385
-    source: 17322
+    actor: wicked-thunder
     mechanic: tb.mt
     shape: line
     damage: 380000
@@ -349,7 +365,7 @@ actions:
         duration: 5000
   electrope-edge-2:
     id: 38341
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech
     emphasis: more
     compact: full
@@ -403,7 +419,7 @@ actions:
         id: lightning-cage
   electrope-edge-2-hit:
     id: 38341
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech
     description: Hit of [a:electrope-edge-2]. Inflicts [s:electrical-condenser].
     inflicts:
@@ -418,7 +434,7 @@ actions:
     description: Placeholder description for Witchgleam
   lightning-cage-cast:
     id: 38350
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech.prepare
     description: Placeholder description for Lightning Cage
   lightning-cage:
@@ -430,7 +446,7 @@ actions:
     description: Placeholder description for Lightning Cage
   spark:
     id: 38346
-    source: 17325
+    actor: electromine
     mechanic: aoe
     shape: rect
     description: Placeholder description for Spark
@@ -470,7 +486,7 @@ actions:
     description: Placeholder description for Unmitigated Explosion
   wicked-bolt:
     id: 37570
-    source: 17322
+    actor: wicked-thunder
     mechanic: stack.party
     shape: chariot
     description: Placeholder description for Wicked Bolt
@@ -497,7 +513,7 @@ actions:
     description: Placeholder description for Wicked Bolt
   ion-cluster:
     id: 38356
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech.status
     description: Placeholder description for Ion Cluster. Inflicts [s:positron:62s] and [s:negatron:62s].
     inflicts:
@@ -507,7 +523,7 @@ actions:
         duration: 62000
   stampeding-thunder:
     id: 35334
-    source: 17322
+    actor: wicked-thunder
     mechanic: aoe
     shape: rect
     description: Placeholder description for Stampeding Thunder
@@ -544,7 +560,7 @@ actions:
     description: Placeholder description for Stampeding Thunder
   electron-stream:
     id: 38358
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech
     emphasis: more
     compact: trim
@@ -558,7 +574,7 @@ actions:
         id: electron-stream-inner
   electron-stream-inner:
     id: 38358
-    source: 17322
+    actor: wicked-thunder
     mechanic: stack.intercept
     shape: rect
     damage: 0
@@ -655,7 +671,7 @@ actions:
     description: A player failed to cleanse all their [s:positron] or [s:negatron] stacks and is killed instantly.
   electrope-transplant:
     id: 39123
-    source: 17322
+    actor: wicked-thunder
     mechanic: mech.phase
     emphasis: more
     compact: full
@@ -754,7 +770,7 @@ actions:
     description: Placeholder description for Cannonbolt
   cross-tail-switch:
     id: 38386
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: raidwide.lb
     compact: full
     description: Placeholder description for Cross Tail Switch
@@ -793,7 +809,7 @@ actions:
     description: Placeholder description for Cross Tail Switch
   wicked-blaze:
     id: 38391
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: stack.healers
     shape: chariot
     count: 2
@@ -870,7 +886,7 @@ actions:
     description: Placeholder description for Wicked Special
   mustard-bomb:
     id: 38430
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: spread
     shape: chariot
     compact: trim
@@ -950,14 +966,14 @@ actions:
     description: Placeholder description for Tail Thrust
   azure-thunder:
     id: 38447
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: mech.arena
     players: 8
     damage: 220921
     description: Placeholder description for Azure Thunder
   twilight-sabbath:
     id: 38435
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: mech
     emphasis: more
     compact: trim
@@ -974,7 +990,7 @@ actions:
         id: sidewise-spark
   wicked-fire:
     id: 38448
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: aoe.delayed
     shape: chariot
     count: 8
@@ -991,7 +1007,7 @@ actions:
     description: Placeholder description for Wicked Fire
   midnight-sabbath:
     id: 39609
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: mech
     emphasis: more
     compact: trim
@@ -1033,7 +1049,7 @@ actions:
     description: Placeholder description for Concentrated Burst
   scattered-burst:
     id: 38444
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: spread
     shape: chariot
     damage: 0
@@ -1060,33 +1076,33 @@ actions:
         duration: 1960
   wicked-cannon:
     id: 38436
-    source: 17323
+    actor: wicked-replica
     mechanic: aoe
     shape: line
     count: 4
     description: Placeholder description for Wicked Cannon
   wicked-thunder:
     id: 38043
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: raidwide
     damage: 159116
     description: Placeholder description for Wicked Thunder
   flame-slash:
     id: 38420
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: mech.arena
     shape: line
     description: Placeholder description for Flame Slash
   raining-swords:
     id: 38422
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: towers.single
     count: 8
     damage: 25488
     description: Placeholder description for Raining Swords
   chain-lightning:
     id: 38425
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: aoe.memory
     shape: chariot
     compact: full
@@ -1121,7 +1137,7 @@ actions:
     description: Placeholder description for Switch of Tides
   ion-cluster-sunrise:
     id: 38434
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: mech.status
     description: Placeholder description for Ion Cluster. Inflicts [s:positron] and [s:negatron].
     inflicts:
@@ -1131,7 +1147,7 @@ actions:
         duration: [23000, 38000]
   sunrise-sabbath:
     id: 39610
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: mech
     emphasis: more
     compact: trim
@@ -1157,7 +1173,7 @@ actions:
         id: negatron-stream-sunrise
   soaring-soulpress:
     id: 38440
-    source: 17323
+    actor: wicked-replica
     mechanic: towers.double
     count: 2
     damage: 98424
@@ -1167,7 +1183,7 @@ actions:
         duration: 19000
   positron-stream-sunrise:
     id: 38437
-    source: 17323
+    actor: wicked-replica
     mechanic: spread
     shape: line
     count: 2
@@ -1178,7 +1194,7 @@ actions:
         duration: 18960
   negatron-stream-sunrise:
     id: 38438
-    source: 17323
+    actor: wicked-replica
     mechanic: spread
     shape: line
     count: 2
@@ -1191,7 +1207,7 @@ actions:
         duration: 10000
   sword-quiver:
     id: 38395
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: raidwide
     description: Placeholder description for Sword Quiver
     children:
@@ -1236,7 +1252,7 @@ actions:
         duration: 1960
   wicked-thunder-enrage:
     id: 38450
-    source: 17326
+    actor: wicked-thunder-2
     mechanic: enrage
     damage: 9999999
     description: Placeholder description for Wicked Thunder

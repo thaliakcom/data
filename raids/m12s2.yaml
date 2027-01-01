@@ -21,6 +21,13 @@ description: |
 alias: [r12s2]
 suffix: " Part 2"
 spoiler: true
+actors:
+  lindwurm:
+    id: 19202
+    name: Lindwurm
+  lindschrat:
+    id: 19204
+    name: lindschrat
 status:
   damage-down:
     id: 2911
@@ -110,13 +117,13 @@ status:
 actions:
   arcadia-aflame:
     id: 46376
-    source: 19202
+    actor: lindwurm
     mechanic: raidwide
     damage: 388906
     description: Heavy raidwide.
   replication-i:
     id: 46296
-    source: 19202
+    actor: lindwurm
     name: Replication I
     mechanic: mech
     emphasis: more
@@ -173,7 +180,7 @@ actions:
       count: 4
   top-tier-slam-rep-i:
     id: 46302
-    source: 19204
+    actor: lindschrat
     mechanic: stack.close
     shape: chariot
     cast: 3000
@@ -204,7 +211,7 @@ actions:
         duration: 23960
   snaking-kick-halfroom:
     id: 46375
-    source: 19202
+    actor: lindwurm
     caption: Halfroom
     mechanic: aoe
     shape: halfroom
@@ -214,7 +221,7 @@ actions:
         duration: 30000
   double-sobat:
     id: 46368
-    source: 19202
+    actor: lindwurm
     mechanic: tb.stack
     shape: halfroom
     description: A halfroom [m:tb.stack] into a halfroom AoE into a [ms:chariot] [m:tb.double].
@@ -228,7 +235,7 @@ actions:
       id: esoteric-finisher
   double-sobat-tb:
     id: 46371
-    source: 19202
+    actor: lindwurm
     mechanic: tb.stack
     shape: halfroom
     damage: 550000
@@ -253,7 +260,7 @@ actions:
       [ms:chariot:c] tankbusters on the two highest-enmity targets.
   staging-i:
     id: 46305
-    source: 19202
+    actor: lindwurm
     mechanic: mech.prepare
     description: |
       Spawns a clone of each player in a fixed order around the arena. See [a:replication-ii] for more information.
@@ -262,14 +269,14 @@ actions:
       Each player clone copies the Lindschrat mechanics that player has chosen during [a:replication-ii] after those mechanics have executed. These mechanics are copied in the order the player clones spawned (so north/south first, then clockwise).
   staging-ii:
     id: 46305
-    source: 19202
+    actor: lindwurm
     mechanic: mech.prepare
     description: |
       Spawns 4 player clones on intercardinals, then cardinals (or vice-versa). See [a:replication-iii] for more information.
       The clones function the same way as during [a:replication-ii], copying whatever mechanic the cloned player chooses via Lindschrat tether.
   replication-ii:
     id: 46296
-    source: 19202
+    actor: lindwurm
     name: Replication II
     mechanic: mech
     emphasis: more
@@ -323,7 +330,7 @@ actions:
       id: reenactment-i
   firefall-splash-player:
     id: 46308
-    source: 19202
+    actor: lindwurm
     mechanic: spread
     shape: chariot
     damage: 136024
@@ -357,7 +364,7 @@ actions:
         duration: 1960
   heavy-slam:
     id: 46312
-    source: 19204
+    actor: lindschrat
     mechanic: stack
     shape: chariot
     count: 2
@@ -380,7 +387,7 @@ actions:
         duration: 30000
   reenactment-i:
     id: 46316
-    source: 19202
+    actor: lindwurm
     mechanic: mech
     compact: trim
     description: |
@@ -408,7 +415,7 @@ actions:
       id: player-clones-senw
   reenactment-ii:
     id: 46316
-    source: 19202
+    actor: lindwurm
     mechanic: mech
     compact: trim
     description: |
@@ -431,7 +438,7 @@ actions:
     description: The southeast & northwest player clones resolve, repeating whatever mechanics their player was targeted by before.
   netherwrath-near:
     id: 46382
-    source: 19202
+    actor: lindwurm
     mechanic: stack.close
     shape: chariot
     description: A 2-player stack on the two closest players to [boss]. Inflicts [s:magic-vulnerability-up].
@@ -440,7 +447,7 @@ actions:
       id: timeless-spite
   netherwrath-far:
     id: 46383
-    source: 19202
+    actor: lindwurm
     mechanic: stack.far
     shape: chariot
     description: A 2-player stack on the two farthest players from [boss]. Inflicts [s:magic-vulnerability-up].
@@ -486,7 +493,7 @@ actions:
         duration: 5960
   firefall-splash-clone:
     id: 46317
-    source: 19204
+    actor: lindschrat
     caption: Clone
     mechanic: aoe
     shape: chariot
@@ -504,7 +511,7 @@ actions:
         duration: 5960
   mutating-cells:
     id: 46341
-    source: 19202
+    actor: lindwurm
     mechanic: mech.status
     description: |
       Inflicts 4 players with [s:mutation-alpha] and the other 4 players with [s:mutation-beta].
@@ -519,7 +526,7 @@ actions:
         duration: 30000
   blood-mana:
     id: 46331
-    source: 19202
+    actor: lindwurm
     mechanic: mech
     emphasis: more
     compact: trim
@@ -576,7 +583,7 @@ actions:
         duration: 30000
   blood-wakening:
     id: 46336
-    source: 19202
+    actor: lindwurm
     mechanic: mech
     description: Triggers the first set of AoEs absorbed by black holes, then triggers the second set shortly after.
     children:
@@ -638,7 +645,7 @@ actions:
         duration: 30000
   netherworld-near:
     id: 46379
-    source: 19202
+    actor: lindwurm
     mechanic: stack.close
     shape: chariot
     description: A 4-player stack on the closest player to [boss].
@@ -648,7 +655,7 @@ actions:
       id: wailing-wave
   netherworld-far:
     id: 46380
-    source: 19202
+    actor: lindwurm
     mechanic: stack.far
     shape: chariot
     description: A 4-player stack on the farthest player from [boss].
@@ -665,7 +672,7 @@ actions:
     description: The [a:netherworld-far]/[a:netherworld-near] stack resolves.
   idyllic-dream:
     id: 46345
-    source: 19202
+    actor: lindwurm
     mechanic: raidwide.transition
     emphasis: more
     damage: 323330
@@ -690,7 +697,7 @@ actions:
         description: See <a href="https://raidplan.io/plan/9zpa6vu5kxgtuwqc">external raidplan</a>.
   replication-iii:
     id: 46296
-    source: 19202
+    actor: lindwurm
     name: Replication III
     mechanic: mech
     description: |
@@ -701,7 +708,7 @@ actions:
       Remember whether the north clone telegraphs a north/south cone or east/west. The first time these clones execute their respective AoEs, all three AoEs are executed simultaneously, so it may be easier to memorize the initial safe spot separately.
   replication-iv:
     id: 46296
-    source: 19202
+    actor: lindwurm
     name: Replication IV
     mechanic: mech
     description: |
@@ -712,20 +719,20 @@ actions:
       Check your data center's raidplans for strategies regarding who picks which tether.
   idyllic-dream-end:
     id: 46345
-    source: 19202
+    actor: lindwurm
     mechanic: raidwide.transition
     damage: 323330
     description: |
       Heavy raidwide that fuses the two realities back together to restore the original reality.
   twisted-vision:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     emphasis: more
     description: Shifts realities, pausing any mechanics in the source reality and resuming any in-progress mechanics in the destination reality.
   twisted-vision-i:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     description: Shifts to the blue reality and executes [a:replication-iii].
     children:
@@ -733,7 +740,7 @@ actions:
       id: replication-iii
   twisted-vision-ii:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     description: Shifts to the green reality and executes [a:replication-iv].
     children:
@@ -741,7 +748,7 @@ actions:
       id: replication-iv
   twisted-vision-iii:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     description: Shifts to the blue reality. Immediately after, executes the paused casts of the [a:replication-iii] clones.
     children:
@@ -760,7 +767,7 @@ actions:
       id: arcadian-arcanum
   twisted-vision-iv:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     description: Shifts to the green reality and executes all Lindschrat tether mechanics.
     children:
@@ -774,7 +781,7 @@ actions:
       id: heavy-slam-idyllic
   twisted-vision-v:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     description: Shifts to the blue reality and executes towers as well as all tower-related effects.
     children:
@@ -797,7 +804,7 @@ actions:
       id: temporal-curtain
   twisted-vision-vi:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     description: Shifts to the green reality and executes the stored mechanics on the player clones that spawned first.
     children:
@@ -812,7 +819,7 @@ actions:
       count: 2
   twisted-vision-vii:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     description: Shifts to the blue reality and executes [a:snaking-kick-chariot] on one platform and [a:power-gusher] on the other.
     children:
@@ -824,7 +831,7 @@ actions:
       count: 2
   twisted-vision-viii:
     id: 48098
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     description: Shifts to the green reality and executes the remaining 4 [a:reenactment-ii] player clone mechanics.
     children:
@@ -858,7 +865,7 @@ actions:
         duration: 30000
   lindwurms-meteor:
     id: 46322
-    source: 19202
+    actor: lindwurm
     mechanic: mech.arena
     damage: 325318
     players: 8
@@ -867,7 +874,7 @@ actions:
       Assign one light party to the west platform and the other one to the east platform.
   downfall:
     id: 46323
-    source: 19202
+    actor: lindwurm
     mechanic: towers.single
     damage: 0
     description: |
@@ -915,7 +922,7 @@ actions:
         duration: 1960
   heavy-slam-idyllic:
     id: 46361
-    source: 19204
+    actor: lindschrat
     mechanic: stack
     shape: chariot
     count: 2
@@ -975,7 +982,7 @@ actions:
         duration: 1960
   temporal-curtain:
     id: 46364
-    source: 19202
+    actor: lindwurm
     mechanic: mech
     description: |
       Opens a portal to the other reality on one of the two platforms. Either the northmost or southmost Lindschrat clone slips through this portal.
@@ -984,7 +991,7 @@ actions:
       You have hopefully memorized which of the two clones (northmost or southmost) embodies a north/south cone and which of the two embodies the east/west cone, so take note of which of the two cone orientations slips through the portal. Also, take note of which platform each of the other two clones jumps to. Whichever platform the middle clone jumped to is unsafe and must be avoided the next time you return to this reality.
   replication-v:
     id: 46188
-    source: 19202
+    actor: lindwurm
     name: Replication V
     mechanic: enrage.soft
     description: Summons 4 Lindschrat clones. Each will duplicate [boss]'s [a:arcadian-hell] cast, then split themselves in two.
@@ -1007,13 +1014,13 @@ actions:
       id: arcadian-hell-enrage
   arcadian-hell-clone:
     id: 46388
-    source: 19204
+    actor: lindschrat
     mechanic: raidwide
     damage: 19000
     description: Lindschrat raidwide. Deals minimal damage by itself but is multiplied by however many Lindschrats there currently are.
   arcadian-hell:
     id: 46387
-    source: 19202
+    actor: lindwurm
     mechanic: raidwide
     damage: 189546
     description: "[boss:c]'s raidwide. Does significantly more damage than the Lindschrats' [a:arcadian-hell-clone]s."

@@ -12,6 +12,19 @@ party_hp: 115000
 arena: [40, 30]
 description: |
   A relatively simple fight, Valigarmanda nonetheless requires a quick eye to spot the danger zone both within and without the arena, and also features one of the coolest tankbusters this game has ever seen.
+actors:
+  valigarmanda:
+    id: 16664
+    name: Valigarmanda
+  ice-boulder:
+    id: 17554
+    name: Ice Boulder
+  valigarmanda-2:
+    id: 16763
+    name: Valigarmanda
+  arcane-sphere:
+    id: 16770
+    name: Arcane Sphere
 status:
   damage-down:
     id: 628
@@ -184,7 +197,7 @@ status:
 actions:
   spikesicle:
     id: 36850
-    source: 16664
+    actor: valigarmanda
     mechanic: aoe
     compact: full
     description: |
@@ -250,7 +263,7 @@ actions:
         duration: 30000
   sphere-shatter:
     id: 39261
-    source: 17554
+    actor: ice-boulder
     mechanic: aoe
     shape: chariot
     damage: 54570
@@ -297,7 +310,7 @@ actions:
         duration: 12000
   triscourge:
     id: 36839
-    source: 16664
+    actor: valigarmanda
     mechanic: raidwide
     damage: 89662
     description: |
@@ -429,7 +442,7 @@ actions:
         duration: 1960
   mountain-fire:
     id: 36876
-    source: 16664
+    actor: valigarmanda
     mechanic: tb.towers
     compact: trim
     description: |
@@ -532,7 +545,7 @@ actions:
     description: Heavy raidwide. Transitions the arena back to its original state, ending the elemental phase.
   ruin-foretold:
     id: 38546
-    source: 16664
+    actor: valigarmanda
     mechanic: raidwide
     emphasis: more
     damage: 90857
@@ -585,7 +598,7 @@ actions:
     description: Conal AoEs during [a:ruin-foretold].
   tulidisaster:
     id: 36872
-    source: 16664
+    actor: valigarmanda
     mechanic: raidwide
     description: A three-step raidwide. The last hit inflicts [s:perpetual-conflagration], which lasts until the end of the fight.
     children:
@@ -662,7 +675,7 @@ actions:
         duration: 59960
   freezing-dust:
     id: 36848
-    source: 16664
+    actor: valigarmanda
     mechanic: mech.motion
     description: Inflicts [s:freezing-up:2s] on all players. If any player isn't moving at this point or stops moving before [s:freezing-up:2s] falls off, inflicts [s:deep-freeze:18s].
     inflicts:
@@ -670,7 +683,7 @@ actions:
         duration: 2000
   ice-talon:
     id: 36859
-    source: 16763
+    actor: valigarmanda-2
     mechanic: tb.double
     shape: chariot
     damage: 142384
@@ -681,7 +694,7 @@ actions:
         duration: 15000
   hail-of-feathers:
     id: 36829
-    source: 16664
+    actor: valigarmanda
     mechanic: raidwide.proximity
     compact: full
     description: |
@@ -712,7 +725,7 @@ actions:
     description: A feather hits the arena, dealing proximity damage to all players.
   blighted-bolt:
     id: 36833
-    source: 16664
+    actor: valigarmanda
     mechanic: aoe
     shape: chariot
     description: |
@@ -740,7 +753,7 @@ actions:
         duration: 12000
   arcane-lightning:
     id: 39002
-    source: 16770
+    actor: arcane-sphere
     mechanic: aoe
     shape: line
     damage: 53903
@@ -752,7 +765,7 @@ actions:
         duration: 12000
   ruinfall:
     id: 36860
-    source: 16664
+    actor: valigarmanda
     mechanic: tb.towers
     description: |
       A tower appears in the center of the arena, dealing massive damage if left unsoaked. Soaking players take heavy damage that can be shared.
@@ -788,7 +801,7 @@ actions:
     description: AoEs at the rear of the arena explode, dealing massive damage to anyone inside.
   wrath-unfurled:
     id: 36871
-    source: 16664
+    actor: valigarmanda
     mechanic: raidwide
     damage: 85776
     description: Standard raidwide.

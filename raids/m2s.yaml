@@ -14,6 +14,13 @@ wip: [diagrams]
 alias: [r2s]
 description: |
   A deceptively simple but punishing second turn revolving around memorization mechanics and 3 "Beats" mechanics that transform the arena while adding the mechanic of "heart stacks" to the fight. During these mechanics, any improperly resolved mechanic adds a heart stack to players. Reach 4 stacks and not only is the player stunned for 6 seconds, they also grant [boss] a stacking damage buff and heal her by 1% of her maximum HP, making the DPS check significantly harder. This makes this turn one of the most punishing second turn savages in history.
+actors:
+  honey-b-lovely:
+    id: 16941
+    name: Honey B. Lovely
+  sweetheart:
+    id: 16943
+    name: Sweetheart
 status:
   damage-down:
     id: 628
@@ -140,23 +147,23 @@ status:
 actions:
   call-me-honey:
     id: 37251
-    source: 16941
+    actor: honey-b-lovely
     mechanic: raidwide
     damage: 156640
     description: Standard raidwide. Deals heavy damage.
   drop-of-venom:
     id: 37253
-    source: 16941
+    actor: honey-b-lovely
     mechanic: mech.store
     description: Stores [a:drop-of-venom-hit] within [s:lovely-poison], executing a [m:stack.partner] during the next [a:honey-beeline] or [a:tempting-twist].
   splash-of-venom:
     id: 37252
-    source: 16941
+    actor: honey-b-lovely
     mechanic: mech.store
     description: Stores [a:splash-of-venom-hit] within [s:lovely-poison], executing a [m:spread] during the next [a:honey-beeline] or [a:tempting-twist].
   honey-beeline:
     id: 37254
-    source: 16941
+    actor: honey-b-lovely
     type: magic
     mechanic: aoe
     shape: line
@@ -170,7 +177,7 @@ actions:
       id: drop-of-venom-hit
   tempting-twist:
     id: 37255
-    source: 16941
+    actor: honey-b-lovely
     type: magic
     mechanic: aoe
     shape: dynamo
@@ -206,7 +213,7 @@ actions:
         duration: 9960
   killer-sting:
     id: 37276
-    source: 16941
+    actor: honey-b-lovely
     type: physical
     mechanic: tb.stack
     shape: chariot
@@ -229,7 +236,7 @@ actions:
         duration: 2960
   beat-1:
     id: 39972
-    source: 16941
+    actor: honey-b-lovely
     type: magic
     mechanic: raidwide.transition
     damage: 147716
@@ -239,7 +246,7 @@ actions:
       In addition, this raidwide randomly distributes 8 stacks of [s:infatuated] among all players, though no player can receive more than [s:hopeless-devotion].
   centerstage-combo:
     id: 37292
-    source: 16941
+    actor: honey-b-lovely
     mechanic: aoe
     shape: cone
     compact: trim
@@ -253,7 +260,7 @@ actions:
       id: laceration-out
   outerstage-combo:
     id: 37293
-    source: 16941
+    actor: honey-b-lovely
     mechanic: aoe
     shape: cone
     compact: trim
@@ -285,7 +292,7 @@ actions:
     description: A [ms:chariot] combined with narrow [ms:cone]s on all intercardinals. [t:max melee:c] is a safe distance away.
   love-me-tender:
     id: 37279
-    source: 16941
+    actor: honey-b-lovely
     mechanic: towers.single
     damage: 0
     description: |
@@ -303,7 +310,7 @@ actions:
     description: A player soaking a tower. Deals mild damage and inflicts a stack of [s:infatuated].
   loveseeker:
     id: 39805
-    source: 16941
+    actor: honey-b-lovely
     mechanic: aoe.orbs
     description: |
       A [ms:chariot] AoE that spawns a number of hearts from both the inside and outside of the arena.
@@ -323,20 +330,20 @@ actions:
       All players with [s:head-over-heels] or less should stack with the targeted player. The hearts are still moving around the arena here, so everyone in the stack will have to keep moving the same way to avoid them. This is why it is recommended to give your caster(s) and healers [s:hopeless-devotion], as it exempts them from the stack, allowing them to simply chill somewhere on the outside of the arena to minimize movement.
   splinter:
     id: 37285
-    source: 16943
+    actor: sweetheart
     mechanic: mech.failure
     damage: 15142
     players: 1
     description: A player stood in the path of [a moving heart](a:loveseeker) and was hit, dealing mild damage and inflicting a stack of [s:infatuated].
   honey-b-finale:
     id: 37263
-    source: 16941
+    actor: honey-b-lovely
     mechanic: raidwide.transition
     damage: 159088
     description: Heavy raidwide that dispels [s:top-of-the-hive] and all players' heart stacks and returns the arena to its original state.
   alarm-pheromones-1:
     id: 37245
-    source: 16941
+    actor: honey-b-lovely
     mechanic: aoe.delayed
     shape: line
     description: |
@@ -365,7 +372,7 @@ actions:
         duration: 30000
   alarm-pheromones-2:
     id: 37245
-    source: 16941
+    actor: honey-b-lovely
     mechanic: mech
     compact: trim
     description: |
@@ -391,7 +398,7 @@ actions:
       id: bee-sting
   beat-2:
     id: 39973
-    source: 16941
+    actor: honey-b-lovely
     type: magic
     mechanic: raidwide.transition
     damage: 147716
@@ -408,12 +415,12 @@ actions:
       If executed correctly, all players should now have [s:head-over-heels], and after the subsequent [a:spread-love-hit]/[a:drop-of-love-hit] [s:hopeless-devotion].
   spread-love:
     id: 39688
-    source: 16941
+    actor: honey-b-lovely
     mechanic: mech.store
     description: Grants [boss] [s:honeyed-charms] and stores a [m:spread] on all players that inflicts [s:infatuated].
   drop-of-love:
     id: 39689
-    source: 16941
+    actor: honey-b-lovely
     mechanic: mech.store
     description: |
       Grants [boss] [s:honeyed-charms] and stores a [m:stack.partner] on all players of one role.
@@ -445,7 +452,7 @@ actions:
       id: drop-of-love-hit
   honey-beeline-heart:
     id: 39692
-    source: 16941
+    actor: honey-b-lovely
     type: magic
     mechanic: aoe
     shape: line
@@ -481,7 +488,7 @@ actions:
         duration: 20000
   bee-sting:
     id: 37288
-    source: 16941
+    actor: honey-b-lovely
     mechanic: stack.role
     shape: chariot
     description: Marks one support and one DPS for a light party stack that inflicts [s:piercing-resistance-down:3s].
@@ -500,7 +507,7 @@ actions:
         duration: 3000
   beat-3:
     id: 39974
-    source: 16941
+    actor: honey-b-lovely
     type: magic
     mechanic: raidwide.transition
     damage: 149150
@@ -542,7 +549,7 @@ actions:
         duration: 6960
   rotten-heart:
     id: 37290
-    source: 16941
+    actor: honey-b-lovely
     mechanic: enrage.soft
     description: |
       Raidwide that deals heavy damage, transitions the arena into its final state, and begins the enrage sequence.

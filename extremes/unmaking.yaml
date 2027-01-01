@@ -15,6 +15,40 @@ autos:
   type: magic
   damage: 60000
   mechanic: auto.single
+actors:
+  enuo:
+    id: 19905
+    name: Enuo
+  yawning-void:
+    id: 19906
+    name: Yawning Void
+  void:
+    id: 19450
+    name: Void
+  void-2:
+    id: 19447
+    name: Void
+  void-3:
+    id: 19910
+    name: Void
+  void-4:
+    id: 19909
+    name: Void
+  void-5:
+    id: 19908
+    name: Void
+  looming-shadow:
+    id: 19911
+    name: Looming Shadow
+  protective-shadow:
+    id: 19912
+    name: Protective Shadow
+  yawning-void-2:
+    id: 19907
+    name: Yawning Void
+  void-6:
+    id: 20149
+    name: Void
 status:
   magic-vulnerability-up:
     id: 2941
@@ -75,13 +109,13 @@ status:
 actions:
   meteorain:
     id: 50049
-    source: 19905
+    actor: enuo
     mechanic: raidwide
     damage: 189407
     description: Heavy raidwide.
   naught-grows:
     id: 49978
-    source: 19906
+    actor: yawning-void
     mechanic: aoe
     shape: in-or-out
     players: 0
@@ -98,7 +132,7 @@ actions:
       id: return-to-nothing
   great-return-to-nothing:
     id: 49984
-    source: 19450
+    actor: void
     mechanic: stack.intercept
     shape: line
     damage: 150000
@@ -112,7 +146,7 @@ actions:
     resolve: Both tanks use defensive cooldowns and move to intercept the stack, ensuring they're the first two players hit.
   return-to-nothing:
     id: 49983
-    source: 19447
+    actor: void-2
     mechanic: stack.intercept
     shape: line
     count: 2
@@ -128,12 +162,12 @@ actions:
     resolve: Both tanks use defensive cooldowns and move to intercept the stacks, ensuring they're the first player hit for each stack.
   naught-wakes:
     id: 49973
-    source: 19905
+    actor: enuo
     mechanic: mech.prepare
     description: Moves the black hole(s) on the outside of the arena somewhere else.
   meltdown:
     id: 50040
-    source: 19905
+    actor: enuo
     mechanic: combination
     shape: chariot
     description: |
@@ -195,7 +229,7 @@ actions:
         duration: 960
   gaze-of-the-void:
     id: 50002
-    source: 19905
+    actor: enuo
     mechanic: mech
     compact: full
     emphasis: more
@@ -264,7 +298,7 @@ actions:
     description: Individual rotating cone during [a:gaze-of-the-void].
   violent-burst:
     id: 50007
-    source: 19910
+    actor: void-3
     mechanic: aoe.orbs
     shape: chariot
     players: 2
@@ -291,7 +325,7 @@ actions:
     description: A black hole wasn't soaked during [a:gaze-of-the-void] and returned to [boss], dealing heavy damage and inflicting [s:sustained-damage] on all players.
   burst:
     id: 50006
-    source: 19909
+    actor: void-4
     mechanic: aoe.orbs
     shape: chariot
     count: 3
@@ -305,7 +339,7 @@ actions:
         duration: 4960
   vacuum:
     id: 49994
-    source: 19905
+    actor: enuo
     mechanic: aoe
     compact: trim
     description: |
@@ -325,7 +359,7 @@ actions:
       id: vacuum-hit
   vacuum-meltdown:
     id: 49994
-    source: 19905
+    actor: enuo
     mechanic: aoe
     compact: trim
     description: Same as [a:vacuum], but this time immediately follows up with [a:meltdown], forcing players to already be in a safe spot *before* [a:silent-torrent] resolves.
@@ -344,7 +378,7 @@ actions:
     description: An arc created by [a:vacuum] detonates, dealing heavy damage and inflicting [s:vulnerability-up:60s] on anyone hit.
   vacuum-hit:
     id: 50001
-    source: 19908
+    actor: void-5
     caption: Hit
     mechanic: aoe
     shape: chariot
@@ -354,7 +388,7 @@ actions:
     description: A [ms:chariot] created by [a:silent-torrent] detonates, dealing heavy damage and inflicting [s:vulnerability-up:60s] on anyone hit.
   deep-freeze:
     id: 50043
-    source: 19905
+    actor: enuo
     mechanic: combination
     compact: trim
     description: Inflicts [s:freezing-up:2s] on all players and hits two highest-enmity players with a [m:tb.flare].
@@ -378,7 +412,7 @@ actions:
         duration: 2000
   all-for-naught:
     id: 50010
-    source: 19905
+    actor: enuo
     mechanic: mech.arena
     description: |
       [boss] enters a voidgate and submerges the arena in darkness.
@@ -429,7 +463,7 @@ actions:
         duration: 2000
   enhanced-vitality-iii:
     id: 50016
-    source: 19911
+    actor: looming-shadow
     name: Enhanced Vitality III
     mechanic: auto.single
     damage: 47444
@@ -459,7 +493,7 @@ actions:
     description: The duty gauge has reached 100 points, killing all players.
   nothingness:
     id: 50017
-    source: 19912
+    actor: protective-shadow
     mechanic: aoe.delayed
     shape: line
     count: 3
@@ -481,7 +515,7 @@ actions:
     description: Heavy tankbuster. Cannot be interrupted, but with sufficient damage the Protective Shadow can be defeated before it can finish this cast.
   lightless-world:
     id: 50029
-    source: 19905
+    actor: enuo
     mechanic: raidwide.ultimate
     compact: full
     description: Heavy raidwide. Hits 6×, with each hit dealing heavy damage.
@@ -512,7 +546,7 @@ actions:
     description: Last hit of [a:lightless-world]. Deals less damage than the previous hits.
   almagest:
     id: 49972
-    source: 19905
+    actor: enuo
     mechanic: raidwide
     damage: 191569
     description: Heavy raidwide.
@@ -538,7 +572,7 @@ actions:
       id: return-to-nothing
   passage-of-naught:
     id: 49986
-    source: 19907
+    actor: yawning-void-2
     mechanic: aoe
     shape: line
     count: 2
@@ -565,7 +599,7 @@ actions:
         duration: 960
   dimension-zero-i:
     id: 50047
-    source: 19905
+    actor: enuo
     mechanic: stack
     shape: line
     compact: full
@@ -581,7 +615,7 @@ actions:
       id: dimension-zero-hit
   dimension-zero-ii:
     id: 50047
-    source: 19905
+    actor: enuo
     mechanic: stack
     shape: line
     compact: full
@@ -597,14 +631,14 @@ actions:
       id: dimension-zero-hit
   dimension-zero-hit:
     id: 50048
-    source: 19905
+    actor: enuo
     mechanic: stack
     shape: line
     damage: 143819
     description: Individual hit of [a:dimension-zero-i], dealing massive damage.
   naught-hunts:
     id: 49992
-    source: 19905
+    actor: enuo
     mechanic: aoe.chasing
     shape: chariot
     compact: trim
@@ -633,7 +667,7 @@ actions:
       id: passage-of-naught
   endless-chase:
     id: 48475
-    source: 20149
+    actor: void-6
     mechanic: aoe.chasing
     shape: chariot
     count: 2
@@ -690,7 +724,7 @@ actions:
       id: endless-chase-hit
   endless-chase-hit:
     id: 49993
-    source: 20149
+    actor: void-6
     caption: Hit
     mechanic: aoe.chasing
     shape: chariot
