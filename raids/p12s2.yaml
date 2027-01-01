@@ -156,12 +156,13 @@ actions:
       The angels are named Hemitheos 1–3.
     children:
       - at: 7075
-        id: missing-link
+        id: <addstatus>
+        status: missing-link:20s
       - at: 11875
         id: ultima-ray
         count: 3
       - at: 13166
-        id: missing-link-resolve
+        id: missing-link
   ultima-ray:
     id: 33584
     source: 16182
@@ -170,24 +171,15 @@ actions:
     description: The three angels spawned by [a:summon-darkness-1] each shoot a wide beam across the arena, dealing massive damage and inflicting [s:damage-down:30s] to anyone caught inside.
   missing-link:
     id: 34182
-    cast: 4800
     count: 8
     mechanic: mech.tether.far
     damage: 0
     description: |
-      Chain symbols appear above all players. After roughly 5 seconds, all players receive a [s:missing-link:20s] that tethers pairs of players together.
+      Checks the chains of [s:missing-link:20s]: if any are left unbroken, they begin dealing continuous damage to all players with [s:missing-link:20s]. No additional status (such as [s:damage-down:30s]) is inflicted.
+      Chain symbols appear above all players. After roughly 5 seconds, all players receive a [s:missing-link:20s] that tethers pairs of players together, and roughly 6 seconds after that, the chains are checked.
       The tethers will always pair a support with a DPS, unless players are dead.
       The chains can be broken through distance, but the distance required is relative to the starting distance between the two partners at the time that [s:missing-link:20s] is inflicted. If both players are standing on top of each other at that point, the required distance to break the tether is approximately the full diameter of the miniature arena.
     resolve: All players should stack on top of each other in the center of the arena. Do *not* get baited by the chains appearing above players' heads; you **must** stay still until [s:missing-link:20s] is inflicted. While waiting, identify the two positions on the edge of the arena that have no angel on or across from them. Once [s:missing-link:20s] is inflicted, have all supports move to the safespot in the northwestern half of the arena, and all DPS to the safespot in the southeastern half of the arena (or vice-versa).
-  missing-link-resolve:
-    id: 34182
-    name: Missing Link (Hit)
-    count: 8
-    mechanic: mech.tether.far
-    damage: 0
-    description: |
-      If any chains are left unbroken by this time, they will begin dealing continuous damage to all players with [s:missing-link:20s].
-      Note that no additional status (such as [s:damage-down:30s]) is inflicted.
   demi-parhelion:
     id: 33575
     source: 16181
@@ -611,7 +603,8 @@ actions:
       - at: 6137
         id: demi-parhelion-2
       - at: 10336
-        id: missing-link
+        id: <addstatus>
+        status: missing-link:20s
       - at: 16275
         id: geocentrism
         link: and
@@ -624,7 +617,7 @@ actions:
         id: demi-parhelion-hit
         link: and
       - at: 17164
-        id: missing-link-resolve
+        id: missing-link
       - at: 20317
         id: divine-excoriation
   summon-darkness-3:
