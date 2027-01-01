@@ -1035,7 +1035,7 @@ actions:
     - at: 11600
       id: burst
   landslide:
-    id: 11119
+    id: 11120
     source: 8727
     mechanic: aoe
     shape: line
