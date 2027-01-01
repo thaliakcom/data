@@ -2367,7 +2367,7 @@ graphing:
     arena:
       type: image
       shape: circle
-      size: 210
+      size: 200
       image: /images/arenas/top-p1.avif
     boss:
       size: 90
