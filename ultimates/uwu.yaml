@@ -175,7 +175,7 @@ actions:
     players: 7
     compact: full
     description: |
-      Marks a random healer. After a short delay, Garuda fires a [ms:line] AoE towards that healer, dealing massive damage to the first player in line and moderate damage to all remaining players.
+      Marks [i:target-green] a random healer. After a short delay, Garuda fires a [ms:line] AoE towards that healer, dealing massive damage to the first player in line and moderate damage to all remaining players.
       A [a:great-whirlwind] spawns 6 seconds later wherever the first player in line stood when they took the hit. This [a:great-whirlwind] repeats again two more times in the same location.
       All future [a:mistral-song-healer] casts feature only a single [a:great-whirlwind].
     strategies:
@@ -477,7 +477,7 @@ actions:
     damage: 6000
     players: 7
     description: |
-      Marks a random DPS and healer. After a short delay, Chirada and Suparna (who spawn on random cardinals outside the arena) each fire a [ms:line] AoE towards their marked player, dealing heavy damage to the first player in line and mild damage to all remaining players.
+      Marks [i:target-green] a random DPS and healer. After a short delay, Chirada and Suparna (who spawn on random cardinals outside the arena) each fire a [ms:line] AoE towards their marked player, dealing heavy damage to the first player in line and mild damage to all remaining players.
       A [a:great-whirlwind] then spawns wherever the first players in line stood when they took the hit.
     resolve: |
       [a:mistral-song] must be intercepted by tanks. To simplify things, have your party always stack on the same location (using a waymark is a good idea) and use a simple priority system to determine which tank intercepts which of the sisters.
@@ -822,7 +822,7 @@ actions:
     shape: chariot
     damage: 12644
     description: |
-      Targeted stack on a random, marked DPS.
+      Targeted [i:target-fire] stack on a random, marked DPS.
       If Ifrit is [s:woken], this inflicts a [t:DoT] ([s:accursed-flame]) on all players inside the stack. The duration of the [t:DoT] is relative to the number of players that soaked the stack. The less players soaked the stack, the longer the duration. If 6 or more players soak the stack, the duration is 3s.
     inflicts:
       - status: accursed-flame

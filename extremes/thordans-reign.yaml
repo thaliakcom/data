@@ -117,7 +117,7 @@ actions:
   the-dragons-gaze:
     id: 35272
     mechanic: mech.lookaway
-    description: Inflicts [s:hysteria:4s] on any player looking at [boss] at the end of the cast.
+    description: Inflicts [s:hysteria:4s] on any player looking at [i:gaze] [boss] at the end of the cast.
     inflicts:
       - status: hysteria
         duration: 4000
@@ -265,7 +265,7 @@ actions:
     description: |
       Ser Janleneoux and Ser Adelphel appear on the east and west side of the arena and become targetable.
       After some time, they will both cast [a:divine-right], giving a random one of the two [s:sword-of-the-heavens] (a significant damage buff) and the other [s:shield-of-the-heavens] (a significant defense increase). If they are ever too close to each other, they will tether to each other, granting both knights both buffs.
-      They will then cycle through [a:holy-bladedance] (a telegraped tankbuster), [a:heavenly-slash] (an untelegraphed tankbuster), and [a:holiest-of-holy] (a raidwide). If you fail to kill one of the two knights in time, they will cast [a:divine-right] once again, switching their buffs and forcing you to target the other knight. Halfway through this phase, three other knights join the fray and mark random players with blue markers, indicating that they will be targeted by a [a:skyward-leap], dealing heavy damage to them and anyone close to them.
+      They will then cycle through [a:holy-bladedance] (a telegraped tankbuster), [a:heavenly-slash] (an untelegraphed tankbuster), and [a:holiest-of-holy] (a raidwide). If you fail to kill one of the two knights in time, they will cast [a:divine-right] once again, switching their buffs and forcing you to target the other knight. Halfway through this phase, three other knights join the fray and mark random players with blue markers [i:jump], indicating that they will be targeted by a [a:skyward-leap], dealing heavy damage to them and anyone close to them.
       As soon as one of the two knights is killed, the other immediately loses their [s:sword-of-the-heavens] or [s:shield-of-the-heavens].
       This phase does not have a DPS check. If not killed "in time," both knights will continue to cycle through [a:divine-right], [a:holy-bladedance], and [a:holiest-of-holy] endlessly. Be aware, though, that [boss]'s limit break gauge will eventually hit 100. This won't end the phase prematurely, but it will cause [a:ultimate-end] to deal increased (still surviveable) damage once you get there.
     resolve: |
@@ -339,7 +339,7 @@ actions:
     id: 35304
     mechanic: raidwide.proximity
     damage: 36795
-    description: A player is marked with a blue dive marker. After a short time, a knight dives on them, dealing heavy damage to them and proximity damage to everyone else (relative to how close they were to the dived player).
+    description: A player is marked with a blue dive marker [i:jump]. After a short time, a knight dives on them, dealing heavy damage to them and proximity damage to everyone else (relative to how close they were to the dived player).
     resolve: Each dived player should get away from the party.
   heavenly-slash:
     id: 35283
@@ -622,7 +622,7 @@ actions:
     id: 35286
     mechanic: mech.status
     damage: 0
-    description: A random healer receives a green marker. Shortly thereafter two knights charge at them, inflicting [s:down-for-the-count:11s] and [s:magic-vuln:2:10s].
+    description: A random healer receives a green marker [i:target-green]. Shortly thereafter two knights charge at them, inflicting [s:down-for-the-count:11s] and [s:magic-vuln:2:10s].
     inflicts:
       - status: magic-vuln
         duration: 10420
@@ -648,7 +648,7 @@ actions:
   the-dragons-glory:
     id: 35273
     mechanic: mech.lookaway
-    description: Anyone looking at the dragon eye on the outside of the arena is inflicted with [s:hysteria:4s] and [s:vuln:120s].
+    description: Anyone looking at the dragon eye [i:gaze] on the outside of the arena is inflicted with [s:hysteria:4s] and [s:vuln:120s].
     inflicts:
       - status: hysteria
         duration: 4000
