@@ -826,12 +826,14 @@ actions:
     actor: usurper-of-frost
     mechanic: aoe
     shape: dynamo
+    inner: 4
     description: A narrow donut AoE centered on the boss. Leaves only the center of the boss safe.
   reflected-scythe-kick:
     id: 40205
     actor: frozen-mirror
     mechanic: aoe
     shape: dynamo
+    inner: 4
     description: Same as [a:scythe-kick], but centered on a mirror.
   the-house-of-light:
     id: 40206

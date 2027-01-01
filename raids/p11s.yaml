@@ -151,6 +151,7 @@ actions:
     id: 33259
     mechanic: aoe
     shape: dynamo
+    inner: 2
     damage: 68000
     count: 8
     players: 0
@@ -236,6 +237,7 @@ actions:
     id: 33317
     mechanic: aoe
     shape: dynamo
+    inner: 8
     description: Darkness ripples outwards from [boss], leaving only a circle inside his hitbox safe. Inflicts [s:damage-down:30s].
     inflicts:
       - status: damage-down
@@ -427,6 +429,7 @@ actions:
     id: 34697
     mechanic: aoe
     shape: dynamo
+    inner: 8
     damage: 69204
     players: 0
     description: Darkness explodes around [boss], leaving only his hitbox safe.

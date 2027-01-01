@@ -558,6 +558,7 @@ actions:
     id: 11090
     mechanic: aoe
     shape: dynamo
+    inner: 12
     description: Wide [ms:dynamo] around the center of the arena.
   wicked-wheel-sister:
     id: 11084
@@ -613,6 +614,7 @@ actions:
     id: 11087
     mechanic: aoe
     shape: dynamo
+    inner: 7
     description: Moderate [ms:dynamo] AoE centered on Garuda. Same size as [a:wicked-wheel], but inverted. Always directly follows [a:wicked-wheel], but only when Garuda is [s:woken].
   kill-time:
     name: Target Kill Time

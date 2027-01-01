@@ -576,6 +576,7 @@ actions:
     id: 37905
     mechanic: aoe
     shape: dynamo
+    inner: 6
     description: Placeholder description for Bombarian Special
   bombarian-special-8:
     id: 37906
@@ -779,6 +780,7 @@ actions:
     id: 37938
     mechanic: aoe
     shape: dynamo
+    inner: 6
     description: Placeholder description for Special Bombarian Special
   special-bombarian-special-8:
     id: 37939

@@ -209,6 +209,7 @@ actions:
     id: 33447
     mechanic: aoe
     shape: dynamo
+    inner: 12
     description: The outside of [boss]'s hitbox becomes unsafe.
   wicked-step:
     id: 33433
@@ -326,6 +327,7 @@ actions:
     id: 33415
     mechanic: aoe
     shape: dynamo
+    inner: 3
     count: 3
     description: A small [ms:dynamo] originating from three of the eight towers that inflicts [s:doom:5s]. Inflicts [s:damage-down:30s].
     inflicts:

@@ -512,6 +512,11 @@
           "description": "The full angle in degrees of a cone (game data doesn't have it), or of a halfroom that's a cone (which is 180° without it). Diagrams and the shape icon use it.",
           "markdownDescription": "The full angle in degrees of a `cone` (game data doesn't have it), or of a `halfroom` that's a cone (which is 180° without it). Diagrams and the shape icon use it."
         },
+        "inner": {
+          "type": "number",
+          "description": "The inner radius in yalms of a dynamo, or of an in-or-out drawn as a donut (game data only has the outer radius, effectRange). Diagrams and the shape icon use it.",
+          "markdownDescription": "The inner radius in yalms of a `dynamo`, or of an `in-or-out` drawn as a donut (game data only has the outer radius, `effectRange`). Diagrams and the shape icon use it."
+        },
         "type": {
           "$ref": "#/definitions/DamageType",
           "description": "The type of damage applied. Must be one of the values from damage-types.yaml.\n\nOnly for actions without an id: with one, the type comes from game data (from hit, if set), and specifying it is an error.\n\nOnly specify this field for actual damage instances, not casts of mechanics that involve damage instances in some way.",
