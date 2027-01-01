@@ -1,0 +1,652 @@
+{
+  "$comment": "The grammar of `.diagram` files: thaliak's parser and compiler (`src/utility/diagram-ddl`) check every statement and `define` block against it, and anything it doesn't allow is a syntax error. The timeline linter also completes and shows tooltips from it. Per verb: `clauses` (its own clauses), `props` (element fields it takes as clauses, checked against `define.element.fields`), `required`, `oneOf` (exactly one of each group), `forms` (value forms that differ from the clause's own `form`) and `parameters` (other clauses are the preset's parameters). A verb without `arguments` takes none. Adding a name here doesn't give it behaviour: that takes the compiler.",
+  "verbs": {
+    "keyframe": {
+      "description": "Marks a moment that playback pauses at (with \"Pause on keyframes\" on) and that Previous and Next step to. Keyframes must be at least 1 s apart."
+    },
+    "+hint": {
+      "arguments": "text",
+      "description": "Shows this text in the hints list from this time on. One hint shows at a time."
+    },
+    "-hint": {
+      "description": "Ends the current hint."
+    },
+    "+actor": {
+      "arguments": "subjects",
+      "clauses": [
+        "at",
+        "on",
+        "toward",
+        "offset",
+        "as"
+      ],
+      "props": [
+        "opacity",
+        "size",
+        "speed",
+        "reach"
+      ],
+      "description": "Brings an actor into the fight. Its ID before any `#` is a key of the timeline's `actors` (`garuda`, `satin-plume#1`), whose `id` gives its hitbox: an actor with one is as big as its hitbox, shows the cast bars of the actions whose `actor` it is, and holds still while it casts them. It looks like a boss unless a `define actor` of that key gives it a `type`; one without a `type` only adjusts the boss icon. A boss-icon actor shows its timeline `name` while another boss-icon actor is alive. Only drawn actors are declared; invisible helpers aren't. A player with a sub-ID (`T1#clone`) is a copy of that player, drawn as its job icon."
+    },
+    "-actor": {
+      "arguments": "subjects",
+      "description": "Removes an actor, and runs the `exit` statements of its definition."
+    },
+    "+headmarker": {
+      "arguments": "subjects",
+      "clauses": [
+        "on",
+        "offset",
+        "size"
+      ],
+      "required": [
+        "on"
+      ],
+      "description": "Marks a player or actor (`on`, required) with a headmarker, named by its look before the `#`: `+headmarker: target-green#H1 on H1`. The looks are those of `enums/headmarkers.yaml`, and `unknown` for a headmarker whose game icon no look is mapped to yet. Its look is fixed; its size is the look's own unless `size` gives one: `+headmarker: stack#H1 on H1 size 15`. For a headmarker that announces an AoE, use `headmarker` on the action's `define action` instead."
+    },
+    "-headmarker": {
+      "arguments": "subjects",
+      "description": "Removes a headmarker."
+    },
+    "+object": {
+      "arguments": "subjects",
+      "clauses": [
+        "at",
+        "on",
+        "toward",
+        "offset"
+      ],
+      "props": [
+        "opacity",
+        "size"
+      ],
+      "description": "Shows an object: something purely visual that attaches to an actor (`on`) and turns with it, such as a light or a monitor. Its ID before any `#` names its `define object`."
+    },
+    "-object": {
+      "arguments": "subjects",
+      "description": "Removes an object."
+    },
+    "+puddle": {
+      "arguments": "subjects",
+      "clauses": [
+        "at",
+        "offset"
+      ],
+      "props": [
+        "opacity",
+        "size"
+      ],
+      "description": "Leaves a puddle on the ground, usually from an action's `on:exit` hook (`on:exit: +puddle: bubble at gigastorm`). Its ID before any `#` names its `define puddle`. With a `duration`, it disappears by itself. Entering it does nothing by itself: statuses stay `+status` and `-status`."
+    },
+    "-puddle": {
+      "arguments": "subjects",
+      "description": "Removes a puddle, also one with a `duration` before it runs out. `-puddle: ice#[*]` removes every live one."
+    },
+    "+tether": {
+      "arguments": "subjects",
+      "description": "Shows a tether. Its ID refers to its two ends after `@`, and points from the first to the second with `>`: `far-tether@T1>R2`, `plume-tether@satin-plume#1>R1`. `far-tether@[*]` matches every live tether of that name. The name before `@` is a `define tether`, or else a tether look of `enums/tethers.yaml` (`coil@T1>R2`), or `unknown` for a tether whose game file no look is mapped to yet."
+    },
+    "-tether": {
+      "arguments": "subjects",
+      "description": "Ends a tether."
+    },
+    "+status": {
+      "arguments": "subjects",
+      "clauses": [
+        "on"
+      ],
+      "required": [
+        "on"
+      ],
+      "description": "Gives players a status effect, by its key in the timeline's `status` or in `common.yaml`. `key:2` shows its second stack's icon."
+    },
+    "-status": {
+      "arguments": "subjects",
+      "clauses": [
+        "on"
+      ],
+      "description": "Removes a status effect from players."
+    },
+    "place": {
+      "arguments": "subjects",
+      "clauses": [
+        "on",
+        "at",
+        "toward",
+        "rotate",
+        "offset",
+        "hits",
+        "as"
+      ],
+      "forms": {
+        "as": "integer"
+      },
+      "description": "Sets where the next use of an action on the timeline lands: the first use at or after this time that isn't placed yet. It says where the AoE goes, not when, and makes nothing appear at this time: an action with an omen shows its telegraph from hit minus cast plus `omen-delay`, and one without shows a dashed outline from its `lead` before the hit. It takes no sign."
+    },
+    "+effect": {
+      "arguments": "subjects",
+      "clauses": [
+        "on"
+      ],
+      "parameters": true,
+      "description": "Plays a resolve effect on an element. Its other clauses are the parameters of its preset: `+effect: blast color #2EA632`."
+    },
+    "set": {
+      "arguments": "subjects",
+      "clauses": [
+        "toward",
+        "over"
+      ],
+      "props": [
+        "opacity",
+        "text",
+        "visible",
+        "image",
+        "blink",
+        "size"
+      ],
+      "description": "Changes properties of a live element or a player, optionally over a duration: `set: R1 opacity 0.5 over 2000ms`. It changes `opacity`, `text`, `visible`, `image`, `blink` and `size`. A `text` with spaces takes quotes: `set: boss text \"Two words\"`. `filter` can't be set: give the element its filter in its definition."
+    },
+    "depart": {
+      "arguments": "subjects",
+      "clauses": [
+        "to",
+        "rotate",
+        "toward",
+        "over"
+      ],
+      "description": "A move that **starts** at this time. Players default to run speed (6 yalms/s), and everything else must state `over`. It ends 150 ms later than its length, for the ease at its end."
+    },
+    "arrive": {
+      "arguments": "subjects",
+      "clauses": [
+        "to",
+        "rotate",
+        "toward",
+        "over"
+      ],
+      "description": "A move that **ends** at this time. Players default to run speed (6 yalms/s), and everything else must state `over`. It starts 150 ms earlier than its length, for the ease at its start."
+    },
+    "teleport": {
+      "arguments": "subjects",
+      "clauses": [
+        "to",
+        "rotate",
+        "toward"
+      ],
+      "required": [
+        "to"
+      ],
+      "description": "A teleport that **ends** at this time, as bosses reposition before a cast. It always takes 513 ms, as in game: the element turns in place over 280 ms (to its `toward` or by its `rotate`), then slides to its target over 233 ms, fading out early in the slide and back in by the time it arrives. In an action's `on:enter` (`on:enter: teleport: to (0, 0) toward 180`), it may leave out its subject to move the caster, which then stands there as its cast starts."
+    },
+    "+follow": {
+      "arguments": "subjects",
+      "clauses": [
+        "on",
+        "toward"
+      ],
+      "oneOf": [
+        [
+          "on",
+          "toward"
+        ]
+      ],
+      "description": "Makes an actor follow another element, as enemies follow their target in the game: `on` turns toward it and chases it at the actor's `speed` until it's within its `reach`, and `toward` only turns. It holds still while it casts an action whose `actor` it is, and needs a hitbox (its actor's `id`) to chase. A new `+follow` replaces the current one. A following actor can't be placed, moved or turned by other statements: use `turn`, or end it with `-follow`."
+    },
+    "-follow": {
+      "arguments": "subjects",
+      "description": "Stops an actor from following, where it stands and as it faces."
+    },
+    "turn": {
+      "arguments": "subjects",
+      "clauses": [
+        "toward",
+        "over",
+        "for"
+      ],
+      "required": [
+        "toward"
+      ],
+      "description": "Turns a following actor toward an angle or element over `over`, holds that for `for`, then turns back to what it follows over `over` again, holding still all the while: `turn: boss toward H1 over 300ms for 100ms`."
+    },
+    "skip": {
+      "description": "Skips the time between here and the next statement. Playback jumps over the range, and actions inside it need no placement."
+    },
+    "thumbnail": {
+      "arguments": "text",
+      "description": "Marks the frame shown as the thumbnail of this strategy key on the timeline. A covered strategy without one is an error."
+    }
+  },
+  "sections": {
+    "if": {
+      "description": "Starts a section whose statements only hold for some strategies or one branch option: `if strategy lpdu:` (several strategies separated by commas, each a `define strategy`) or `if branch Left:`. Its own line, without a timestamp. The section starts at the time of the lines before it, and every arm starts over from there, so an arm can be a few lines or a whole timeline of its own. Strategy and branch sections nest inside each other, but not inside their own kind. A branch section shows a button for each option from its start until the timeline goes on after its `endif`; a shorter option stands still until then."
+    },
+    "elif": {
+      "description": "Starts the next arm of the section: `elif strategy naur:` or `elif branch Right:`. Its time starts over at the section's start."
+    },
+    "else": {
+      "description": "`else:` starts the arm for every strategy that the section's earlier arms don't name. Only in `if strategy` sections."
+    },
+    "endif": {
+      "description": "Ends the section. The first timestamp after it must be at or after every arm's last; a line without one continues at the section's start, which only works if no arm went past it."
+    }
+  },
+  "clauses": {
+    "at": {
+      "form": "position",
+      "takes": "element",
+      "description": "A fixed spot (`(distance, degrees)`, `polar(distance, degrees)` or `cart(x, y)`; see `define coordinate-space`), the subject's clock spot `clocks(distance, angleOffset)`, or the spot of an element, snapshotted at this time. On an omen `place`, the snapshot is taken at the telegraph's start."
+    },
+    "on": {
+      "form": "element",
+      "takes": "element",
+      "description": "Follows this element. On `+status` and `-status`, the players it applies to."
+    },
+    "to": {
+      "form": "position",
+      "takes": "element",
+      "description": "Where a move goes: `(distance, degrees)`, `polar(distance, degrees)` or `cart(x, y)` (see `define coordinate-space`), the subject's clock spot `clocks(distance, angleOffset)`, or an element, which the subject then stays on as it moves (a player runs to it at run speed unless `over` says otherwise)."
+    },
+    "toward": {
+      "form": "angle-or-element",
+      "takes": "element",
+      "description": "Turns the element's front to an angle in degrees clockwise from north, or to face an element as it stands at this time. The front is a cone's opening, or for anything else the side away from its `origin`; a centred element faces north unturned."
+    },
+    "for": {
+      "form": "duration",
+      "description": "How long a `turn` holds, such as `100ms`."
+    },
+    "rotate": {
+      "form": "signed-number",
+      "description": "Turns by this signed amount in degrees from the current facing, such as `rotate +90` or `rotate -45`. On `place`, turns the AoE by it from where its actor faces (if it's attached) or its `toward` points. An unsigned amount is an error: to face a direction, use `toward`."
+    },
+    "over": {
+      "form": "duration",
+      "description": "How long it takes, such as `1000ms`."
+    },
+    "offset": {
+      "form": "pair",
+      "description": "Adds a pair to the position an `at` or `on` gives: `(a, b)` as `define coordinate-space` says (polar by default), `polar(distance, degrees)` or `cart(x, y)`."
+    },
+    "size": {
+      "form": "positive-number",
+      "description": "On `+headmarker`, its size in plane units, replacing the look's own size: `size 15`."
+    },
+    "as": {
+      "form": "label",
+      "description": "On `+actor`, a label of its own, shown instead of the automatic one (an actor drawn with the boss icon shows its timeline `name` while another such actor is alive); `as \"\"` hides the label, and repeating the actor's `name` is an error. On `place`, a game action ID that this placement is drawn as instead, in the diagram only: its shape, size and look come from that action's game data, and its timing, count and hits stay the timeline action's. An `in-or-out` action whose own castType is neither a circle nor a donut needs it: `place: in-or-out-action at (0, 0) as 12345`."
+    },
+    "hits": {
+      "form": "element",
+      "takes": "element",
+      "description": "Who this AoE hits, overriding what its position and size work out."
+    }
+  },
+  "placeholders": {
+    "<id>": "The subject's sub-ID.",
+    "<players>": "All eight players.",
+    "<tanks>": "T1 and T2.",
+    "<healers>": "H1 and H2.",
+    "<melees>": "M1 and M2.",
+    "<rangeds>": "R1 and R2.",
+    "<group-1>": "T1, H1, M1 and R1.",
+    "<group-2>": "T2, H2, M2 and R2.",
+    "<supports>": "T1, T2, H1 and H2.",
+    "<dps>": "M1, M2, R1 and R2."
+  },
+  "define": {
+    "description": "Defines something that statements refer to: `define arena`, `define arena <id>`, `define actor <timeline actor key>`, `define object <id>`, `define puddle <id>`, `define tether <id>`, `define action <timeline key>`, `define gradient <id>`, `define strategy <id>` or `define coordinate-space <cartesian|polar>`. Headmarkers aren't defined: their looks are fixed. A definition without a body does nothing, and is an error, except a strategy's, which declares the strategy; an action needs none to be placed.",
+    "gradient": {
+      "description": "A gradient that colors can use as `url(#id)`. Its body is the gradient's definition string."
+    },
+    "strategy": {
+      "description": "A strategy of the fight, whose statements `if strategy <id>:` sections hold. It needs no fields: without a `name`, the selector shows its ID.",
+      "fields": {
+        "name": {
+          "type": "string",
+          "description": "The name shown in the strategy selector."
+        },
+        "covers": {
+          "type": "string",
+          "description": "Optional: the timeline's strategy keys whose dialog and thumbnail this strategy provides, separated by commas."
+        }
+      }
+    },
+    "arena": {
+      "description": "An arena that the timeline's `<arena>` items show by its ID (`arena: uwu-p1`), as `define arena <id>`, with its `image`, `margins` and any other image fields such as `filter`. The ID-less `define arena` is what every arena builds on: its fields (`shape`, `size`, ...) hold for each `define arena <id>` that doesn't give its own. Always an image; its `size` is the box its image fills.",
+      "fields": {
+        "margins": {
+          "type": ["string", "number"],
+          "description": "The margin in pixels of the arena image around the part that corresponds to the fight's `arena` size in yalms, as one to four numbers separated by spaces in CSS `margin` order: `margins: 30 35 42 33`. Negative values for images smaller than the arena. Doesn't change how the image is drawn."
+        }
+      }
+    },
+    "coordinate-space": {
+      "description": "How a bare pair such as `(10, 90)` reads in this file: `define coordinate-space polar` as `(distance, degrees)` (the default), `define coordinate-space cartesian` as plane `(x, y)`, with x to the east and y to the south. `polar(...)` and `cart(...)` always read as they say. It takes no fields, and a file has at most one."
+    },
+    "actor": {
+      "description": "The look of a timeline actor, by its key in the timeline's `actors`. An `image` or a `graphic`; without a `type`, it adjusts the boss icon (`opacity: 0.5`)."
+    },
+    "object": {
+      "description": "Something purely visual that attaches to an actor and turns with it, placed with `+object`. Needs a `type`."
+    },
+    "puddle": {
+      "description": "A puddle an action leaves, placed with `+puddle`, usually from the action's `on:exit` hook. Its size is its own, and can change with `set`. Needs a `type`. A puddle type with another `duration` is another definition with the same `look`.",
+      "fields": {
+        "duration": {
+          "type": "string",
+          "description": "How long each puddle of this definition stays, such as `15s`. Without it, a puddle stays until `-puddle`, or to the end."
+        }
+      }
+    },
+    "tether": {
+      "description": "A tether of this diagram, placed with `+tether: <id>@A>B`. Always a link. Without one, a tether can use a look of `enums/tethers.yaml` by its name."
+    },
+    "action": {
+      "description": "What a timeline action does and draws. Fields that only `define action` has. Its other fields style what it draws. What it draws comes from the timeline action: `chariot` and `defamation` are circles of radius `effectRange`; `dynamo` a donut from its `inner` radius to `effectRange`; `cone` a cone of its `angle`; `line` and `rect` a rectangle `xAxisModifier` wide and `effectRange` long from the caster, or, without a width, a wide one with faded sides that hits no one by itself; `halfroom` a cone (castType 3 or 13, 180° unless it has an `angle`) or a rectangle (castType 4, 8 or 12); `sides` two rectangles `effectRange` long, centred on the caster, either side of a safe lane `xAxisModifier` wide, out to the arena's edge; `grid` `grid: (x, y)` lines `xAxisModifier` wide across the arena, centred on its position and `spacing` apart; `plus` two crossing rectangles with arms `effectRange` long and `xAxisModifier` wide, `cross` the same turned 45°, and `star` both; `in-or-out` a circle or a donut by its castType (or that of `as` on `place`). `type`, `size`, `angle` and `telegraph` aren't allowed here.",
+      "fields": {
+        "headmarker": {
+          "type": "string",
+          "description": "The headmarker that announces this action's hit: `<look> at -<lead>`, optionally followed by `for <duration>` and `size <size>`, such as `stack at -5s`, `rotate-cw at -15s for 5s` or `stack at -5s size 15`. `size` is in plane units and replaces the look's own size. It goes on what the AoE is placed `on` (or the actor it's attached to) `lead` before the hit, and stays until the hit, or for its own duration. The looks are those of `enums/headmarkers.yaml`, and `unknown`."
+        },
+        "attached": {
+          "type": ["boolean", "string"],
+          "description": "Attaches the AoE to an actor, in position and in rotation: it sits on the actor's centre and turns with it, both until it hits. `true` attaches it to the timeline action's own `actor`; an actor's key attaches it to that actor instead, for AoEs that a helper casts on an enemy (`attached: garuda`). Raidwides without a placement come from their `actor` without it. A `place` placement attaches to the actor element with the placement's sub-ID (`place: beam#2` to `omega#2`), or else to the only one alive. Without a placement, one AoE goes on every alive element of the actor. A placement's `toward` overrides the actor's facing. Default: `false`."
+        },
+        "tracks": {
+          "type": "boolean",
+          "description": "Lets the casting actor keep turning toward what it follows while it casts this action. It still never moves while casting. Default: `false`."
+        },
+        "lead": {
+          "type": "string",
+          "description": "Only for an action without a telegraph: how long before its hit its dashed outline shows, as a duration such as `lead: 2s`. Defaults to its cast; an action without a cast and without a `lead` shows nothing before its hit, and gets a warning. Its `place` has to come by then."
+        }
+      }
+    },
+    "element": {
+      "description": "The fields of `define arena`, `define actor`, `define object`, `define puddle` and `define tether`, of what `define action` draws, and of the clauses that `set` and the placement verbs take as their `props`.",
+      "fields": {
+        "type": {
+          "type": "string",
+          "description": "The kind of element: on actors `image` or `graphic` (default: the boss icon), on objects and puddles required. Tethers are always links, and the arena always an image.",
+          "values": {
+            "ellipse": "A circle or ellipse.",
+            "rectangle": "A rectangle.",
+            "cone": "A cone, with an `angle`.",
+            "donut": "A ring. Its `size` is `(inner diameter, outer diameter)`.",
+            "image": "An image, from `image`.",
+            "graphic": "A built-in drawing, from its `look`: `satin-plume`, `spiny-plume`.",
+            "prism": "An upright box, with a `depth`.",
+            "link": "A tether between two elements."
+          }
+        },
+        "look": {
+          "type": "string",
+          "description": "How the shape is drawn; each value is described on completion and hover. Default is `plain` in the default colour. The type comes first, never optional, then its parameters as clauses: `look: plain color #FF0000`, `look: ripple speed 2 color #44AAFF`. Looks without a `color` parameter can be tinted with `filter` (e.g. `hue-rotate`). Can only be set in the definition and in the first step of a graph; to change it later, show another element instead. An AoE takes the look of its action's omen from `enums/omens.yaml`, else `aoe`; a `look` on `define action` is an error.",
+          "valuesFrom": [
+            "looks.aoes",
+            "looks.tethers",
+            "looks.markers"
+          ]
+        },
+        "size": {
+          "type": [
+            "number",
+            "point"
+          ],
+          "description": "The initial size of the element. Can either be `(width, height)` or a single number, in which case both width and height will be the same. `set` changes it later, also over a duration."
+        },
+        "image": {
+          "type": "string",
+          "description": "A URL to the image to include."
+        },
+        "shape": {
+          "type": "string",
+          "description": "The outline of an image: `circle` clips and hit-tests it as a circle.",
+          "values": {
+            "circle": "A circle."
+          }
+        },
+        "angle": {
+          "type": "number",
+          "description": "How wide a cone is, in degrees. Not on `define action`: set `angle` on the timeline action."
+        },
+        "fade": {
+          "type": "number",
+          "description": "Only on rectangles with an AoE look: how much of each half of its width fades out towards its sides, from 0 (none, the default) to 1 (from its centre line)."
+        },
+        "depth": {
+          "type": "number",
+          "description": "The depth of the element."
+        },
+        "width": {
+          "type": "number",
+          "description": "The width of a tether with `look: plain`."
+        },
+        "color": {
+          "type": "string",
+          "description": "An HTML color string for this element."
+        },
+        "stroke": {
+          "type": "string",
+          "description": "A line along the shape's edge: its style first, never optional, then optionally its color: `stroke: solid`, `stroke: dashed color #FFB4B4`. A `solid` stroke is a 1.2-unit line with a soft glow on both sides; a `dashed` stroke marches along the edge and has no glow. For `look: landslide` and `look: sludge`, `stroke` recolours or dashes their built-in jagged border; without a `color`, the look's own border colour is used. For the other looks, the default colour is the AoE rim's yellow (`#fce76e`). Merged shapes are stroked along their merged outline. A stroke only shows with the telegraph, never on the resolve. An AoE without a telegraph has a dashed yellow outline instead, for its action's `lead`; the action's own `stroke` replaces it."
+        },
+        "opacity": {
+          "type": "number",
+          "description": "The opacity of the element."
+        },
+        "origin": {
+          "type": "point",
+          "description": "The origin of the element as relative coordinates between `0` and `1` where `(0.5, 0.5)` would represent the element's center (default). Written like a coordinate: `origin: (0.5, 0)`. This essentially \"translates\" the element by that value and thus changes the way position and rotation data is interpreted."
+        },
+        "rotate": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ],
+          "description": "The rotation of the element in degrees. If this is a string, it's interpreted as an ID for another element within the same step that this element should \"look at\". Set `null` to keep the previous rotation."
+        },
+        "visible": {
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "description": "Whether the element is currently visible or not. Default is `true`. `resolve` shows the element only as its `exit` animation in this step (e.g. an AoE that resolves without a telegraph). It doesn't carry over to later steps, where the element is hidden."
+        },
+        "enter": {
+          "type": "string",
+          "description": "The animation that plays when the element becomes visible; each value is described on completion and hover. Default is `fade`. Its parameters follow the type as clauses: `enter: scale speed 2`.",
+          "valuesFrom": [
+            "animations.enter"
+          ]
+        },
+        "exit": {
+          "type": "string",
+          "description": "The animation that plays when the element becomes hidden; each value is described on completion and hover. Default is `fade`. Resolve animations (e.g. `rocks`) replace the element with an effect that is drawn above all elements, players included. Its parameters follow the type as clauses: `exit: tornado speed 0.5 height 1.5`.",
+          "valuesFrom": [
+            "animations.exit"
+          ]
+        },
+        "on:enter": {
+          "type": "string",
+          "description": "Statements that run as an element is placed, or as an action's cast starts (its hit minus its cast; castless actions at their hit), one per line. Lines indented deeper than the keys continue the list. In a `define action`, a statement that starts with a clause instead of a subject (`teleport: to (0, 0) toward 180`) applies to the action's caster."
+        },
+        "on:exit": {
+          "type": "string",
+          "description": "Statements that run as an element is removed, or as an action hits, one per line, such as `+effect: laser` or `+puddle: bubble at gigastorm`. Lines indented deeper than the keys continue the list. In a `define action`, a statement that starts with a clause instead of a subject applies to the action's caster."
+        },
+        "filter": {
+          "type": "string",
+          "description": "Sets the CSS `filter` property on this element. Its color functions also tint the element's resolve animations (e.g. `exit: fire`). Only in a definition: `set` can't change it."
+        },
+        "text": {
+          "type": "string",
+          "description": "The element's label. Usually given with `as` on its spawn; `set` changes it later, in quotes if it has spaces: `set: boss text \"Two words\"`."
+        },
+        "blink": {
+          "type": "boolean",
+          "description": "Whether the element should repeatedly fade in and out."
+        },
+        "extrude": {
+          "type": "string",
+          "description": "The element's extrusion: its depth first, then its color, both never optional: `extrude: 1.5 color #000000BB`."
+        },
+        "group": {
+          "type": "string",
+          "description": "Explicitly sorts this element into a group."
+        },
+        "planar": {
+          "type": "boolean",
+          "description": "Whether to render this element as a *planar* element. A planar element is affected by perspective. Default is `true`."
+        },
+        "shadow": {
+          "type": "boolean",
+          "description": "Whether the element should drop a shadow."
+        },
+        "speed": {
+          "type": "number",
+          "description": "How fast the actor chases what it `+follow`s, in yalms per second. Also a clause of `+actor`."
+        },
+        "reach": {
+          "type": "number",
+          "description": "How close the actor comes to what it `+follow`s, in yalms from the edge of its hitbox to the edge of the player icon. 0 is the closest, with the two touching. Default: 1. Also a clause of `+actor`."
+        },
+        "lookAtOffset": {
+          "type": "number",
+          "description": "Added to the rotation of an element that faces another one, in degrees."
+        }
+      }
+    }
+  },
+  "looks": {
+    "aoes": {
+      "none": "No fill; only the `stroke` shows.",
+      "plain": "Flat fill in `color`. Default.",
+      "aoe": "The standard orange AoE telegraph with a bright yellow rim; pulses.",
+      "landslide": "Dark earth with bright jagged cracks and a jagged blue border (Titan's Landslide).",
+      "sludge": "Yellow plates with molten seams and a dark magma border (sludge puddles).",
+      "ripple": "Telegraph with rings rippling outwards (Titan's Weight of the Land).",
+      "cracks": "Telegraph broken into plates by dark fissures.",
+      "flame": "Telegraph with rising flame turbulence.",
+      "wormhole": "Black swirl turning in towards the centre, with grey highlights (TEA's wormhole). Circles."
+    },
+    "tethers": {
+      "plain": "A flat band of `color`, `width` wide. Default.",
+      "glow": "A bright core with a soft glow (Mid/Remote Glitch).",
+      "flicker": "A flickering line (generic unpassable tether).",
+      "pulse": "Bright and dark segments drifting towards the target, with a ring around it (passable tether, Blaster).",
+      "strands": "A band of irregular width made of noisy strands drifting towards the target (Mesohigh).",
+      "braid": "Strands twisting around each other, up to two colours (Far Patch).",
+      "coil": "A filled ribbon twisted around itself (Near Patch).",
+      "chain": "Interlinked chain links (Infernal Fetters).",
+      "jagged": "A thin, angular line writhing slowly (orb tethers).",
+      "unknown": "A glow with question marks along it: a tether whose game file no look is mapped to yet (`enums/tethers.yaml`)."
+    },
+    "markers": {
+      "circle-kb": "Chevrons pointing and moving outwards all around (knockback from the centre).",
+      "exaflare": "Arrowheads sliding across an orange-rimmed disc (exaflare direction).",
+      "flare": "Three pale blue arrowheads nudging outwards (flare).",
+      "hello-world": "A dark disc with gold rings and spokes and a pulsing ring (TOP's Hello, World).",
+      "line-stack": "Two columns of arrows pointing at each other (line stack).",
+      "proximity": "A yellow disc pulsing outwards inside a rotating dashed ring (proximity damage).",
+      "rotate-ccw": "A cyan ring with arrows orbiting counter-clockwise (rotation).",
+      "rotate-cw": "An amber ring with arrows orbiting clockwise (rotation).",
+      "spread-circle": "A pink circle with a rim pulsing outwards (spread).",
+      "stack": "Four arrows pointing at the centre inside a turning ring (stack).",
+      "tankbuster": "A thin ring inside three thick rotating arcs (tankbuster).",
+      "target-green": "A large green diamond bobbing above two orbiting smaller ones (target marker).",
+      "tower": "Concentric solid and turning dashed rings with a pulsing rim (tower).",
+      "satin-plume": "A pale feather turning gently inside a dense, shifting purple glow (UWU's Satin Plume).",
+      "spiny-plume": "A pale feather turning gently inside a dense, shifting green glow, a little bigger than the Satin Plume's (UWU's Spiny Plume).",
+      "unknown": "A grey disc with a question mark: a headmarker whose game icon no look is mapped to yet (`enums/headmarkers.yaml`)."
+    }
+  },
+  "animations": {
+    "enter": {
+      "none": "Appears at once.",
+      "fade": "Fades in (the default).",
+      "scale": "Grows from nothing around its origin.",
+      "scale-x": "Grows along its x axis from nothing.",
+      "scale-y": "Grows along its y axis from nothing."
+    },
+    "exit": {
+      "none": "Disappears at once.",
+      "fade": "Fades out (the default).",
+      "scale": "Shrinks to nothing around its origin.",
+      "scale-x": "Shrinks along its x axis to nothing.",
+      "scale-y": "Shrinks along its y axis to nothing.",
+      "rocks": "Rock spires erupt from the shape and sink again (earth attacks). Only on shapes.",
+      "fire": "A flash, burning ground and a pillar of flame rising from the shape (fire attacks). Only on shapes.",
+      "meteor": "A meteor falls diagonally onto the centre and leaves a burning crater; the omen stays until it hits. Only on ellipse elements.",
+      "wave-cannon": "A blue beam shoots out from the line's start, with lightning along its edges. Only on rectangle elements.",
+      "cosmo-arrow": "A band of light whose brightest part flows from the centre line to the edges. Only on rectangle elements.",
+      "sync-bug": "A translucent black dome with black spikes shooting out of it (Critical Synchronization Bug). Only on ellipse elements.",
+      "overflow-bug": "Black jagged lines scaling out from the centre inside a black border (Critical Overflow Bug). Only on ellipse elements.",
+      "flare": "Small yellow sparks flying out from the centre over a warm glow. Only on ellipse elements.",
+      "explosion": "A flash, a shockwave and a fireball that cools into rising smoke. Only on shapes.",
+      "flash": "The area flashes bright yellow and slowly fades out (generic resolve). Only on shapes.",
+      "sweep": "The flash travels over the omen like the pulse of look: aoe (from the centre, the inner edge, the top edge or the apex). Only on shapes.",
+      "feather-rain": "The omen turns green while sharp feathers rain straight down into the shape (Feather Rain). Only on shapes.",
+      "wind": "Wind swirls over the area (generic wind resolve; use it for donuts). Only on shapes.",
+      "tornado": "The wind plus a spinning tornado rising from the shape (circles). Only on ellipse elements.",
+      "vortex": "A layer of water spins inside the AoE like in a glass, climbing its edge (water resolve). Only on ellipse elements.",
+      "ice": "Thick spiral ridges of ice shoot up over the whole AoE and shatter (ice resolve). Only on ellipse, donut elements.",
+      "splash": "A big drop of water falls straight down onto the centre and splashes; the omen stays until it hits. Only on ellipse elements."
+    },
+    "elements": {
+      "enter": {
+        "none": "all",
+        "fade": "all",
+        "scale": "all",
+        "scale-x": "all",
+        "scale-y": "all"
+      },
+      "exit": {
+        "none": "all",
+        "fade": "all",
+        "scale": "all",
+        "scale-x": "all",
+        "scale-y": "all",
+        "rocks": "shapes",
+        "fire": "shapes",
+        "meteor": [
+          "ellipse"
+        ],
+        "wave-cannon": [
+          "rectangle"
+        ],
+        "cosmo-arrow": [
+          "rectangle"
+        ],
+        "sync-bug": [
+          "ellipse"
+        ],
+        "overflow-bug": [
+          "ellipse"
+        ],
+        "flare": [
+          "ellipse"
+        ],
+        "explosion": "shapes",
+        "flash": "shapes",
+        "sweep": "shapes",
+        "feather-rain": "shapes",
+        "wind": "shapes",
+        "tornado": [
+          "ellipse"
+        ],
+        "vortex": [
+          "ellipse"
+        ],
+        "ice": [
+          "ellipse",
+          "donut"
+        ],
+        "splash": [
+          "ellipse"
+        ]
+      }
+    }
+  }
+}
