@@ -791,10 +791,10 @@ actions:
         duration: [18000, 30000]
   eruption:
     id: 11097
+    hit: 11098
     actor: ifrit
     mechanic: aoe.delayed
     shape: chariot
-    type: magic
     compact: full
     description: |
       Selects the two farthest players from Ifrit and spawns 4 back-to-back AoEs beneath their feet.

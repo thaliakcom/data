@@ -444,8 +444,8 @@ actions:
         duration: 2000
   drain-touch:
     id: 50018
+    hit: 50019
     mechanic: interruptible
-    type: magic
     count: 2
     players: 0
     damage: 0

@@ -545,10 +545,10 @@ actions:
       - status: damage-down
         duration: 30000
   fire-and-fury:
-    id: 46129
+    id: 46127
+    hit: 46129
     mechanic: aoe
     shape: cone
-    cast: 4000
     count: 2
     damage: 139135
     players: 0
@@ -618,11 +618,11 @@ actions:
     - at: 51536
       id: triple-tyrannhilation
   fearsome-fireball:
-    id: 46138
+    id: 46137
+    hit: 46138
     actor: the-tyrant
     mechanic: stack.intercept
     shape: line
-    cast: 5000
     damage: 233599
     description: |
       [m:stack.intercept] on a random player not marked for [a:cosmic-kiss] who is not a tank. Inflicts [s:magic-vulnerability-up:3s].
@@ -973,10 +973,10 @@ actions:
       - status: fire-resistance-down-ii
         duration: 7000
   two-way-fireball:
-    id: 47038
+    id: 47037
+    hit: 47038
     mechanic: stack.intercept
     shape: line
-    cast: 6000
     count: 2
     damage: 164336
     players: 4
@@ -988,10 +988,10 @@ actions:
     mistakes:
       - "A **very** common mistake is the second player in line being closer than the first player in line on the opposite side. In other words: the two non-[s:fire-resistance-down-ii] players on one side are both the two closest players to the boss. This causes both line stacks to be baited onto the same side, thus overlapping and killing the entire light party."
   four-way-fireball:
-    id: 46171
+    id: 46170
+    hit: 46171
     mechanic: stack.intercept
     shape: line
-    cast: 6000
     count: 4
     damage: 164336
     players: 2
@@ -1075,8 +1075,8 @@ actions:
     description: Individual hit of [a:heartbreak-kick-1]. Each hit deals approximately 900,000 raw damage (500,000 to a tank). This damage is evenly split across all players in the tower, meaning that if both tanks take the hit together, it'll deal 250,000 raw damage to each per hit. If all 8 players stack together, it'll deal about 120,000 damage to each player per hit.
   heartbreaker:
     id: 46178
+    hit: 46179
     mechanic: enrage
-    type: dark
     damage: 9999999
     description: Kills all players.
 timeline:

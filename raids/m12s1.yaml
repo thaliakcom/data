@@ -514,9 +514,9 @@ actions:
         duration: 30000
   skinsplitter:
     id: 46268
+    hit: 46398
     actor: lindwurm
     mechanic: aoe
-    type: physical
     description: Deals heavy damage and inflicts a small knockback and [s:damage-down:30s] on players touching [boss]'s body as he spins once.
     inflicts:
       - status: damage-down
@@ -880,9 +880,9 @@ actions:
     damage: 9999999
     description: If [boss] is not brought below 15%, it goes untargetable here and wipes the party.
   refreshing-overkill:
-    id: 46394
+    id: 46392
+    hit: 46394
     mechanic: enrage.threshold
-    cast: 10000
     damage: 60000
     description: |
       [boss:c] becomes untargetable and self-destructs. If brought to 1 HP before this point this deals mild damage to all players, otherwise wipes the party.

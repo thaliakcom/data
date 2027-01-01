@@ -167,10 +167,10 @@ actions:
       - status: magic-vulnerability-up
         duration: 2000
   cutback-blaze:
-    id: 46538
+    id: 46537
+    hit: 46538
     mechanic: aoe.puddle
     shape: 270°
-    cast: 4300
     players: 8
     damage: 141371
     description: |
@@ -256,10 +256,10 @@ actions:
       - status: magic-vulnerability-up
         duration: 2000
   reverse-alley-oop:
-    id: 46561
+    id: 46560
+    hit: 46561
     mechanic: spread
     shape: cone
-    cast: 5000
     compact: full
     description: |
       Standard conal spread. Afterwards, hits between where all players were.*
@@ -294,10 +294,10 @@ actions:
       - status: damage-down
         duration: 30000
   alley-oop-double-dip:
-    id: 46558
+    id: 46557
+    hit: 46558
     mechanic: spread
     shape: cone
-    cast: 5000
     compact: full
     description: Standard conal spread. Afterwards, hits where all players were.
     resolve: Move in-between the cones after the initial hit.
@@ -329,11 +329,11 @@ actions:
       - status: damage-down
         duration: 30000
   deep-impact:
-    id: 44486
+    id: 46519
+    hit: 44486
     actor: deep-blue
     mechanic: tb.far
     shape: chariot
-    cast: 4900
     damage: 414356
     description: Hits the farthest player with a heavy-hitting [t:tankbuster] that also knocks the player back a moderate distance.
     resolve: Since this attack is almost exclusively used during periods of time where wide swathes of the arena are covered in fire, using [s:arms-length] is practically required.
@@ -651,10 +651,10 @@ actions:
     shape: rect
     description: Red Hot jumps north and splits the arena in two by casting a rectangular fire puddle down the middle.
   freaky-pyrotation:
-    id: 46487
+    id: 46486
+    hit: 46487
     mechanic: stack.partner
     shape: chariot
-    cast: 4300
     count: 4
     damage: 124214
     description: Telegraphed [m:stack.partner] on all supports or damage dealers. Leaves behind a puddle. Inflicts [s:magic-vulnerability-up:2s].

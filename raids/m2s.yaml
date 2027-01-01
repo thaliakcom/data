@@ -163,8 +163,8 @@ actions:
     description: Stores [a:splash-of-venom-hit] within [s:lovely-poison], executing a [m:spread] during the next [a:honey-beeline] or [a:tempting-twist].
   honey-beeline:
     id: 37254
+    hit: 37257
     actor: honey-b-lovely
-    type: magic
     mechanic: aoe
     shape: line
     description: A wide [ms:line] AoE through [boss]'s center, followed by 4 [ms:chariot] on each side that completely cover both sides.
@@ -177,8 +177,8 @@ actions:
       id: drop-of-venom-hit
   tempting-twist:
     id: 37255
+    hit: 37257
     actor: honey-b-lovely
-    type: magic
     mechanic: aoe
     shape: dynamo
     description: A [ms:dynamo] AoE followed by 4 [ms:chariot] AoEs in the center and 1 on each cardinal.
@@ -213,8 +213,8 @@ actions:
         duration: 9960
   killer-sting:
     id: 37276
+    hit: 37278
     actor: honey-b-lovely
-    type: physical
     mechanic: tb.stack
     shape: chariot
     damage: 268450
@@ -223,7 +223,7 @@ actions:
       Note that this stack only accepts two targets. If more than two targets join the stack, the attack damages two random players among those in the stack.
   stinging-slash:
     id: 37275
-    type: physical
+    hit: 37277
     mechanic: tb.double
     shape: cone
     damage: 324566
@@ -236,8 +236,8 @@ actions:
         duration: 2960
   beat-1:
     id: 39972
+    hit: 39551
     actor: honey-b-lovely
-    type: magic
     mechanic: raidwide.transition
     damage: 147716
     description: |
@@ -398,8 +398,8 @@ actions:
       id: bee-sting
   beat-2:
     id: 39973
+    hit: 39975
     actor: honey-b-lovely
-    type: magic
     mechanic: raidwide.transition
     damage: 147716
     description: |
@@ -440,7 +440,7 @@ actions:
     description: An unavoidable AoE targeting one support and one DPS without [s:infatuated] during [a:beat-2].
   tempting-twist-heart:
     id: 39693
-    type: magic
+    hit: 39697
     mechanic: aoe
     shape: dynamo
     description: Same as [a:tempting-twist], but also inflicts [s:infatuated] on anyone hit.
@@ -452,8 +452,8 @@ actions:
       id: drop-of-love-hit
   honey-beeline-heart:
     id: 39692
+    hit: 39696
     actor: honey-b-lovely
-    type: magic
     mechanic: aoe
     shape: line
     description: Same as [a:honey-beeline], but also inflicts [s:infatuated] on anyone hit.
@@ -507,8 +507,8 @@ actions:
         duration: 3000
   beat-3:
     id: 39974
+    hit: 39976
     actor: honey-b-lovely
-    type: magic
     mechanic: raidwide.transition
     damage: 149150
     description: |

@@ -179,11 +179,11 @@ actions:
       id: mighty-magic-rep-i
       count: 4
   top-tier-slam-rep-i:
-    id: 46302
+    id: 46301
+    hit: 46302
     actor: lindschrat
     mechanic: stack.close
     shape: chariot
-    cast: 3000
     damage: 200255
     players: 2
     description: The Lindschrat clone jumps on the closest player in a two-player stack. Inflicts [s:fire-resistance-down-ii:25s].
@@ -191,19 +191,19 @@ actions:
       - status: fire-resistance-down-ii
         duration: 24960
   winged-scourge-rep-i:
-    id: 46300
+    id: 46298
+    hit: 46300
     mechanic: aoe
     shape: cone
-    cast: 3000
     description: Conal AoEs that either go east/west or north/south from half the Lindschrat clones. Inflicts [s:damage-down:30s].
     inflicts:
       - status: damage-down
         duration: 30000
   mighty-magic-rep-i:
-    id: 46304
+    id: 46303
+    hit: 46304
     mechanic: spread.close
     shape: chariot
-    cast: 3000
     damage: 196698
     description: Spread AoEs on the two closest players to the corresponding Lindschrat clone. Inflicts [s:dark-resistance-down-ii:24s].
     inflicts:
@@ -900,10 +900,10 @@ actions:
       - status: damage-down
         duration: 30000
   arcadian-arcanum:
-    id: 47577
+    id: 46377
+    hit: 47577
     mechanic: spread
     shape: chariot
-    cast: 3000
     count: 4
     damage: 195115
     description: Hits either all supports or all DPS with a small [ms:chariot] inflicting [s:light-resistance-down-ii:24s].

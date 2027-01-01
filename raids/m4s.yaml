@@ -152,8 +152,8 @@ actions:
     description: Placeholder description for Electray
   electrifying-witch-hunt:
     id: 38373
+    hit: 38374
     actor: wicked-thunder
-    type: physical
     mechanic: mech.close-or-far
     shape: chariot
     count: 4
@@ -172,8 +172,8 @@ actions:
     description: Placeholder description for Burst
   witch-hunt:
     id: 38366
+    hit: 38367
     actor: wicked-thunder
-    type: physical
     mechanic: mech.close-or-far
     shape: chariot
     players: 1

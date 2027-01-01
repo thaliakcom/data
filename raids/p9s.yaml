@@ -86,7 +86,7 @@ actions:
     description: "A mechanic from <a href=\"/extremes/cinder-drift/\">Cinder Drift</a> wherein Ruby Weapon plunges its claw into the ground and spawns eight cracks in the ground with lights traveling alongside them. Once they reach the end of the crack, the lights explode in a small [ms:chariot] [t:AoE]."
   ravening:  # Ravening
     id: 33048
-    type: magic
+    hit: 33051
     mechanic: raidwide
     compact: trim
     description: "[boss] consumes a soul and absorbs its power, dealing heavy damage and changing its form to either [s:mage-soul], [s:monk-soul], [s:beast-soul], or [s:chimeric]."
@@ -100,13 +100,13 @@ actions:
     damage: 70000
   gluttony:  # Gluttony's Augur
     id: 33100
-    type: magic
+    hit: 33101
     mechanic: raidwide
     description: Heavy raidwide damage.
     damage: 65000
   duality:  # Duality of Death
     id: 33105
-    type: magic
+    hit: 33106
     resolve: Either tankswap or use invulnerabilities on both tanks.
     mechanic: tb.double
     description: "[boss] channels a tankbuster on both tanks, inflicting vulnerabilities, then repeats it."
@@ -141,7 +141,7 @@ actions:
     damage: 75000
   dualspell:  # Dualspell
     id: 33108
-    type: magic
+    hit: 33110
     mechanic: mech.spread-or-stack
     compact: trim
     description: |
@@ -176,7 +176,7 @@ actions:
         description: Ice will flash on the screen, requiring partner stacks on the inside of either the cardinals or intercardinals.
   dualspell-fire:  # Dualspell
     id: 33108
-    type: magic
+    hit: 33110
     mechanic: stack.partner
     compact: trim
     shape: chariot
@@ -196,7 +196,7 @@ actions:
         description: Ice will flash on the screen, requiring partner stacks on the inside of either the cardinals or intercardinals.
   dualspell-thunder:  # Dualspell
     id: 33108
-    type: magic
+    hit: 33114
     mechanic: spread
     compact: trim
     shape: line
@@ -332,12 +332,11 @@ actions:
     description: "[boss] [t:stores] a half-arena cleave in front of him, which he will execute during [a:swinging-kick-front]."
   demolish:  # Archaic Demolish
     id: 33133
-    type: magic
+    hit: 33134
     resolve: Establish light parties and have each light party stack with your healer.
     mechanic: stack.healers
     shape: chariot
     description: A rock explodes underneath each healer, hitting them for heavy shareable damage and inflicting [s:magic-vuln]. If players are dead, this stack can still be easily survived with some mitigation.
-    element: earth
     damage: 74000
     count: 2
   ascendant-fist:  # Ascendant Fist
@@ -357,7 +356,7 @@ actions:
     description: Summons four tornados on the four cardinals of the arena. Stepping into one inflicts [s:windburn].
   comet:  # Comet
     id: 33138
-    type: physical
+    hit: 33139
     mechanic: raidwide.proximity
     description: |
       Places four comets on the intercardinals of the arena, between the tornadoes. Two of them will start out cracked.
@@ -397,12 +396,12 @@ actions:
       Note that, if the comet is reduced *below* 0 health states (such as when [a:ecliptic] hits an already damaged comet, since [a:ecliptic] damages a comet by *2* health states), it will *skip* [a:burst] and explode immediately. This will not deal any damage, but resolves *before* the game checks whether players are out of line-of-sight of [a:ecliptic], which means that any players hiding behind a cracked comet will instantly die.
   ecliptic:  # Ecliptic Meteor
     id: 33141
-    type: dark
+    hit: 33160
     mechanic: mech.los
     description: "[boss] targets a random whole comet (or a damaged one if no whole ones remain) and telegraphs it with a black cross above it. An ecliptic meteor now begins descending onto this comet. The party must stack behind the remaining whole comet, avoiding line of sight with the targeted comet. If no other whole comets remain, a wipe is guaranteed, as [a:ecliptic] deals *2* health states of damage to each comet. If a comet is \"overkilled\" in this manner, it will vanish instantly rather than exploding after [a:burst], which means players cannot use it to avoid line of sight of [a:ecliptic]. Any player in line of sight of the targeted comet is killed instantly."
   beastly-bile:  # Beastly Bile
     id: 33143
-    type: magic
+    hit: 33144
     mechanic: stack.far
     shape: chariot
     description: "[Stores](t:stores) a poison 4-person stack marker on the farthest player from [boss] and inflicts [s:dark-vuln:10s] to all players hit. The stack is executed at the same time as the [a:thunderbolt] cast resolves. If the stack hits any of the comets, their health state is reduced by one. Due to limited space in the arena, the stack should be placed on one of the two cracked comets."
@@ -413,7 +412,7 @@ actions:
     count: 1
   thunderbolt:  # Thunderbolt
     id: 33145
-    type: magic
+    hit: 33146
     mechanic: spread
     shape: cone
     description: Launches conal attacks at the closest 4 players, originating from [boss], and inflicts [s:lightning-vuln:10s]. If a cone hits any of the comets, its health state is reduced by one, which may destroy it if it is already cracked. [a:beastly-bile] resolves at the same time.
@@ -518,7 +517,7 @@ actions:
     damage: 70000
   two-minds:  # Two Minds
     id: 33157
-    type: magic
+    hit: 33110
     mechanic: mech.spread-or-stack
     compact: full
     description: "Identical to [a:dualspell] except for one thing: [a:dualspell] executes both the telegraph for the empowered element and the mechanic with a significant delay *after* the cast finishes, while [a:two-minds] shows the element *during* the cast and executes the mechanic immediately at the end of the cast. To make up for this, [a:two-minds] has a longer cast time."
@@ -655,7 +654,7 @@ actions:
     damage: 53000
   enrage:  # Disintegration
     id: 33162
-    type: dark
+    hit: 33163
     mechanic: enrage
     description: "[boss] fuses the mage's and martialist's souls and uses them to create an explosion so terrible it disintegrates the Aitiascope itself."
     damage: 9999999

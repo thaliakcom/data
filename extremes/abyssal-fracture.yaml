@@ -368,11 +368,11 @@ actions:
         duration: 3000
     count: 4
   meteor-impact-cast:
-    id: 35672
+    id: 35670
+    hit: 35672
     actor: comet
     mechanic: mech
     damage: 10641
-    cast: 110
     players: 1
     description: |
       4 comets shoot at 4 tethered players, inflicting [s:blunt-vuln:10s] if the tether is at the correct minimum length. If it's too short, kills that player instead.

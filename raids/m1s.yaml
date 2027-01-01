@@ -219,10 +219,10 @@ actions:
       Dispels [s:nine-lives], [s:one-two-memory], [s:four-crossed-memory], [s:four-swipe-memory], [s:two-swipe-memory], [s:leftward-memory], and [s:rightward-memory].
   quadruple-swipe:
     id: 37981
+    hit: 37982
     actor: black-cat
     mechanic: stack.partner
     shape: chariot
-    type: physical
     count: 4
     damage: 112381
     description: Partner stack on all support or DPS players. Inflicts [s:physical-vulnerability-up:2s].
@@ -231,9 +231,9 @@ actions:
         duration: 2000
   double-swipe:
     id: 37983
+    hit: 37984
     mechanic: stack.healers
     shape: chariot
-    type: physical
     count: 2
     damage: 112381
     description: Light party stacks on both healers. Inflicts [s:physical-vulnerability-up:2s].
@@ -407,9 +407,9 @@ actions:
         duration: 2000
   shockwave-kb:
     id: 37963
+    hit: 37964
     actor: black-cat
     mechanic: mech.knockback.unavoidable
-    type: magic
     damage: 7760
     description: |
       Knocks back all players from the center of the arena. The distance of the knockback is slightly less than half the full diagonal length of the arena.

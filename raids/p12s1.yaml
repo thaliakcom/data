@@ -381,8 +381,8 @@ actions:
     description: "[s:heavensflame-soul:21s] resolves, dealing damage within a [ms:chariot] [m:spread] around the player. Inflicts [s:magic-vuln]."
   apodialogos:
     id: 33534
+    hit: 33536
     actor: athena
-    type: magic
     mechanic: tb.far.stack
     shape: chariot
     damage: 148212
@@ -393,8 +393,8 @@ actions:
     resolve: Party in the center of the hitbox, tanks outside.
   peridialogos:
     id: 33535
+    hit: 33537
     actor: athena
-    type: magic
     mechanic: tb.close.stack
     shape: chariot
     damage: 148212
@@ -496,15 +496,15 @@ actions:
     description: The cross-shaped [ms:line]s placed by [s:x-marked-soul] resolve.
   ultima-blade:
     id: 33523
+    hit: 33524
     actor: athena
-    type: magic
     mechanic: raidwide.ultimate
     damage: 86300
     description: "[boss] summons 8 angels that help her create two blades infused with the power of Ultima, then uses them to deal damage to every player and transform the arena into a hexagon."
   palladion:
     id: 33525
+    hit: 33526
     actor: athena
-    type: magic
     mechanic: mech.limit
     players: 8
     compact: full

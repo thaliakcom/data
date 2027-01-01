@@ -83,10 +83,10 @@ actions:
         description: If a topaz shares a square with an emerald, there will be one square with neither topaz nor emerald in it. Half of this square is safe.
   venomous-mass:
     id: 30493
+    hit: 30494
     actor: proto-carbuncle
     mechanic: tb.mt
     damage: 71200
-    type: magic
     description: |
       High-damage tankbuster. Inflicts [s:physical-vulnerability-up:15s] and [s:poison:12s]. Immediately follows up with [a:toxic-crunch], which deals physical damage and thus requires a tankswap.
       **Note that this hit of the tankbuster is an [t:AoE]. Stay away from the main tank during this cast!**
@@ -97,10 +97,10 @@ actions:
         duration: 12000
   toxic-crunch:
     id: 30794
+    hit: 30495
     actor: proto-carbuncle
     mechanic: tb.mt
     damage: 76700
-    type: physical
     description: |
       High-damage tankbuster. Inflicts [s:poison:12s]. Note that this tankbuster **cannot be invulned** if you have [s:physical-vulnerability-up:15s], as the resulting [s:poison:12s] effect is directly relative to how much damage the initial hit inflicted. With [s:physical-vulnerability-up:15s] each tick of the DoT will be lethal. Due to the DoT's long duration, it is not possible to cover all 4 ticks with invulnerability either.
       Be aware that [s:physical-vulnerability-up:15s] will fade before the boss starts auto-attacking again, so there is no need to swap back after this hit.

@@ -366,8 +366,8 @@ actions:
       After receiving the status effects, it is necessary to not only check *which* ones you received ([s:tetra-bonds] or [s:duo-bonds]) but also the durations. While the statuses will always resolve at the same time each pull, the *order* changes, so you must ascertain whether [s:bonds] resolves first or [s:duo-bonds]/[s:tetra-bonds].
   pandæmoniac-meltdown:
     id: 33437
+    hit: 33438
     actor: bnpc-16157
-    type: magic
     mechanic: stack.party
     shape: line
     damage: 87000

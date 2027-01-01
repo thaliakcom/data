@@ -132,8 +132,8 @@ actions:
     description: Medium raidwide.
   palladian-grasp:
     id: 33562
+    hit: 33564
     actor: pallas-athena
-    type: physical
     mechanic: tb.mt
     description: "[boss] slams her tentacle twice onto the half of the arena with the main target on it. Deals massive damage to everyone on that half of the arena and inflicts [s:physical-vuln]."
     resolve: All players except the targeted tank should move to the other half of the arena. Either [t:invuln] the two hits or tankswap after the first hit. If you swap, make sure that the tanks also swap positions.
