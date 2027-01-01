@@ -191,6 +191,29 @@
       "$ref": "#/definitions/Graphing",
       "description": "The graphing information. Can be supplied to create diagrams."
     },
+    "waymarks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "description": "Named sets of waymarks for the diagram player, such as lpdu. A strategy in the .diagram file uses the set with its key. Each waymark-<id> is [distance, degrees]; a group key such as waymark-letters is a placeholder call such as clocks(63).",
+      "markdownDescription": "Named sets of waymarks for the diagram player, such as `lpdu`. A strategy in the `.diagram` file uses the set with its key. Each `waymark-<id>` is `[distance, degrees]`; a group key such as `waymark-letters` is a placeholder call such as `clocks(63)`."
+    },
     "spoiler": {
       "type": "boolean",
       "description": "If set, this encounter will be marked as a spoiler encounter. Spoiler encounters will have their image blurred in any listing in which it appears until the user hovers over the encounter or disables spoiler blurring in the settings menu."
@@ -1086,6 +1109,9 @@
         },
         {
           "$ref": "#/definitions/LoopItem"
+        },
+        {
+          "$ref": "#/definitions/ArenaItem"
         }
       ]
     },
@@ -1173,6 +1199,34 @@
         "id"
       ],
       "additionalProperties": false
+    },
+    "ArenaItem": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number",
+          "description": "The time in milliseconds relative to the at value of the parent ability that this ability hits.\n\nA mechanic \"hitting\" is defined as follows:\n\n If the action inflicts damage or statuses, it's at the time that that damage and statuses are snapshot on the player(s).\n\n If the action has a castbar but otherwise has no visible effect, it's at the end of the castbar.",
+          "minimum": 0,
+          "markdownDescription": "The time in milliseconds relative to the `at` value of the parent ability that this ability *hits*.\n\nA mechanic \"hitting\" is defined as follows:\n\n* If the action inflicts damage or statuses, it's at the time that that damage and statuses are **snapshot** on the player(s).\n\n* If the action has a castbar but otherwise has no visible effect, it's at the end of the castbar."
+        },
+        "id": {
+          "type": "string",
+          "const": "<arena>"
+        },
+        "arena": {
+          "type": "string",
+          "description": "The ID of the define arena <id> block in the .diagram file that says what the arena looks like (its image, margins, filter, ...).",
+          "markdownDescription": "The ID of the `define arena <id>` block in the `.diagram` file that says what the arena looks like (its `image`, `margins`, `filter`, ...)."
+        }
+      },
+      "required": [
+        "arena",
+        "at",
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "Changes the arena that diagrams show. It's separate from <phase> because an arena can change in the middle of a mechanic.",
+      "markdownDescription": "Changes the arena that diagrams show. It's separate from `<phase>` because an arena can change in the middle of a mechanic."
     },
     "Macro": {
       "type": "object",
