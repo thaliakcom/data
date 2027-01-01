@@ -517,6 +517,22 @@
           "description": "The inner radius in yalms of a dynamo, or of an in-or-out drawn as a donut (game data only has the outer radius, effectRange). Diagrams and the shape icon use it.",
           "markdownDescription": "The inner radius in yalms of a `dynamo`, or of an `in-or-out` drawn as a donut (game data only has the outer radius, `effectRange`). Diagrams and the shape icon use it."
         },
+        "grid": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Only on a grid: how many lines it has along each axis, [vertical, horizontal].",
+          "markdownDescription": "Only on a `grid`: how many lines it has along each axis, `[vertical, horizontal]`."
+        },
+        "spacing": {
+          "type": "number",
+          "description": "Only on a grid: the gap in yalms between neighbouring lines. Defaults to the line width.",
+          "markdownDescription": "Only on a `grid`: the gap in yalms between neighbouring lines. Defaults to the line width."
+        },
         "type": {
           "$ref": "#/definitions/DamageType",
           "description": "The type of damage applied. Must be one of the values from damage-types.yaml.\n\nOnly for actions without an id: with one, the type comes from game data (from hit, if set), and specifying it is an error.\n\nOnly specify this field for actual damage instances, not casts of mechanics that involve damage instances in some way.",
