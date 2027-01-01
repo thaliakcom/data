@@ -442,6 +442,11 @@ actions:
       - Forgetting your turn and bombing the party (especially common for [s:first-in-line]).
       - Ignoring or forgetting the priority and not adjusting.
       - Improper puddle placements (e.g. placing a puddle directly in the party's way while coming back after your [a:guided-missile-kyrios]).
+    inflicts:
+      - status: guided-missile
+        duration: [12000, 18000, 24000, 30000]
+      - status: condensed-wave-cannon-kyrios
+        duration: [12000, 18000, 24000, 30000]
     strategies:
       pantokrator:
         name: Chased
@@ -451,8 +456,6 @@ actions:
         name: Chasing
         description: The group stays next to the [a:flame-thrower] that moves *away* from the group, while the [a:guided-missile-kyrios] baiter moves backwards slightly or simply waits in place until they've baited their [a:guided-missile-kyrios]. After baiting their missile, they move back up to the group through Omega's hitbox to reduce the movement requirement and avoid stepping into any puddles the group leaves behind.
     children:
-    - at: 0
-      id: pantokrator-hit
     - at: 6107
       id: flame-thrower-cast
     - at: 12120
@@ -525,17 +528,6 @@ actions:
       id: ballistic-impact
     - at: 32126
       id: flame-thrower
-  pantokrator-hit:
-    id: 31499
-    source: 15708
-    caption: Hit
-    mechanic: mech
-    description: Hit of [a:pantokrator]. Inflicts [s:guided-missile] and [s:condensed-wave-cannon-kyrios].
-    inflicts:
-      - status: guided-missile
-        duration: [12000, 18000, 24000, 30000]
-      - status: condensed-wave-cannon-kyrios
-        duration: [12000, 18000, 24000, 30000]
   flame-thrower-cast:
     id: 31501
     mechanic: aoe.rotating
