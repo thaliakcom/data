@@ -290,9 +290,8 @@ actions:
       - status: sustained-damage
         duration: 15000
   bury:
-    id: 33409
+    id: 33410
     source: 16160
-    type: physical
     mechanic: towers.single
     damage: 10000
     count: 8
