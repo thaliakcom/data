@@ -923,7 +923,7 @@ graphing:
     gaze:
       type: image
       size: [10, 3.9]
-      image: /images/markers/gaze.svg
+      image: /images/icons/headmarkers/gaze.svg
       planar: false
       visible: false
   graphs:

@@ -1039,7 +1039,7 @@ graphing:
       opacity: 0.8
     spikesicle-thin:
       type: image
-      image: /images/markers/spikesicle-thin.svg
+      image: /images/aoes/spikesicle-thin.svg
       size: [210, 210]
       origin: [0.5, 0.05]
       rotate: 90
@@ -1051,7 +1051,7 @@ graphing:
       visible: false
     spikesicle:
       type: image
-      image: /images/markers/spikesicle.svg
+      image: /images/aoes/spikesicle.svg
       size: 210
       origin: [0.5, 0.05]
       rotate: 90
@@ -1077,7 +1077,7 @@ graphing:
       visible: false
     chilling-cataclysm:
       type: image
-      image: /images/markers/chilling-cataclysm.svg
+      image: /images/aoes/chilling-cataclysm.svg
       size: 37
       opacity: 0.8
     chilling-line:
