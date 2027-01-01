@@ -292,6 +292,7 @@ actions:
     caption: Hit
     mechanic: aoe.rotating
     shape: cone
+    angle: 45
     emphasis: less
     players: 0
     damage: 106416
@@ -455,6 +456,7 @@ actions:
     id: 50038
     mechanic: spread
     shape: cone
+    angle: 60
     count: 4
     damage: 61478
     description: Wide conal spreads on either all DPS or all supports. Inflicts [s:dark-resistance-down-ii:2s].

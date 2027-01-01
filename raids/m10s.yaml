@@ -523,6 +523,7 @@ actions:
     id: 46547
     mechanic: aoe
     shape: cone
+    angle: 120
     description: |
       Deep Blue jumps to the same wall that the [a:sick-swell] wave is forming on and performs a wide conal AoE.
       Just like [a:sickest-take-off], a number of orbs appear above him during this which indicate what mechanic he will perform afterwards:

@@ -205,6 +205,7 @@ actions:
     actor: garuda
     mechanic: aoe
     shape: cone
+    angle: 90
     damage: 15868
     players: 0
     description: Deals heavy damage and inflicts [s:stun:10s] on all players in front of Garuda.
@@ -250,6 +251,7 @@ actions:
     actor: garuda
     mechanic: tb.mt
     shape: cone
+    angle: 130
     damage: 17919
     description: Single-target tankbuster on the primary target. Becomes [a:downburst-woken] when Garuda is [s:woken].
   downburst-woken:
@@ -258,6 +260,7 @@ actions:
     name: Downburst (Woken)
     mechanic: stack.party
     shape: cone
+    angle: 130
     damage: 17919
     description: Frontal cleave on the primary target. The damage is shared by everyone hit.
   cyclone:
@@ -548,6 +551,7 @@ actions:
     name: Mistral Song (Cone)
     mechanic: aoe
     shape: cone
+    angle: 150
     description: Huge cone-shaped AoE originating from Garuda.
     trivia: This action is completely unrelated to [a:mistral-song].
   eye-of-the-storm:
@@ -696,6 +700,7 @@ actions:
     actor: ifrit
     mechanic: tb.mt
     shape: cone
+    angle: 120
     description: Heavy conal tankbuster on the primary target. Inflicts [s:fire-resistance-down-ii:5s].
     resolve: Despite the fact that [a:incinerate] is [dt:dark] damage [invulns](t:invuln) do work, so just invuln all three hits.
     children:
@@ -713,6 +718,7 @@ actions:
     name: Incinerate (Hit)
     mechanic: tb.mt
     shape: cone
+    angle: 120
     damage: 22269
     description: Heavy conal tankbuster on the primary target. Inflicts [s:fire-resistance-down-ii:5s].
     inflicts:
@@ -943,6 +949,7 @@ actions:
     actor: titan
     mechanic: tb.mt
     shape: cone
+    angle: 120
     damage: 24270
     description: Deals heavy damage to the primary target and any players near them. Is immediately followed up with [a:mountain-buster].
     children:
@@ -953,6 +960,7 @@ actions:
     actor: titan
     mechanic: tb.mt
     shape: cone
+    angle: 90
     damage: 36446
     description: Deals massive damage to the primary target and any players near them.
   weight-of-the-land:
@@ -1502,6 +1510,7 @@ actions:
     id: 11128
     mechanic: tb.mt
     shape: cone
+    angle: 90
     damage: 13680
     description: Moderate tankbuster. Cleaves.
   ultimate-predation:

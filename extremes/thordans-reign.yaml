@@ -104,6 +104,7 @@ actions:
     id: 35262
     mechanic: aoe
     shape: cone
+    angle: 20
     count: 8
     description: Eight small avoidable cones appear wherever [boss] is facing.
     resolve: Move out or in-between the cones.

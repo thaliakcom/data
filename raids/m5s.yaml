@@ -272,6 +272,7 @@ actions:
     id: 42786
     mechanic: tb.double
     shape: cone
+    angle: 60
     count: 2
     damage: 302564
     description: Standard [ms:cone] tankbuster on the two highest-enmity targets. Inflicts [s:bleeding:15s] and [s:magic-vulnerability-up:2s].
@@ -590,6 +591,7 @@ actions:
     name: Get Down! (Aftershock)
     mechanic: aoe.aftershock
     shape: cone
+    angle: 45
     description: Placeholder description
   freak-out:
     id: 42854

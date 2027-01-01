@@ -298,6 +298,7 @@ actions:
     id: 46237
     mechanic: aoe
     shape: cone
+    angle: 120
     damage: 215086
     players: 0
     description: |

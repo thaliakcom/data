@@ -246,6 +246,7 @@ actions:
     id: 45693
     mechanic: tb.double
     shape: cone
+    angle: 45
     count: 2
     damage: 292682
     description: Conal tankbusters on the two primary targets.

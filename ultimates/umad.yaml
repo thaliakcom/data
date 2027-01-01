@@ -363,6 +363,7 @@ actions:
     caption: Hit
     mechanic: tb.mt
     shape: cone
+    angle: 120
     damage: 1025720
     description: Hit of [a:revolting-ruin-iii].
   revolting-ruin-iii-followup:

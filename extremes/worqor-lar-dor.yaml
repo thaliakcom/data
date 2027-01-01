@@ -593,6 +593,7 @@ actions:
     id: 36870
     mechanic: aoe
     shape: cone
+    angle: 20
     damage: 135984
     players: 0
     description: Conal AoEs during [a:ruin-foretold].

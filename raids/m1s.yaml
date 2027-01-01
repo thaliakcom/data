@@ -570,6 +570,7 @@ actions:
     name: Raining Cats (Cone)
     mechanic: spread.tethers
     shape: cone
+    angle: 70
     count: 2
     damage: 146992
     description: |

@@ -103,6 +103,7 @@ actions:
     id: 43168
     mechanic: tb.double
     shape: cone
+    angle: 60
     count: 2
     damage: 521317
     description: Placeholder description
@@ -279,6 +280,7 @@ actions:
     id: 43216
     mechanic: aoe
     shape: cone
+    angle: 60
     description: Placeholder description. Inflicts [s:vulnerability-up:60s].
     inflicts:
       - status: vulnerability-up

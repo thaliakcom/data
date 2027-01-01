@@ -508,6 +508,11 @@
           "description": "If the mechanic represents an AoE, what shape that AoE is. Must be one of the values from mechanic-shapes.yaml.",
           "markdownDescription": "If the mechanic represents an AoE, what shape that AoE is. Must be one of the values from `mechanic-shapes.yaml`."
         },
+        "angle": {
+          "type": "number",
+          "description": "The full angle in degrees of a cone (game data doesn't have it), or of a halfroom that's a cone (which is 180° without it). Diagrams and the shape icon use it.",
+          "markdownDescription": "The full angle in degrees of a `cone` (game data doesn't have it), or of a `halfroom` that's a cone (which is 180° without it). Diagrams and the shape icon use it."
+        },
         "type": {
           "$ref": "#/definitions/DamageType",
           "description": "The type of damage applied. Must be one of the values from damage-types.yaml.\n\nOnly for actions without an id: with one, the type comes from game data (from hit, if set), and specifying it is an error.\n\nOnly specify this field for actual damage instances, not casts of mechanics that involve damage instances in some way.",

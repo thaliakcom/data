@@ -195,6 +195,7 @@ actions:
     hit: 46300
     mechanic: aoe
     shape: cone
+    angle: 30
     description: Conal AoEs that either go east/west or north/south from half the Lindschrat clones. Inflicts [s:damage-down:30s].
     inflicts:
       - status: damage-down

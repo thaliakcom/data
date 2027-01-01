@@ -179,6 +179,7 @@ actions:
     name: Dividing Wings (Hit)
     mechanic: spread
     shape: cone
+    angle: 120
     damage: 34452
     count: 2
     description: "[a:dividing-wings] resolves and shoots a wide conal [t:AoE] toward each tethered player that inflicts [s:bleeding:12s] and [s:magic-vuln:2s]."
@@ -558,6 +559,7 @@ actions:
     compact: full
     mechanic: aoe.rotating
     shape: cone
+    angle: 20
     description: |
       Sets of two cone [AoEs](t:AoE) that start opposite, then rotate around the arena. The center is unsafe.
       Be aware that [a:pandæmoniac-ray] directly follows this mechanic, so you might want to consider using [s:sprint] if you end up on the wrong side following the AoEs.
@@ -586,6 +588,7 @@ actions:
     name: Parted Plumes (Hit)
     mechanic: aoe
     shape: cone
+    angle: 20
     count: 2
     description: A set of two cone [AoEs](t:AoE) explodes, inflicting [s:paralysis:15s] to anyone caught inside.
 timeline:
