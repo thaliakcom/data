@@ -1,0 +1,23 @@
+{
+  "$id": "https://thaliak.com/tethers.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": {
+    "type": "string",
+    "enum": [
+      "plain",
+      "glow",
+      "flicker",
+      "pulse",
+      "strands",
+      "braid",
+      "coil",
+      "chain",
+      "jagged"
+    ]
+  },
+  "description": "The tether look of each game tether, by its file (File of the game's Channeling sheet, e.g. chnteke01h). Diagrams can use these looks without defining a tether; a tether that isn't listed is unknown.",
+  "title": "Tethers",
+  "definitions": {},
+  "markdownDescription": "The tether look of each game tether, by its file (`File` of the game's `Channeling` sheet, e.g. `chn_teke01h`). Diagrams can use these looks without defining a tether; a tether that isn't listed is `unknown`."
+}

@@ -1,0 +1,17 @@
+# Headmarker looks in diagrams, by the game headmarker's icon (`IconName` of the `Lockon` sheet;
+# fflogs' `markerID` is the sheet's row ID). Diagrams place headmarkers by these looks. A headmarker
+# whose icon isn't listed here is `unknown`.
+
+com_share2i: stack                       # Lockon 100: generic circle stack
+all_at8s_0v: flare                       # Lockon 346: generic flare marker
+m0515_turning_right01c: rotate-cw        # Lockon 156: a generic clockwise rotation marker
+m0515_turning_left01c: rotate-ccw        # Lockon 157: a generic counter-clockwise rotation marker
+tank_lockonae_5m_5s_01k1: tankbuster     # Lockon 343: Solar Ray
+z3oz_firechain_01c: ps-circle            # Lockon 416: PlayStation Circle
+z3oz_firechain_02c: ps-triangle          # Lockon 417: PlayStation Triangle
+z3oz_firechain_03c: ps-square            # Lockon 418: PlayStation Square
+z3oz_firechain_04c: ps-cross             # Lockon 419: PlayStation Cross
+d1014trg_a0h: target-green               # Lockon 16: Mistral Song's target and other target markers
+bahamut_kakyu_target_t01i: target-fire   # Lockon 117: used for fire attacks such as Flaming Crush
+lockon8_t0w: target-red                  # Lockon 244: Sigma Wave Cannon
+lockon5_t0h: target-red                  # Lockon 23: Wave Cannon Kyrios

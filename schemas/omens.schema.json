@@ -1,0 +1,123 @@
+{
+  "$id": "https://thaliak.com/omens.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "$ref": "#/definitions/LookTypeValue"
+      },
+      {
+        "$ref": "#/definitions/AoeGraphicLookType"
+      }
+    ]
+  },
+  "description": "The look of an AoE in diagrams, by the game omen (omenPath, e.g. general1bf) of its action. AoEs whose omen isn't listed, and actions without an omen, look like aoe. tower, exaflare and circle-kb draw that drawing over the AoE's circle.",
+  "title": "Omens",
+  "definitions": {
+    "LookTypeValue": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/LookType"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "plain",
+                "cracks"
+              ],
+              "description": "The look."
+            },
+            "color": {
+              "type": "string",
+              "description": "The colour it's drawn in, as an HTML color string. Replaces its own colour; with the plain look, the fill.",
+              "markdownDescription": "The colour it's drawn in, as an HTML color string. Replaces its own colour; with the `plain` look, the fill."
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "aoe",
+                "ripple",
+                "flame"
+              ],
+              "description": "The look."
+            },
+            "speed": {
+              "type": "number",
+              "description": "How fast it plays, as a factor of its normal speed (2 is twice as fast, 0.5 half as fast).",
+              "minimum": 0.1,
+              "maximum": 10
+            },
+            "color": {
+              "type": "string",
+              "description": "The colour it's drawn in, as an HTML color string. Replaces its own colour; with the plain look, the fill.",
+              "markdownDescription": "The colour it's drawn in, as an HTML color string. Replaces its own colour; with the `plain` look, the fill."
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "wormhole",
+              "description": "The look."
+            },
+            "speed": {
+              "type": "number",
+              "description": "How fast it plays, as a factor of its normal speed (2 is twice as fast, 0.5 half as fast).",
+              "minimum": 0.1,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "The look, as its name or as { type, ...parameters }.",
+      "markdownDescription": "The look, as its name or as `{ type, ...parameters }`."
+    },
+    "LookType": {
+      "type": "string",
+      "enum": [
+        "none",
+        "plain",
+        "aoe",
+        "landslide",
+        "sludge",
+        "ripple",
+        "cracks",
+        "flame",
+        "wormhole"
+      ]
+    },
+    "AoeGraphicLookType": {
+      "type": "string",
+      "enum": [
+        "circle-kb",
+        "exaflare",
+        "proximity",
+        "tower"
+      ]
+    }
+  },
+  "markdownDescription": "The look of an AoE in diagrams, by the game omen (`omenPath`, e.g. `general_1bf`) of its action. AoEs whose omen isn't listed, and actions without an omen, look like `aoe`. `tower`, `exaflare` and `circle-kb` draw that drawing over the AoE's circle."
+}

@@ -1,0 +1,11 @@
+# AoE looks in diagrams, by the omen (`omenPath` in game data) of the AoE's action.
+# AoEs whose omen isn't listed here, and actions without an omen, look like `aoe`.
+
+# UWU
+tatumaki0m: { type: plain, color: "#076C0B" }       # Great Whirlwind
+taihuunome0m: { type: plain, color: "#43A0D5" }     # Eye of the Storm
+m0095sp16o0c: { type: plain, color: "#2EA632" }     # Mistral Song (cone)
+m0096sp_05c1bf: { type: plain, color: "#FF876C" }   # Eruption
+m0096sp_06c2s: flame                                  # Radiant Plume
+m0098sp04cx0t: ripple                                 # Weight of the Land
+m0098sp07cx0t: landslide                              # Landslide

@@ -1,0 +1,16 @@
+# Tether looks in diagrams, by the game tether's file (`File` of the `Channeling` sheet; fflogs'
+# `tetherID` is the sheet's row ID). Diagrams can use these looks as tethers without defining them.
+# A tether whose file isn't listed here is `unknown`.
+{
+  chn_tergetfix1f: flicker,  # Generic unpassable tether
+  chn_wind001f: strands,     # Mesohigh tether
+  chn_hfchain1f: chain,      # Infernal Fetters
+  chn_dark001f: jagged,      # Orb tether (Ultima Weapon)
+  chn_teke02x: pulse,        # Generic passable tether (Blaster)
+  chn_m0771_1c: glow,        # Mid Glitch/Far Glitch tether
+  chn_teke01h: pulse,        # Generic passable tether (Optimized Bladedance)
+  chn_m0771_alpha0c: braid,  # Inactive far tether (broken by going close) (TOP)
+  chn_m0771_beta0c: coil,    # Inactive close tether (broken by going far) (TOP)
+  chn_alpha0h: braid,        # Active far tether (broken by going close) (TOP)
+  chn_beta0h: coil           # Active close tether (broken by going far) (TOP)
+}
