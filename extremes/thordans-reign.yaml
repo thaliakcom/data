@@ -442,7 +442,8 @@ actions:
   heavy-impact:
     id: 35295
     mechanic: aoe.expanding.rings
-    shape: 270°
+    shape: cone
+    angle: 270
     damage: 29401
     players: 0
     description: A 270° arc that hits multiple times in a row. Each time the arc is bigger and farther from the origin of the attack. Inflicts [s:stun:3s].

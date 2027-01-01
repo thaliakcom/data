@@ -341,7 +341,8 @@ actions:
     id: 37886
     actor: brute-bomber
     mechanic: aoe
-    shape: 270°
+    shape: cone
+    angle: 270
     description: Placeholder description for Murderous Mist. Inflicts [s:poison:15s].
     inflicts:
       - status: poison
@@ -630,7 +631,8 @@ actions:
     id: 39895
     actor: brute-bomber
     mechanic: aoe
-    shape: 270°
+    shape: cone
+    angle: 270
     players: 8
     damage: 28084
     description: Placeholder description for Murderous Mist. Inflicts [s:poison:15s].

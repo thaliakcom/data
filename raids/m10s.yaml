@@ -170,7 +170,8 @@ actions:
     id: 46537
     hit: 46538
     mechanic: aoe.puddle
-    shape: 270°
+    shape: cone
+    angle: 330
     players: 8
     damage: 141371
     description: |

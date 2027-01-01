@@ -623,7 +623,8 @@ actions:
     id: 33531
     actor: anthropos
     mechanic: aoe
-    shape: 270°
+    shape: cone
+    angle: 270
     description: A purple angel descends and cuts everything in a 270° radius in front of it, dealing massive damage and inflicting [s:damage-down:30s] to anyone hit. Note that each consecutive purple angel faces the opposite direction of the previous one.
   palladion-hit:
     id: 33526
