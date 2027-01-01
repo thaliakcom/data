@@ -823,7 +823,7 @@ actions:
     damage: 12644
     description: |
       Targeted stack on a random, marked DPS.
-      If Ifrit is [s:woken], this inflicts a [t:DoT] ([s:accursed-flame]) on all players inside the stack.
+      If Ifrit is [s:woken], this inflicts a [t:DoT] ([s:accursed-flame]) on all players inside the stack. The duration of the [t:DoT] is relative to the number of players that soaked the stack. The less players soaked the stack, the longer the duration. If 6 or more players soak the stack, the duration is 3s.
     inflicts:
       - status: accursed-flame
         duration: 3000
