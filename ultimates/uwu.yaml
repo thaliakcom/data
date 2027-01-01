@@ -379,11 +379,11 @@ actions:
       timing: player
     - at: 14423
       id: friction
-    - at: 22089
+    - at: 19089
       id: super-cyclone-2
       description: The first melee cleanses [s:thermal-low:2], triggering a heavy raidwide and granting Garuda [s:aetherially-charged:2].
       timing: player
-    - at: 24455
+    - at: 21455
       id: super-cyclone-2
       description: The second melee cleanses [s:thermal-low:2], triggering a heavy raidwide and granting Garuda [s:aetherially-charged:3].
       timing: player
