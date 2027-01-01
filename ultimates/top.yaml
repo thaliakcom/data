@@ -1510,6 +1510,7 @@ actions:
     actor: [rocket-punch, rocket-punch-2]
     mechanic: aoe.delayed
     shape: chariot
+    count: 8
     description: A Rocket Punch fist was baited into a fist of the opposite colour. The two fists destroy each other, preventing [a:unmitigated-explosion].
   unmitigated-explosion:
     id: 31483

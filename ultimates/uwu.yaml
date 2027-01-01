@@ -517,6 +517,7 @@ actions:
       link: then
     - at: 12958
       id: great-whirlwind
+      count: 2
   mistral-song:
     id: 11083
     actor: [chirada, suparna]
