@@ -359,11 +359,15 @@ actions:
       [boss] destroys the current train car. Any players still on it when the cast ends are instantly killed.
   derail-enrage:
     id: 45710
-    mechanic: enrage
-    damage: 9999999
-    type: dark
+    mechanic: mech.arena
     description: |
       [boss] destroys the last train car, sending players to their doom.
+  environment-enrage:
+    name: Environment
+    mechanic: enrage
+    type: dark
+    damage: 9999999
+    description: All remaining players fall to their deaths.
   hyperconductive-plasma:
     id: 45714
     mechanic: stack
@@ -705,4 +709,7 @@ timeline:
     link: then
   - at: 684283
     id: derail-enrage
+    link: then
+  - at: 684283
+    id: environment-enrage
   
