@@ -1018,23 +1018,6 @@ actions:
       * [s:critical-synchronization-bug:21s]: a small 2-man stack that inflicts [s:critical-synchronization-bug:21s] on anyone else in the stack.
       * [s:critical-underflow-bug:27s]: a [st:rot] that inflicts [s:critical-underflow-bug:27s] on anyone coming into contact with this player. Explodes in a small AoE at the end of its duration.
       * [s:critical-performance-bug:27s]: a [st:rot] that inflicts [s:critical-performance-bug:27s] on anyone coming into contact with this player. Explodes in a small AoE at the end of its duration.
-    inflicts:
-      - status: latent-defect
-        duration: 27000
-      - status: latent-synchronization-bug
-        duration: 69000
-      - status: overflow-code-smell
-        duration: 3000
-      - status: performance-code-smell
-        duration: 3000
-      - status: synchronization-code-smell
-        duration: 3000
-      - status: underflow-code-smell
-        duration: 3000
-      - status: remote-code-smell
-        duration: [23000, 44000, 65000, 86000]
-      - status: local-code-smell
-        duration: [23000, 44000, 65000, 86000]
     resolve: |
       While the mechanic seems complicated, the debuffs inflicted at the start ensure that there is only one way to resolve the mechanic correctly.
       First, in this description, the following terms will be used instead of the full ability names:
@@ -1083,6 +1066,23 @@ actions:
       * *Code Smell*: any kind of code that is considered "bad" by modern programming standards, often violating agreed upon best practices. Can often result in subtle, hard-to-diagnose bugs.
       * *Overflow*/*underflow*: before storing a number in a variable, you have to first define the "size" of that variable (i.e. how big the numbers that you're storing in it can be). This size determines how much memory the variable takes up. If you try to store a too-large number in a too-small variable, the number *overflows* (meaning that it wraps back around to 0). *Underflow* is the opposite of that, when you try to store a too-small number in a too-small variable (for instance trying to store a negative value in a variable that can only store positive values).
       * *Debugger*: tool used to step through code one line at a time and inspect the values of each variable at runtime. Useful for diagnosing bugs.
+    inflicts:
+      - status: latent-defect
+        duration: 27000
+      - status: latent-synchronization-bug
+        duration: 69000
+      - status: overflow-code-smell
+        duration: 3000
+      - status: performance-code-smell
+        duration: 3000
+      - status: synchronization-code-smell
+        duration: 3000
+      - status: underflow-code-smell
+        duration: 3000
+      - status: remote-code-smell
+        duration: [23000, 44000, 65000, 86000]
+      - status: local-code-smell
+        duration: [23000, 44000, 65000, 86000]
     strategies:
       hello-world:
         name: PF Standard
@@ -1275,9 +1275,6 @@ actions:
     description: |
       Monitors appear on either the left or right side of Omega as well as the left or right side of three random players (through [s:oversampled-wave-cannon-loading]).
       At the end of the cast all monitors resolve, hitting two random players on the indicated side with large [ms:chariot] AoEs that inflict [s:magic-vuln] and [s:twice-come-ruin:7s].
-    inflicts:
-      - status: twice-come-ruin
-        duration: 6960
     resolve: |
       As there are 4 sets of monitors which hit 2 players each, each player is allowed to only receive one monitor AoE. To accomplish this, first identify whether Omega's east or west is the monitor side. Only 2 players should be on that side. All other players should be on the non-monitor side, where the three monitor players must position and rotate themselves in such a way that there are only 2 players on each of *their* monitor side as well. This removes the randomness from the mechanic.
       Note that the [s:oversampled-wave-cannon-loading] players can (and must!) themselves receive an [a:oversampled-wave-cannon] hit.
@@ -1290,6 +1287,9 @@ actions:
       - Greeding for uptime and targeting the wrong players with [s:oversampled-wave-cannon-loading].
       - Angling your monitors, thus targeting the wrong players.
       - Not being spread far enough apart and cleaving someone else with your monitor AoE.
+    inflicts:
+      - status: twice-come-ruin
+        duration: 6960
     strategies:
       monitors:
         name: LPDU
@@ -2161,12 +2161,12 @@ actions:
     description: |
       Annihilates the party. Can only be survived with a [i:tank] LB3, in which case the attack deals heavy damage and inflicts [s:magic-number:6s] on all players, a debuff that must be cleansed using [i:healer] LB3 within 6 seconds or the party wipes.
       Note that [a:cover] *prevents* the targeted player from being inflicted with [s:magic-number:6s]. This can be used to essentially "skip" one [a:magic-number] if one of your healers has died and lost their free LB3. (Have the non-PLD use [i:tank] LB3 while the PLD [a:cover]s the healer who still has [s:brilliant-dynamis], then have the PLD click off their LB3 buff immediately to ensure they die to the cast without having to wait for [s:magic-number:6s] to expire. The healer raises the PLD, the PLD uses [i:tank] LB3 and the healer uses [i:healer] LB3 to raise the rest of the party.)
-    inflicts:
-      - status: magic-number
-        duration: 6000
     trivia: |
       In programming terms, a *magic number* is a number that is used directly in source code. This is an anti-pattern; best practice is to extract such numbers into named constants and then reference the constant anywhere the number is needed. This way the name of that constant explains what the number means.
       For instance, if you saw an expression like "8 × 8760", you'd probably have no idea what this expression calculates. However, if you instead rewrite it as "8 × HOURS_PER_YEAR", now you know exactly that this expression calculates the number of hours in 8 years.
+    inflicts:
+      - status: magic-number
+        duration: 6000
   limit-break:
     name: Limit Break
     mechanic: hint.timed
