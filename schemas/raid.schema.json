@@ -660,6 +660,11 @@
           "minimum": 0,
           "description": "The game action ID of the hit, when the cast bar and the damage are two game actions: id is the cast that shows the bar, and hit the (usually invisible helper's) action that deals the damage. Only allowed with an id.\n\nThe name, cast time, animation lock and icon come from id. The damage type, element, targeting (castType), range, width and telegraph come from hit, and the range is padded with a helper's hitbox radius of 0.5 yalms.\n\nIf one of the action's children is an action whose id is hit, this action only groups its children, which are the hits at their real times, and hit only supplies the damage type and element. Otherwise this action is itself the hit, landing when its cast ends.",
           "markdownDescription": "The game action ID of the hit, when the cast bar and the damage are two game actions: `id` is the cast that shows the bar, and `hit` the (usually invisible helper's) action that deals the damage. Only allowed with an `id`.\n\nThe name, cast time, animation lock and icon come from `id`. The damage type, element, targeting (`castType`), range, width and telegraph come from `hit`, and the range is padded with a helper's hitbox radius of 0.5 yalms.\n\nIf one of the action's children is an action whose `id` is `hit`, this action only groups its children, which are the hits at their real times, and `hit` only supplies the damage type and element. Otherwise this action is itself the hit, landing when its cast ends."
+        },
+        "omen-delay": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How long after its cast starts the action's telegraph appears, in ms. Telegraphs rarely start with the cast. No game sheet has this value: it comes from the action's cast packet in a replay or ACT log. If omitted, the telegraph appears as the cast starts."
         }
       },
       "required": [

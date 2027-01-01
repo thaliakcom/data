@@ -1656,6 +1656,7 @@ actions:
   swivel-cannon:
     id: 31636
     actor: omega-5
+    omen-delay: 8000
     mechanic: aoe
     shape: halfroom
     angle: 210
