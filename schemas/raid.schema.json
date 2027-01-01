@@ -1589,6 +1589,48 @@
           "properties": {
             "type": {
               "type": "string",
+              "enum": [
+                "blast",
+                "sound"
+              ],
+              "description": "The animation.",
+              "enumDescriptions": [
+                "A blast fired forward from the caster along the line, at full strength across its whole width (generic line resolve; yellow unless given a color). Only on rectangle elements.",
+                "Broken arcs ripple out from an actor in quick succession, like sound in a comic (screams, roars). Only on image, marker elements."
+              ],
+              "markdownEnumDescriptions": [
+                "A blast fired forward from the caster along the line, at full strength across its whole width (generic line resolve; yellow unless given a color). Only on rectangle elements.",
+                "Broken arcs ripple out from an actor in quick succession, like sound in a comic (screams, roars). Only on image, marker elements."
+              ]
+            },
+            "speed": {
+              "type": "number",
+              "description": "How fast it plays, as a factor of its normal speed (2 is twice as fast, 0.5 half as fast).",
+              "minimum": 0.1,
+              "maximum": 10
+            },
+            "opacity": {
+              "type": "number",
+              "description": "The opacity of the effect. If omitted, the opacity of the element itself is used.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "color": {
+              "type": "string",
+              "description": "The colour it's drawn in, as an HTML color string. Replaces its own colour; with the plain look, the fill.",
+              "markdownDescription": "The colour it's drawn in, as an HTML color string. Replaces its own colour; with the `plain` look, the fill."
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
               "const": "sweep",
               "description": "The animation."
             },
@@ -1637,13 +1679,15 @@
         "flare",
         "explosion",
         "flash",
+        "blast",
         "sweep",
         "feather-rain",
         "wind",
         "tornado",
         "vortex",
         "ice",
-        "splash"
+        "splash",
+        "sound"
       ],
       "enumDescriptions": [
         "Disappears at once.",
@@ -1661,13 +1705,15 @@
         "Small yellow sparks flying out from the centre over a warm glow. Only on ellipse elements.",
         "A flash, a shockwave and a fireball that cools into rising smoke. Only on shapes.",
         "The area flashes bright yellow and slowly fades out (generic resolve). Only on shapes.",
+        "A blast fired forward from the caster along the line, at full strength across its whole width (generic line resolve; yellow unless given a color). Only on rectangle elements.",
         "The flash travels over the omen like the pulse of look: aoe (from the centre, the inner edge, the top edge or the apex). Only on shapes.",
         "The omen turns green while sharp feathers rain straight down into the shape (Feather Rain). Only on shapes.",
         "Wind swirls over the area (generic wind resolve; use it for donuts). Only on shapes.",
         "The wind plus a spinning tornado rising from the shape (circles). Only on ellipse elements.",
         "A layer of water spins inside the AoE like in a glass, climbing its edge (water resolve). Only on ellipse elements.",
         "Thick spiral ridges of ice shoot up over the whole AoE and shatter (ice resolve). Only on ellipse, donut elements.",
-        "A big drop of water falls straight down onto the centre and splashes; the omen stays until it hits. Only on ellipse elements."
+        "A big drop of water falls straight down onto the centre and splashes; the omen stays until it hits. Only on ellipse elements.",
+        "Broken arcs ripple out from an actor in quick succession, like sound in a comic (screams, roars). Only on image, marker elements."
       ],
       "markdownEnumDescriptions": [
         "Disappears at once.",
@@ -1685,13 +1731,15 @@
         "Small yellow sparks flying out from the centre over a warm glow. Only on ellipse elements.",
         "A flash, a shockwave and a fireball that cools into rising smoke. Only on shapes.",
         "The area flashes bright yellow and slowly fades out (generic resolve). Only on shapes.",
+        "A blast fired forward from the caster along the line, at full strength across its whole width (generic line resolve; yellow unless given a color). Only on rectangle elements.",
         "The flash travels over the omen like the pulse of look: aoe (from the centre, the inner edge, the top edge or the apex). Only on shapes.",
         "The omen turns green while sharp feathers rain straight down into the shape (Feather Rain). Only on shapes.",
         "Wind swirls over the area (generic wind resolve; use it for donuts). Only on shapes.",
         "The wind plus a spinning tornado rising from the shape (circles). Only on ellipse elements.",
         "A layer of water spins inside the AoE like in a glass, climbing its edge (water resolve). Only on ellipse elements.",
         "Thick spiral ridges of ice shoot up over the whole AoE and shatter (ice resolve). Only on ellipse, donut elements.",
-        "A big drop of water falls straight down onto the centre and splashes; the omen stays until it hits. Only on ellipse elements."
+        "A big drop of water falls straight down onto the centre and splashes; the omen stays until it hits. Only on ellipse elements.",
+        "Broken arcs ripple out from an actor in quick succession, like sound in a comic (screams, roars). Only on image, marker elements."
       ],
       "x-elements": {
         "none": "all",
@@ -1721,6 +1769,9 @@
         ],
         "explosion": "shapes",
         "flash": "shapes",
+        "blast": [
+          "rectangle"
+        ],
         "sweep": "shapes",
         "feather-rain": "shapes",
         "wind": "shapes",
@@ -1736,6 +1787,10 @@
         ],
         "splash": [
           "ellipse"
+        ],
+        "sound": [
+          "image",
+          "marker"
         ]
       }
     },
@@ -2769,7 +2824,11 @@
                 "stack",
                 "tankbuster",
                 "target-green",
-                "tower"
+                "tower",
+                "satin-plume",
+                "spiny-plume",
+                "target-fire",
+                "target-red"
               ],
               "description": "The marker.",
               "enumDescriptions": [
@@ -2785,7 +2844,11 @@
                 "Four arrows pointing at the centre inside a turning ring (stack).",
                 "A thin ring inside three thick rotating arcs (tankbuster).",
                 "A large green diamond bobbing above two orbiting smaller ones (target marker).",
-                "Concentric solid and turning dashed rings with a pulsing rim (tower)."
+                "Concentric solid and turning dashed rings with a pulsing rim (tower).",
+                "A pale feather turning gently inside a dense, shifting purple glow (UWU's Satin Plume).",
+                "A pale feather turning gently inside a dense, shifting green glow, a little bigger than the Satin Plume's (UWU's Spiny Plume).",
+                "An inverted dark red triangle with yellow-to-red spokes from a pulsing yellow glow in its centre to its corners (UWU's Flaming Crush).",
+                "A red winged emblem turning slowly while bouncing, sending out a red ring each time it lands (target marker, e.g. in TOP)."
               ],
               "markdownEnumDescriptions": [
                 "Chevrons pointing and moving outwards all around (knockback from the centre).",
@@ -2800,7 +2863,11 @@
                 "Four arrows pointing at the centre inside a turning ring (stack).",
                 "A thin ring inside three thick rotating arcs (tankbuster).",
                 "A large green diamond bobbing above two orbiting smaller ones (target marker).",
-                "Concentric solid and turning dashed rings with a pulsing rim (tower)."
+                "Concentric solid and turning dashed rings with a pulsing rim (tower).",
+                "A pale feather turning gently inside a dense, shifting purple glow (UWU's Satin Plume).",
+                "A pale feather turning gently inside a dense, shifting green glow, a little bigger than the Satin Plume's (UWU's Spiny Plume).",
+                "An inverted dark red triangle with yellow-to-red spokes from a pulsing yellow glow in its centre to its corners (UWU's Flaming Crush).",
+                "A red winged emblem turning slowly while bouncing, sending out a red ring each time it lands (target marker, e.g. in TOP)."
               ]
             },
             "speed": {
@@ -2828,13 +2895,22 @@
         "hello-world",
         "line-stack",
         "proximity",
+        "ps-circle",
+        "ps-cross",
+        "ps-square",
+        "ps-triangle",
         "rotate-ccw",
         "rotate-cw",
         "spread-circle",
         "stack",
         "tankbuster",
         "target-green",
-        "tower"
+        "tower",
+        "satin-plume",
+        "spiny-plume",
+        "target-fire",
+        "target-red",
+        "unknown"
       ],
       "enumDescriptions": [
         "Chevrons pointing and moving outwards all around (knockback from the centre).",
@@ -2843,13 +2919,22 @@
         "A dark disc with gold rings and spokes and a pulsing ring (TOP's Hello, World).",
         "Two columns of arrows pointing at each other (line stack).",
         "A yellow disc pulsing outwards inside a rotating dashed ring (proximity damage).",
+        "A red circle outline (linked with the other circle player).",
+        "A blue cross (linked with the other cross player).",
+        "A pink square outline (linked with the other square player).",
+        "A green triangle outline (linked with the other triangle player).",
         "A cyan ring with arrows orbiting counter-clockwise (rotation).",
         "An amber ring with arrows orbiting clockwise (rotation).",
         "A pink circle with a rim pulsing outwards (spread).",
         "Four arrows pointing at the centre inside a turning ring (stack).",
         "A thin ring inside three thick rotating arcs (tankbuster).",
         "A large green diamond bobbing above two orbiting smaller ones (target marker).",
-        "Concentric solid and turning dashed rings with a pulsing rim (tower)."
+        "Concentric solid and turning dashed rings with a pulsing rim (tower).",
+        "A pale feather turning gently inside a dense, shifting purple glow (UWU's Satin Plume).",
+        "A pale feather turning gently inside a dense, shifting green glow, a little bigger than the Satin Plume's (UWU's Spiny Plume).",
+        "An inverted dark red triangle with yellow-to-red spokes from a pulsing yellow glow in its centre to its corners (UWU's Flaming Crush).",
+        "A red winged emblem turning slowly while bouncing, sending out a red ring each time it lands (target marker, e.g. in TOP).",
+        "A grey disc with a question mark: a headmarker whose game icon no look is mapped to yet (enums/headmarkers.yaml)."
       ],
       "markdownEnumDescriptions": [
         "Chevrons pointing and moving outwards all around (knockback from the centre).",
@@ -2858,13 +2943,22 @@
         "A dark disc with gold rings and spokes and a pulsing ring (TOP's Hello, World).",
         "Two columns of arrows pointing at each other (line stack).",
         "A yellow disc pulsing outwards inside a rotating dashed ring (proximity damage).",
+        "A red circle outline (linked with the other circle player).",
+        "A blue cross (linked with the other cross player).",
+        "A pink square outline (linked with the other square player).",
+        "A green triangle outline (linked with the other triangle player).",
         "A cyan ring with arrows orbiting counter-clockwise (rotation).",
         "An amber ring with arrows orbiting clockwise (rotation).",
         "A pink circle with a rim pulsing outwards (spread).",
         "Four arrows pointing at the centre inside a turning ring (stack).",
         "A thin ring inside three thick rotating arcs (tankbuster).",
         "A large green diamond bobbing above two orbiting smaller ones (target marker).",
-        "Concentric solid and turning dashed rings with a pulsing rim (tower)."
+        "Concentric solid and turning dashed rings with a pulsing rim (tower).",
+        "A pale feather turning gently inside a dense, shifting purple glow (UWU's Satin Plume).",
+        "A pale feather turning gently inside a dense, shifting green glow, a little bigger than the Satin Plume's (UWU's Spiny Plume).",
+        "An inverted dark red triangle with yellow-to-red spokes from a pulsing yellow glow in its centre to its corners (UWU's Flaming Crush).",
+        "A red winged emblem turning slowly while bouncing, sending out a red ring each time it lands (target marker, e.g. in TOP).",
+        "A grey disc with a question mark: a headmarker whose game icon no look is mapped to yet (`enums/headmarkers.yaml`)."
       ]
     },
     "RectangleDefinition": {
@@ -3143,14 +3237,14 @@
               "description": "The tether look.",
               "enumDescriptions": [
                 "A flickering line (generic unpassable tether).",
-                "Bright and dark segments drifting towards the target, with a ring around it (passable tether, Blaster).",
+                "Red dashes and white-hot blobs flowing towards the target, with a glow around it and rings pulsing outwards from it (passable tether, Blaster).",
                 "A band of irregular width made of noisy strands drifting towards the target (Mesohigh).",
                 "Strands twisting around each other, up to two colours (Far Patch).",
                 "A filled ribbon twisted around itself (Near Patch)."
               ],
               "markdownEnumDescriptions": [
                 "A flickering line (generic unpassable tether).",
-                "Bright and dark segments drifting towards the target, with a ring around it (passable tether, Blaster).",
+                "Red dashes and white-hot blobs flowing towards the target, with a glow around it and rings pulsing outwards from it (passable tether, Blaster).",
                 "A band of irregular width made of noisy strands drifting towards the target (Mesohigh).",
                 "Strands twisting around each other, up to two colours (Far Patch).",
                 "A filled ribbon twisted around itself (Near Patch)."
@@ -3208,29 +3302,32 @@
         "braid",
         "coil",
         "chain",
-        "jagged"
+        "jagged",
+        "unknown"
       ],
       "enumDescriptions": [
         "A flat band of color, width wide. Default.",
         "A bright core with a soft glow (Mid/Remote Glitch).",
         "A flickering line (generic unpassable tether).",
-        "Bright and dark segments drifting towards the target, with a ring around it (passable tether, Blaster).",
+        "Red dashes and white-hot blobs flowing towards the target, with a glow around it and rings pulsing outwards from it (passable tether, Blaster).",
         "A band of irregular width made of noisy strands drifting towards the target (Mesohigh).",
         "Strands twisting around each other, up to two colours (Far Patch).",
         "A filled ribbon twisted around itself (Near Patch).",
         "Interlinked chain links (Infernal Fetters).",
-        "A thin, angular line writhing slowly (orb tethers)."
+        "A thin, angular line writhing slowly (orb tethers).",
+        "A glow with question marks along it: a tether whose game file no look is mapped to yet (enums/tethers.yaml)."
       ],
       "markdownEnumDescriptions": [
         "A flat band of `color`, `width` wide. Default.",
         "A bright core with a soft glow (Mid/Remote Glitch).",
         "A flickering line (generic unpassable tether).",
-        "Bright and dark segments drifting towards the target, with a ring around it (passable tether, Blaster).",
+        "Red dashes and white-hot blobs flowing towards the target, with a glow around it and rings pulsing outwards from it (passable tether, Blaster).",
         "A band of irregular width made of noisy strands drifting towards the target (Mesohigh).",
         "Strands twisting around each other, up to two colours (Far Patch).",
         "A filled ribbon twisted around itself (Near Patch).",
         "Interlinked chain links (Infernal Fetters).",
-        "A thin, angular line writhing slowly (orb tethers)."
+        "A thin, angular line writhing slowly (orb tethers).",
+        "A glow with question marks along it: a tether whose game file no look is mapped to yet (`enums/tethers.yaml`)."
       ]
     },
     "PrismDefinition": {
