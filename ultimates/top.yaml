@@ -649,10 +649,10 @@ actions:
       * blade legs + shield: stack on Omega-M
       Note that there is not enough time to raise anyone, so if anyone dies during this step the mechanic is no longer resolvable and a wipe is all but guaranteed.
       While moving into the safe spot (or after moving into the safe spot), find the Optical Unit on the outside of the arena. This eye will be the new north for the duration of the mechanic. Note that the eye emits a directional sound when it spawns, which can make locating it easier.
-      All group 1 players position themselves throughout the arena on the eye's left side (west), while all group 2 players position themselves throughout the arena on the eye's right side (east). Use the PlayStation headmarkers you received at the start of the mechanic to determine your final position. Most groups opt for (from closest to the eye to farthest from the eye): [i:cross][i:square][i:circle][i:triangle] (also known as BPOG – blue, purple, orange, green).
+      All group 1 players position themselves throughout the arena on the eye's left side (west), while all group 2 players position themselves throughout the arena on the eye's right side (east). Use the PlayStation headmarkers you received at the start of the mechanic to determine your final position. Most groups opt for (from closest to the eye to farthest from the eye): [i:ps-cross][i:ps-square][i:ps-circle][i:ps-triangle] (also known as BPOG – blue, purple, orange, green).
       Note that the positions must be adjusted based on [s:mid-glitch] or [s:remote-glitch].
       For [s:mid-glitch], stand close to but not right next to the [a:optical-laser] line. Note that the line is not telegraphed, so it is recommended to use arena markers to position yourself. For instance, with the standard LPDU markers, the correct distance is on the inside of the markers that are right next to [a:optical-laser] (see the diagram).
-      For [s:remote-glitch], stand at the edge of the arena. Be aware that the tether must be stretched to almost the full diameter of the arena, which means group 2 must invert their positions if it's [s:remote-glitch] (so they would use [i:triangle][i:circle][i:square][i:cross] instead of [i:cross][i:square][i:circle][i:triangle]).
+      For [s:remote-glitch], stand at the edge of the arena. Be aware that the tether must be stretched to almost the full diameter of the arena, which means group 2 must invert their positions if it's [s:remote-glitch] (so they would use [i:ps-triangle][i:ps-circle][i:ps-square][i:ps-cross] instead of [i:ps-cross][i:ps-square][i:ps-circle][i:ps-triangle]).
       Wait until the AoEs go off, then check both yourself and your partner to see if either of you have one of the stack markers. Each stack deals lethal damage if taken with fewer than 4 players, so equal groups must be reestablished – reestablished because it is not guaranteed that both stacks target players on opposite sides. If there are two stacks in the same group/side, one of them (usually the southmost one) **and their tether partner** must swap groups. This is why it is important to look at your partner. If there are two stacks per side and either you or your partner have the southmost one, both of you must swap sides.
       Identify the three Omega-Ms in a row and orient yourself toward them. If you're in group 1 and you're looking at the three side-by-side clones, you must always be knocked into the safe spot to your left. If you're in group 2, you must either be knocked back into the safe spot on your right (if it's [s:remote-glitch]) or the safe spot behind you (if it's [s:mid-glitch]). This knockback cannot be negated. There is, however, enough time after the knockback for slight position adjustments, so precision is not required here.
     tips:
@@ -664,7 +664,7 @@ actions:
       - Failing to identify the safe spot in time.
       - Failing to find the eye in time and being late to your [a:optimized-fire-iii] spot.
       - "[s:mid-glitch]: improperly judging the distance."
-      - "[s:remote-glitch] as group 2: forgetting to invert your position from [i:cross][i:square][i:circle][i:triangle] to [i:triangle][i:circle][i:square][i:cross]."
+      - "[s:remote-glitch] as group 2: forgetting to invert your position from [i:ps-cross][i:ps-square][i:ps-circle][i:ps-triangle] to [i:ps-triangle][i:ps-circle][i:ps-square][i:ps-cross]."
       - "After [a:optimized-fire-iii]: not checking your partner for the stack marker to see if you have to swap groups."
     strategies:
       party-synergy:
@@ -1642,7 +1642,7 @@ actions:
       Also inflicts one player with [s:hello-near-world] and another player with [s:hello-distant-world].
       **Proteans**
       Omega-M goes untargetable and two Right Arm Units appear. Unlike the units in [a:run-dynamis-(delta-version)], these units draw a visual tether toward the farthest player and, at the end of the mechanic, shoot a laser at these players. The tether isn't fixed; it dynamically changes its target based on who is farthest from the arm at any given point in time.
-      After the arms appear, Omega-M reappears opposite the arms. Each player is also inflicted with [s:mid-glitch] or [s:remote-glitch] and assigned a PlayStation symbol ([i:cross][i:square][i:circle][i:triangle]). Same as [a:party-synergy], same-symbol players are tethered together.
+      After the arms appear, Omega-M reappears opposite the arms. Each player is also inflicted with [s:mid-glitch] or [s:remote-glitch] and assigned a PlayStation symbol ([i:ps-cross][i:ps-square][i:ps-circle][i:ps-triangle]). Same as [a:party-synergy], same-symbol players are tethered together.
       Shortly after, Final Omega spawns in the center of the arena and begins casting [a:wave-cannon-marked] as 6 players receive a red headmarker on top of them with 2 players remaining unmarked. The 2 unmarked players will never be paired with each other. At the end of the cast, [a:wave-cannon-marked] fires a cone at each marked player and the two arms fire [a:far-hyper-pulse] at the two farthest players. Both of these inflict [s:magic-vuln].
       **Towers**
       After [a:wave-cannon-marked] resolves, towers appear. The towers spawn in different configurations depending on if it's [s:remote-glitch] or [s:mid-glitch], but otherwise they always spawn in the same configuration. They may, however, be rotated: if wherever Omega-M spawned at the beginning of the mechanic is considered "relative north", then the towers always spawn either north-relative or south-relative.
@@ -1669,7 +1669,7 @@ actions:
         name: LPDU
         common: true
         description: |
-          Line up in two rows in front of Omega-M in the order of [i:cross][i:square][i:circle][i:triangle], with [i:cross] being closest to Omega-M. Then, counting pairs from the end of the line nearest Final Omega (the [i:triangle] pair first), with Omega-M counting as north:
+          Line up in two rows in front of Omega-M in the order of [i:ps-cross][i:ps-square][i:ps-circle][i:ps-triangle], with [i:ps-cross] being closest to Omega-M. Then, counting pairs from the end of the line nearest Final Omega (the [i:ps-triangle] pair first), with Omega-M counting as north:
           * The first double-marked pair goes west/east, respectively.
           * The second double-marked pair goes north/south, respectively.
           * The first single-marked pair goes northeast (unmarked) and southwest (marked).
