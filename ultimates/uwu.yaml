@@ -88,7 +88,7 @@ status:
   searing-wind:
     id: 1578
     type: dot
-    tick: 3490
+    tick: 740
     description: |
       Every 6 seconds, afflicted players explode in a large [ms:chariot] AoE that knocks all players caught into the wall.
       This effect has a duration of 30 seconds if Ifrit is [s:woken] and 18 seconds otherwise.
