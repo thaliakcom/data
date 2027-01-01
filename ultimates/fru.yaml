@@ -1771,7 +1771,6 @@ actions:
   paradise-lost:
     id: 40328
     mechanic: enrage
-    type: dark
     damage: 9999999
     description: Enrage.
 timeline:

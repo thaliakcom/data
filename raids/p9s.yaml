@@ -300,7 +300,6 @@ actions:
       count: 4
   rockbreaker-2:  # Archaic Rockbreaker
     id: 33119
-    type: magic
     mechanic: mech
     description: Same as the last [a:rockbreaker-1], except [boss] uses [a:dualspell] instead of [a:front-comb] or [a:rear-comb] in-between.
     children:
@@ -383,7 +382,6 @@ actions:
     resolve: Stack in the arena's center to reduce the proximity damage as much as possible.
     mechanic: raidwide.proximity
     description: The [a:comet]s crash into the ground. Each impact site will deal a moderate amount of proximity damage.
-    cast: 0
     players: 8
     damage: 76000
     count: 4

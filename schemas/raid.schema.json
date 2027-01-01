@@ -510,12 +510,13 @@
         },
         "type": {
           "$ref": "#/definitions/DamageType",
-          "description": "The type of damage applied. Must be one of the values from damage-types.yaml.\n\nNote that this field is automatically retrieved from game data, so explicitly specifying this field is strongly discouraged.\n\nOnly specify this field for actual damage instances, not casts of mechanics that involve damage instances in some way.",
-          "markdownDescription": "The type of damage applied. Must be one of the values from `damage-types.yaml`.\n\nNote that this field is automatically retrieved from game data, so explicitly specifying this field is strongly discouraged.\n\nOnly specify this field for actual *damage instances*, not casts of mechanics that involve damage instances in some way."
+          "description": "The type of damage applied. Must be one of the values from damage-types.yaml.\n\nOnly for actions without an id: with one, the type comes from game data (from hit, if set), and specifying it is an error.\n\nOnly specify this field for actual damage instances, not casts of mechanics that involve damage instances in some way.",
+          "markdownDescription": "The type of damage applied. Must be one of the values from `damage-types.yaml`.\n\nOnly for actions without an `id`: with one, the type comes from game data (from `hit`, if set), and specifying it is an error.\n\nOnly specify this field for actual *damage instances*, not casts of mechanics that involve damage instances in some way."
         },
         "element": {
           "$ref": "#/definitions/Element",
-          "description": "The type of element, if the damage is elemental. Only applicable to magic damage.\n\nNote that this field is automatically retrieved from game data, so explicitly specifying this field is strongly discouraged."
+          "description": "The type of element, if the damage is elemental. Only applicable to magic damage.\n\nOnly for actions without an id: with one, the element comes from game data (from hit, if set), and specifying it is an error.",
+          "markdownDescription": "The type of element, if the damage is elemental. Only applicable to magic damage.\n\nOnly for actions without an `id`: with one, the element comes from game data (from `hit`, if set), and specifying it is an error."
         },
         "damage": {
           "type": "integer",
@@ -546,7 +547,8 @@
         "cast": {
           "type": "integer",
           "minimum": 0,
-          "description": "The cast time in milliseconds.\n\nNote that this value is automatically retrieved from game data based on the ID, so explicitly defining this field is only necessary if the game data value is wrong.\n\nAlso note that this does not affect the timeline in any way. It is purely used to provide additional information to the user."
+          "description": "The cast time in milliseconds.\n\nOnly for actions without an id: with one, the cast time comes from game data (including extra cast time), and specifying it is an error.\n\nAlso note that this does not affect the timeline in any way. It is purely used to provide additional information to the user.",
+          "markdownDescription": "The cast time in milliseconds.\n\nOnly for actions without an `id`: with one, the cast time comes from game data (including extra cast time), and specifying it is an error.\n\nAlso note that this does not affect the timeline in any way. It is purely used to provide additional information to the user."
         },
         "resolve": {
           "type": "string",
